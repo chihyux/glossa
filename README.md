@@ -1,0 +1,47 @@
+# glossa
+
+個人英語學習工具：抓取 CNN 科技新聞作為閱讀教材，產生逐句中英對照、生字註解與
+測驗題（閱讀理解＋克漏字），並記錄成績、分析程度、建議調整難度。
+
+## 功能
+
+- 抓取 CNN 科技文章存成 Markdown（僅存於本機，不進版控）
+- 逐句中英對照（繁體中文）＋生字片語註解
+- 每篇 40 題：閱讀理解 20 題＋克漏字選擇 20 題，可重複測驗隨機抽題
+- 限時模擬考、錯題重練、成績歷史與升降級建議（CEFR B1 到 C2）
+- 出題風格可切換：台灣研究所入學考（entrance）／托福學術閱讀（toefl）
+
+## 使用方式
+
+翻譯與出題由 [Claude Code](https://claude.com/claude-code) 在本機執行：
+
+```
+/fetch [N|url]      抓最新 N 篇（預設 5）或指定文章，接著自動翻譯出題
+/process            處理已抓取但尚未翻譯出題的文章
+/regen <slug>       依目前 exam_style 重新出題
+/review-progress    產生質性學習分析報告
+```
+
+練習介面：
+
+```
+python server/app.py    # 開瀏覽器使用（純本機，不對外）
+```
+
+## 免責聲明（Disclaimer）
+
+- 本專案為**個人語言學習用途**的工具，與 CNN 及 Warner Bros. Discovery
+  **無任何關聯**，非官方產品。
+- 本 repo **不包含、也不散布**任何 CNN 文章內容。抓取的文章、翻譯與衍生題目
+  一律只存在使用者本機（`data/` 已由 `.gitignore` 排除於版控之外）。
+- 文章內容之著作權屬原權利人所有。使用者應自行遵守 CNN 使用條款
+  （Terms of Use）與所在地著作權法，抓取內容僅限個人學習使用，
+  不得公開轉載或再散布。
+- 本軟體按「現狀」（AS IS）提供，不附任何明示或默示之擔保；
+  使用本工具所生之任何後果由使用者自行承擔。
+
+This is a personal language-learning tool, not affiliated with CNN.
+It does not contain or redistribute any CNN content; fetched articles stay on
+the user's machine only. Users are responsible for complying with CNN's Terms
+of Use and applicable copyright law. Provided "AS IS", without warranty of any
+kind.

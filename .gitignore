@@ -1,0 +1,17 @@
+# CNN 全文有版權，新聞內容一律不進版控
+data/articles/
+
+# 個人學習資料
+data/results.json
+data/reports/
+
+docs/superpowers/specs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# macOS
+.DS_Store
