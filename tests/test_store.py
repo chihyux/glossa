@@ -25,8 +25,8 @@ def make_article(data_dir: Path, slug: str, status="ready", cefr="B2",
 def test_list_articles_only_ready_with_scores(tmp_path):
     make_article(tmp_path, "a-ready")
     make_article(tmp_path, "b-fetched", status="fetched")
-    store.append_result(tmp_path, {"slug": "a-ready", "score": 70, "mode": "mixed"})
-    store.append_result(tmp_path, {"slug": "a-ready", "score": 90, "mode": "mixed"})
+    store.append_result(tmp_path, {"slug": "a-ready", "score": 70, "mode": "reading"})
+    store.append_result(tmp_path, {"slug": "a-ready", "score": 90, "mode": "reading"})
     arts = store.list_articles(tmp_path)
     assert [a["slug"] for a in arts] == ["a-ready"]
     assert arts[0]["best_score"] == 90

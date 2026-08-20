@@ -102,7 +102,9 @@ def build_analysis(results: list[dict], settings: dict, get_bundle) -> dict:
         zh = None
         bundle = get_bundle(slug)
         if bundle:
-            zh = next((v["zh"] for v in bundle["vocab"] if v["word"] == word), None)
+            # 克漏字挖的字可能是句首大寫，vocab 存的是原形，比對不看大小寫
+            zh = next((v["zh"] for v in bundle["vocab"]
+                       if v["word"].casefold() == word.casefold()), None)
         wrong_words.append({"word": word, "slug": slug, "times_wrong": times, "zh": zh})
 
     trend = [{"date": r["date"], "slug": r["slug"], "score": r["score"],
@@ -115,4 +117,7 @@ def build_analysis(results: list[dict], settings: dict, get_bundle) -> dict:
         "wrong_words": wrong_words,
         "suggestion": level_suggestion(results, settings),
         "current_level": settings["current_level"],
+        "thresholds": {"promote": settings["promote_threshold"],
+                       "demote": settings["demote_threshold"],
+                       "window": settings["window_size"]},
     }

@@ -17,7 +17,7 @@ def get_bundle(slug):
     return BUNDLE
 
 
-def make_attempt(score, cefr="B2", mode="mixed", items=None):
+def make_attempt(score, cefr="B2", mode="reading", items=None):
     return {"slug": "s", "date": "2026-08-20T10:00:00+08:00", "mode": mode,
             "cefr": cefr, "score": score, "total": 2,
             "duration_sec": 100, "timed": False, "overtime": False,
@@ -41,7 +41,7 @@ def test_score_of_empty_attempt_is_zero():
 
 
 def test_grade_attempt_marks_correctness_and_word():
-    payload = {"slug": "s", "mode": "mixed", "timed": False,
+    payload = {"slug": "s", "mode": "reading", "timed": False,
                "duration_sec": 60, "overtime": False,
                "answers": [{"slug": "s", "qid": "r1", "choice": 1, "used_hint": False},
                            {"slug": "s", "qid": "c1", "choice": 0, "used_hint": True}]}
@@ -87,6 +87,16 @@ def test_wrong_bank_graduates_after_two_corrects():
     assert analysis.wrong_bank(results, graduate_count=2) == [("s", "c2")]
 
 
+def test_wrong_word_zh_lookup_ignores_case():
+    # 克漏字挖的字可能是句首大寫（Proceeds），vocab 存的是小寫
+    results = [make_attempt(0, items=[item("c1", False, word="Win")])]
+    settings = {"current_level": "B2", "promote_threshold": 85,
+                "demote_threshold": 60, "window_size": 3,
+                "graduate_correct_count": 2}
+    out = analysis.build_analysis(results, settings, get_bundle)
+    assert out["wrong_words"][0]["zh"] == "勝利"
+
+
 def test_build_analysis_shape():
     results = [make_attempt(80, items=[item("c1", False)])]
     settings = {"current_level": "B2", "promote_threshold": 85,
@@ -97,3 +107,5 @@ def test_build_analysis_shape():
                         "wrong_words", "suggestion", "current_level"}
     assert out["wrong_words"][0]["word"] == "win"
     assert out["wrong_words"][0]["zh"] == "勝利"
+    # 走勢圖要畫升降級門檻線，門檻是 server 端的規則，所以由 server 給
+    assert out["thresholds"] == {"promote": 85, "demote": 60, "window": 3}

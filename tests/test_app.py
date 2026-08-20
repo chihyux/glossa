@@ -52,7 +52,7 @@ def test_article_bundle_and_404(client):
 
 
 def test_submit_attempt_grades_and_persists(client):
-    payload = {"slug": "s1", "mode": "mixed", "timed": False,
+    payload = {"slug": "s1", "mode": "reading", "timed": False,
                "duration_sec": 30, "overtime": False,
                "answers": [{"slug": "s1", "qid": "r1", "choice": 0,
                             "used_hint": False}]}
@@ -63,7 +63,7 @@ def test_submit_attempt_grades_and_persists(client):
 
 
 def test_wrong_questions_endpoint(client):
-    payload = {"slug": "s1", "mode": "mixed", "timed": False,
+    payload = {"slug": "s1", "mode": "reading", "timed": False,
                "duration_sec": 30, "overtime": False,
                "answers": [{"slug": "s1", "qid": "c1", "choice": 1,
                             "used_hint": False}]}
