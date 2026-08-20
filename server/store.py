@@ -41,7 +41,8 @@ def list_articles(data_dir: Path) -> list[dict]:
         scores = [r["score"] for r in results if r.get("slug") == slug]
         rows.append({
             "slug": slug, "title": meta["title"], "published": meta["published"],
-            "cefr": meta.get("cefr"), "metrics": meta.get("metrics", {}),
+            "cefr": meta.get("cefr"), "category": meta.get("category"),
+            "metrics": meta.get("metrics", {}),
             "best_score": max(scores) if scores else None,
             "last_score": scores[-1] if scores else None,
             "attempts": len(scores),
