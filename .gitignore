@@ -4,6 +4,7 @@ data/articles/
 # 個人學習資料
 data/results.json
 data/reports/
+data/wordlists.json
 
 docs/superpowers/specs/
 docs/superpowers/plans/
