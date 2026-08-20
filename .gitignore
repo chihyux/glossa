@@ -6,6 +6,7 @@ data/results.json
 data/reports/
 
 docs/superpowers/specs/
+docs/superpowers/plans/
 
 # Python
 __pycache__/
