@@ -93,3 +93,65 @@ def test_incomplete_bundle_returns_message_not_traceback(client, tmp_path):
     res = client.get("/api/articles/s1")
     assert res.status_code == 404
     assert "資料不完整" in res.get_json()["error"]
+
+
+def test_wordlist_create_list_and_name_rules(client):
+    created = client.post("/api/wordlists", json={"name": "科技字彙"}).get_json()
+    assert created["id"] == "wl-1" and created["count"] == 0
+    assert client.get("/api/wordlists").get_json()["wordlists"][0]["name"] == "科技字彙"
+    assert client.post("/api/wordlists", json={"name": "  "}).status_code == 400
+    assert client.post("/api/wordlists", json={"name": "科技字彙"}).status_code == 400
+
+
+def test_wordlist_add_items_and_dedupe_report(client):
+    wid = client.post("/api/wordlists", json={"name": "L"}).get_json()["id"]
+    items = [{"word": "win", "pos": "n.", "zh": "勝利", "example": "x",
+              "source_slug": "s1"}]
+    assert client.post(f"/api/wordlists/{wid}/items",
+                       json={"items": items}).get_json() == {"added": 1, "skipped": 0}
+    assert client.post(f"/api/wordlists/{wid}/items",
+                       json={"items": items}).get_json() == {"added": 0, "skipped": 1}
+    assert client.get(f"/api/wordlists/{wid}").get_json()["items"][0]["word"] == "win"
+    assert client.post("/api/wordlists/wl-9/items",
+                       json={"items": items}).status_code == 404
+    assert client.get("/api/wordlists/wl-9").status_code == 404
+    # 空清單是合法輸入（spec 第七節），不該報錯
+    assert client.post(f"/api/wordlists/{wid}/items",
+                       json={"items": []}).get_json() == {"added": 0, "skipped": 0}
+
+
+def test_wordlist_delete_multi_word_item(client):
+    wid = client.post("/api/wordlists", json={"name": "L"}).get_json()["id"]
+    client.post(f"/api/wordlists/{wid}/items", json={"items": [
+        {"word": "poster child", "pos": "n.", "zh": "典型代表", "example": "x",
+         "source_slug": "s1"}]})
+    # 多詞條目在網址裡要編碼，這是 spec 特別點出的邊界
+    res = client.delete(f"/api/wordlists/{wid}/items/poster%20child")
+    assert res.get_json() == {"count": 0}
+    assert client.delete(f"/api/wordlists/{wid}/items/nope").status_code == 404
+
+
+def test_wordlist_rename_and_delete(client):
+    wid = client.post("/api/wordlists", json={"name": "舊名"}).get_json()["id"]
+    client.post("/api/wordlists", json={"name": "別的"})
+    assert client.patch(f"/api/wordlists/{wid}",
+                        json={"name": "新名"}).get_json()["name"] == "新名"
+    assert client.patch(f"/api/wordlists/{wid}",
+                        json={"name": "別的"}).status_code == 400
+    assert client.patch("/api/wordlists/wl-9", json={"name": "x"}).status_code == 404
+    assert client.delete(f"/api/wordlists/{wid}").get_json() == {"ok": True}
+    assert client.delete(f"/api/wordlists/{wid}").status_code == 404
+
+
+def test_wordlist_export_is_tab_separated_text(client):
+    wid = client.post("/api/wordlists", json={"name": "L"}).get_json()["id"]
+    client.post(f"/api/wordlists/{wid}/items", json={"items": [
+        {"word": "win", "pos": "n.", "zh": "勝利", "example": "We win here.",
+         "source_slug": "s1"}]})
+    plain = client.get(f"/api/wordlists/{wid}/export")
+    assert plain.mimetype == "text/plain"
+    assert plain.get_data(as_text=True) == "win\tn. 勝利"
+    assert "attachment" in plain.headers["Content-Disposition"]
+    with_example = client.get(f"/api/wordlists/{wid}/export?with_example=1")
+    assert with_example.get_data(as_text=True) == "win\tn. 勝利｜例：We win here."
+    assert client.get("/api/wordlists/wl-9/export").status_code == 404

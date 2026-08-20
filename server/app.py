@@ -1,13 +1,15 @@
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
-from flask import Flask, jsonify, request
+from flask import Flask, Response, jsonify, request
 
 # 直接用 python server/app.py 執行時，sys.path 只有 server/，補上 repo root
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import settings as settings_store
-from server import analysis, store
+from server import analysis, quizlet, store
+from server import wordlists as wordlists_store
 from server.schemas import LEVELS
 
 WEB_DIR = Path(__file__).resolve().parent.parent / "web"
@@ -93,6 +95,74 @@ def create_app(data_dir: Path | None = None) -> Flask:
         settings["current_level"] = level
         settings_store.save_settings(data_dir, settings)
         return jsonify({"ok": True, "current_level": level})
+
+    @app.get("/api/wordlists")
+    def list_wordlists():
+        return jsonify({"wordlists": wordlists_store.summaries(data_dir)})
+
+    @app.post("/api/wordlists")
+    def create_wordlist():
+        name = (request.get_json(force=True) or {}).get("name")
+        try:
+            return jsonify(wordlists_store.create_wordlist(data_dir, name))
+        except ValueError as exc:
+            return jsonify({"error": str(exc)}), 400
+
+    @app.get("/api/wordlists/<wid>")
+    def wordlist_detail(wid):
+        wordlist = wordlists_store.get_wordlist(data_dir, wid)
+        if wordlist is None:
+            return jsonify({"error": "單字表不存在"}), 404
+        return jsonify(wordlist)
+
+    @app.post("/api/wordlists/<wid>/items")
+    def add_wordlist_items(wid):
+        items = (request.get_json(force=True) or {}).get("items") or []
+        try:
+            return jsonify(wordlists_store.add_items(data_dir, wid, items))
+        except KeyError:
+            return jsonify({"error": "單字表不存在"}), 404
+
+    @app.delete("/api/wordlists/<wid>/items/<word>")
+    def delete_wordlist_item(wid, word):
+        try:
+            return jsonify({"count": wordlists_store.remove_item(data_dir, wid, word)})
+        except KeyError:
+            return jsonify({"error": "單字表或該單字不存在"}), 404
+
+    @app.patch("/api/wordlists/<wid>")
+    def rename_wordlist(wid):
+        name = (request.get_json(force=True) or {}).get("name")
+        try:
+            return jsonify(wordlists_store.rename_wordlist(data_dir, wid, name))
+        except KeyError:
+            return jsonify({"error": "單字表不存在"}), 404
+        except ValueError as exc:
+            return jsonify({"error": str(exc)}), 400
+
+    @app.delete("/api/wordlists/<wid>")
+    def delete_wordlist(wid):
+        try:
+            wordlists_store.delete_wordlist(data_dir, wid)
+        except KeyError:
+            return jsonify({"error": "單字表不存在"}), 404
+        return jsonify({"ok": True})
+
+    @app.get("/api/wordlists/<wid>/export")
+    def export_wordlist(wid):
+        wordlist = wordlists_store.get_wordlist(data_dir, wid)
+        if wordlist is None:
+            return jsonify({"error": "單字表不存在"}), 404
+        text = quizlet.to_quizlet(wordlist["items"],
+                                  with_example=request.args.get("with_example") == "1")
+        resp = Response(text, mimetype="text/plain")
+        resp.headers["Content-Type"] = "text/plain; charset=utf-8"
+        # 單字表名稱是中文，ASCII 檔名留給舊瀏覽器，filename* 給實際名稱
+        encoded = quote("glossa-" + wordlist["name"] + ".txt")
+        resp.headers["Content-Disposition"] = (
+            f'attachment; filename="glossa-{wid}.txt"; '
+            f"filename*=UTF-8''{encoded}")
+        return resp
 
     return app
 
