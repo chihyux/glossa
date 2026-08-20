@@ -43,6 +43,10 @@ def append_result(data_dir: Path, attempt: dict) -> None:
         json.dumps(results, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
+BUNDLE_FILES = [("content", "content.json"), ("vocab", "vocab.json"),
+                ("quiz", "quiz.json")]
+
+
 def list_articles(data_dir: Path) -> list[dict]:
     articles_dir = data_dir / "articles"
     if not articles_dir.exists():
@@ -56,6 +60,8 @@ def list_articles(data_dir: Path) -> list[dict]:
             continue  # 壞資料直接略過，不讓整個列表掛掉
         if meta.get("status") != "ready":
             continue
+        if any(not (md.parent / name).exists() for _, name in BUNDLE_FILES):
+            continue  # 三個產出檔沒齊，點進去也讀不了，列表直接略過
         slug = md.parent.name
         scores = [r["score"] for r in results if r.get("slug") == slug]
         rows.append({
@@ -74,7 +80,9 @@ def load_bundle(data_dir: Path, slug: str) -> dict | None:
         return None
     meta, _ = article_io.read_article(d / "article.md")
     bundle = {"meta": meta}
-    for key, name in [("content", "content.json"), ("vocab", "vocab.json"),
-                      ("quiz", "quiz.json")]:
-        bundle[key] = json.loads((d / name).read_text(encoding="utf-8"))
+    for key, name in BUNDLE_FILES:
+        try:
+            bundle[key] = json.loads((d / name).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return None  # 半套或壞掉的資料當成讀不到，呼叫端一律走缺資料的路徑
     return bundle

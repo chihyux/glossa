@@ -86,3 +86,10 @@ def test_report_endpoint_empty_then_filled(client, tmp_path):
     data = client.get("/api/report").get_json()
     assert data["report"] == "報告內容"
     assert data["name"] == "2026-08-20-review.md"
+
+
+def test_incomplete_bundle_returns_message_not_traceback(client, tmp_path):
+    (tmp_path / "articles" / "s1" / "vocab.json").unlink()
+    res = client.get("/api/articles/s1")
+    assert res.status_code == 404
+    assert "資料不完整" in res.get_json()["error"]

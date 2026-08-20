@@ -2,6 +2,7 @@ from collections import defaultdict
 from datetime import datetime
 
 from server.schemas import LEVELS
+from server.store import DEFAULTS
 
 
 def effective_score(items: list[dict], hint_weight: float) -> int:
@@ -23,7 +24,7 @@ def find_question(quiz: dict, qid: str) -> tuple[str, dict] | None:
 
 
 def grade_attempt(payload: dict, get_bundle) -> dict:
-    hint_weight = payload.get("hint_weight", 0.5)
+    hint_weight = payload.get("hint_weight", DEFAULTS["hint_weight"])
     items: list[dict] = []
     for ans in payload["answers"]:
         bundle = get_bundle(ans["slug"])

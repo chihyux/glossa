@@ -58,3 +58,16 @@ def test_save_settings_keeps_trailing_newline(tmp_path):
     # settings.json 進版控，少了結尾換行每次存檔都會多出無意義 diff
     store.save_settings(tmp_path, {"current_level": "C1"})
     assert (tmp_path / "settings.json").read_text(encoding="utf-8").endswith("\n")
+
+
+def test_load_bundle_none_when_files_incomplete(tmp_path):
+    make_article(tmp_path, "a-ready")
+    (tmp_path / "articles" / "a-ready" / "vocab.json").unlink()
+    assert store.load_bundle(tmp_path, "a-ready") is None
+
+
+def test_list_articles_skips_incomplete_bundle(tmp_path):
+    make_article(tmp_path, "a-ready")
+    make_article(tmp_path, "b-broken")
+    (tmp_path / "articles" / "b-broken" / "quiz.json").unlink()
+    assert [a["slug"] for a in store.list_articles(tmp_path)] == ["a-ready"]

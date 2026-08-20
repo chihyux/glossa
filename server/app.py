@@ -36,7 +36,7 @@ def create_app(data_dir: Path | None = None) -> Flask:
     def article(slug):
         bundle = get_bundle(slug)
         if bundle is None:
-            return jsonify({"error": "文章不存在"}), 404
+            return jsonify({"error": "文章不存在，或翻譯出題的資料不完整"}), 404
         return jsonify(bundle)
 
     @app.post("/api/attempts")
