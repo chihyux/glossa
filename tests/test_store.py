@@ -52,3 +52,9 @@ def test_results_roundtrip(tmp_path):
     assert store.load_results(tmp_path) == []
     store.append_result(tmp_path, {"slug": "a", "score": 50})
     assert store.load_results(tmp_path)[0]["score"] == 50
+
+
+def test_save_settings_keeps_trailing_newline(tmp_path):
+    # settings.json 進版控，少了結尾換行每次存檔都會多出無意義 diff
+    store.save_settings(tmp_path, {"current_level": "C1"})
+    assert (tmp_path / "settings.json").read_text(encoding="utf-8").endswith("\n")

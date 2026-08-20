@@ -26,7 +26,7 @@ def load_settings(data_dir: Path) -> dict:
 
 def save_settings(data_dir: Path, settings: dict) -> None:
     (data_dir / "settings.json").write_text(
-        json.dumps(settings, ensure_ascii=False, indent=2), encoding="utf-8")
+        json.dumps(settings, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def load_results(data_dir: Path) -> list[dict]:
@@ -40,7 +40,7 @@ def append_result(data_dir: Path, attempt: dict) -> None:
     results = load_results(data_dir)
     results.append(attempt)
     (data_dir / "results.json").write_text(
-        json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
+        json.dumps(results, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 def list_articles(data_dir: Path) -> list[dict]:
