@@ -1,0 +1,8 @@
+flask
+requests
+feedparser
+trafilatura
+wordfreq
+jsonschema
+PyYAML
+pytest
