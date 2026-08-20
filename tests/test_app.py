@@ -41,6 +41,8 @@ def test_articles_list(client):
     data = client.get("/api/articles").get_json()
     assert data["articles"][0]["slug"] == "s1"
     assert data["settings"]["current_level"] == "B2"
+    # 錯題畢業次數是前端文案要用的可調參數，一併曝給前端
+    assert data["settings"]["graduate_correct_count"] == 2
 
 
 def test_article_bundle_and_404(client):
@@ -74,3 +76,13 @@ def test_update_level_validates(client):
     ok = client.post("/api/level", json={"level": "C1"})
     assert ok.get_json() == {"ok": True, "current_level": "C1"}
     assert client.post("/api/level", json={"level": "Z9"}).status_code == 400
+
+
+def test_report_endpoint_empty_then_filled(client, tmp_path):
+    assert client.get("/api/report").get_json()["report"] is None
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    (reports / "2026-08-20-review.md").write_text("報告內容", encoding="utf-8")
+    data = client.get("/api/report").get_json()
+    assert data["report"] == "報告內容"
+    assert data["name"] == "2026-08-20-review.md"

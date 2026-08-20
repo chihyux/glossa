@@ -1,6 +1,10 @@
+import sys
 from pathlib import Path
 
 from flask import Flask, jsonify, request
+
+# 直接用 python server/app.py 執行時，sys.path 只有 server/，補上 repo root
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from server import analysis, store
 from server.schemas import LEVELS
@@ -24,7 +28,7 @@ def create_app(data_dir: Path | None = None) -> Flask:
         s = store.load_settings(data_dir)
         exposed = {k: s[k] for k in ["current_level", "exam_style",
                                      "seconds_per_reading", "seconds_per_cloze",
-                                     "hint_weight"]}
+                                     "hint_weight", "graduate_correct_count"]}
         return jsonify({"articles": store.list_articles(data_dir),
                         "settings": exposed})
 
@@ -69,6 +73,15 @@ def create_app(data_dir: Path | None = None) -> Flask:
             questions.append({**q, "type": typ, "slug": slug,
                               "article_title": bundle["meta"]["title"]})
         return jsonify({"questions": questions})
+
+    @app.get("/api/report")
+    def latest_report():
+        reports = sorted((data_dir / "reports").glob("*.md")) \
+            if (data_dir / "reports").exists() else []
+        if not reports:
+            return jsonify({"report": None})
+        return jsonify({"report": reports[-1].read_text(encoding="utf-8"),
+                        "name": reports[-1].name})
 
     @app.post("/api/level")
     def update_level():
