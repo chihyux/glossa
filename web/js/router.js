@@ -1,0 +1,21 @@
+async function route() {
+  const el = document.getElementById("app");
+  const [name, param] = location.hash.replace(/^#\/?/, "").split("/");
+  const view = {
+    "": window.renderList,
+    "read": window.renderReader,
+    "quiz": window.renderQuiz,
+    "retry": window.renderRetry,
+    "analysis": window.renderAnalysis,
+  }[name || ""];
+  if (!view) { el.textContent = "頁面不存在"; return; }
+  el.textContent = "載入中…";
+  try {
+    await view(el, param);
+  } catch (err) {
+    el.textContent = `錯誤：${err.message}`;
+  }
+}
+
+window.addEventListener("hashchange", route);
+window.addEventListener("DOMContentLoaded", route);

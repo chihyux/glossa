@@ -1,0 +1,39 @@
+:root {
+  --fg: #1a1a1a; --bg: #fafaf7; --accent: #2563eb; --muted: #777;
+  --ok: #16a34a; --bad: #dc2626; --card: #fff; --border: #ddd;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, "PingFang TC", sans-serif;
+       color: var(--fg); background: var(--bg); }
+nav { display: flex; gap: 1.2rem; padding: .8rem 1.2rem; background: var(--card);
+      border-bottom: 1px solid var(--border); }
+nav a { text-decoration: none; color: var(--fg); font-weight: 600; }
+nav a:first-child { color: var(--accent); }
+main { max-width: 860px; margin: 1.5rem auto; padding: 0 1rem; }
+table { width: 100%; border-collapse: collapse; background: var(--card); }
+th, td { padding: .5rem .6rem; border-bottom: 1px solid var(--border);
+         text-align: left; }
+.btn { display: inline-block; padding: .3rem .8rem; border-radius: 6px;
+       background: var(--accent); color: #fff; text-decoration: none;
+       border: none; font-size: 1rem; cursor: pointer; }
+.btn.secondary { background: var(--muted); }
+.muted { color: var(--muted); font-size: .9rem; }
+.filter { margin-bottom: .8rem; }
+.card { background: var(--card); border: 1px solid var(--border);
+        border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+.sent { cursor: pointer; }
+.sent .zh { display: none; color: var(--accent); }
+.sent.open .zh { display: block; }
+.layout { display: grid; grid-template-columns: 1fr 240px; gap: 1rem; }
+@media (max-width: 700px) { .layout { grid-template-columns: 1fr; } }
+.vocab-item { margin-bottom: .5rem; font-size: .92rem; }
+.option { display: block; margin: .25rem 0; padding: .45rem .6rem;
+          border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }
+.option.selected { border-color: var(--accent); background: #eff4ff; }
+.option.correct { border-color: var(--ok); background: #f0fdf4; }
+.option.wrong { border-color: var(--bad); background: #fef2f2; }
+.timer { font-variant-numeric: tabular-nums; font-weight: 700; }
+.timer.overtime { color: var(--bad); }
+.bar { height: 10px; background: var(--accent); border-radius: 5px; }
+.bar-track { background: #e5e7eb; border-radius: 5px; margin: 2px 0 8px; }
+.result-ok { color: var(--ok); } .result-bad { color: var(--bad); }
