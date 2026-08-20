@@ -71,6 +71,7 @@ async function renderAnalysis(el) {
   const btn = el.querySelector("#apply-level");
   if (btn) btn.addEventListener("click", async () => {
     await apiPost("/api/level", { level: a.suggestion.to });
+    refreshLevel();
     renderAnalysis(el);
   });
 

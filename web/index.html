@@ -4,18 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>glossa</title>
+<script>
+  // 在畫面繪製前就套用主題，避免深色偏好的人看到白底閃一下
+  try {
+    var saved = localStorage.getItem("glossa-theme");
+    if (saved) document.documentElement.dataset.theme = saved;
+  } catch (e) { /* localStorage 被關掉就跟系統偏好 */ }
+</script>
 <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-<nav>
-  <a href="#/">glossa</a>
-  <a href="#/retry">錯題重練</a>
-  <a href="#/analysis">學習分析</a>
-  <a href="#/wordlists">單字表</a>
-</nav>
-<main id="app">載入中…</main>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#/">glossa</a>
+    <nav>
+      <a href="#/" data-route="">文章</a>
+      <a href="#/retry" data-route="retry">錯題重練</a>
+      <a href="#/analysis" data-route="analysis">學習分析</a>
+      <a href="#/wordlists" data-route="wordlists">單字表</a>
+    </nav>
+    <div class="side-foot">
+      <div class="levelbox">目前等級<b id="level">－</b></div>
+      <button class="btn secondary" id="theme-toggle" aria-live="polite">主題</button>
+    </div>
+  </aside>
+  <main id="app">載入中…</main>
+</div>
 <script src="/js/util.js"></script>
 <script src="/js/api.js"></script>
+<script src="/js/shell.js"></script>
 <script src="/js/list.js"></script>
 <script src="/js/reader.js"></script>
 <script src="/js/quiz.js"></script>

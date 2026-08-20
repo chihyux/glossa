@@ -1,5 +1,6 @@
 async function route() {
   const el = document.getElementById("app");
+  markActiveNav();
   const [name, param] = location.hash.replace(/^#\/?/, "").split("/");
   const view = {
     "": window.renderList,
