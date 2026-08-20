@@ -1,5 +1,6 @@
 async function route() {
   const el = document.getElementById("app");
+  el.classList.remove("wide");   // 只有測驗頁需要加寬
   markActiveNav();
   const [name, param] = location.hash.replace(/^#\/?/, "").split("/");
   const view = {

@@ -138,6 +138,21 @@ td { font-variant-numeric:tabular-nums; }
 .vocab-item b { font-size:var(--t3); }
 .vocab-item i { color:var(--muted); margin-left:var(--s1); }
 
+/* 測驗：左欄原文、右欄題目 */
+#app.wide { --content:1180px; }
+.quiz-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:var(--s5); align-items:start; }
+.quiz-layout.single { grid-template-columns:minmax(0,1fr); }
+.quiz-pane { position:sticky; top:var(--s5); max-height:calc(100vh - var(--s6));
+  overflow-y:auto; }
+.quiz-pane h4 { margin:0 0 var(--s3); font-size:var(--t2); color:var(--muted); }
+.quiz-pane p { margin:0 0 var(--s4); line-height:1.8; }
+.pane-review .pane-zh, .quiz-pane .pane-zh { display:block; margin-top:var(--s2);
+  padding-left:var(--s4); border-left:2px solid var(--accent-line);
+  color:var(--fg2); font-size:var(--t2); line-height:1.7; }
+details.card summary { cursor:pointer; font-weight:600; }
+details.card .pane-review { margin-top:var(--s4); }
+
 /* 測驗 */
 .option { display:block; margin:var(--s2) 0; padding:12px var(--s4);
   border:1px solid var(--border); border-radius:var(--r2); background:var(--surface);
@@ -160,6 +175,8 @@ td { font-variant-numeric:tabular-nums; }
   display:flex; align-items:center; justify-content:center; padding:var(--s4); }
 .overlay .panel { max-width:420px; width:100%; margin:0; }
 
+@media (max-width:960px) { .quiz-layout { grid-template-columns:minmax(0,1fr); }
+  .quiz-pane { position:static; max-height:none; } }
 @media (max-width:860px) {
   /* grid 的 align-content 預設會把 auto 列撐開，橫列會多出一塊空白 */
   .shell { grid-template-columns:1fr; grid-template-rows:auto 1fr; }
