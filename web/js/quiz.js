@@ -5,50 +5,6 @@ function articleHtml(content, withZh) {
       ? `<span class="pane-zh">${s.zh}</span>` : ""}</span>`).join(" ")}</p>`).join("");
 }
 
-const FILL_NOTICE = `<p class="muted">填空題不提供原文：答案字原封不動在原文裡，
-  對照著看就沒有測驗意義了。交卷後這一欄會解鎖，並附上中譯。</p>`;
-
-// 捲到哪一題就決定原文欄給不給看。用捲動位置直接算，不用 IntersectionObserver：
-// 它的 callback 只會給「狀態改變」的項目，當成「目前可見的全部」用會漏。
-function watchPane(el, content) {
-  const title = el.querySelector("#pane-title");
-  const body = el.querySelector("#pane-body");
-  const article = articleHtml(content, false);
-  const cards = [...el.querySelectorAll(".card[data-qid]")];
-  let locked = null;
-
-  const setPane = (isFill) => {
-    if (isFill === locked) return;
-    locked = isFill;
-    title.textContent = isFill ? "原文（填空題作答中鎖定）" : "原文";
-    body.innerHTML = isFill ? FILL_NOTICE : article;
-  };
-
-  const update = () => {
-    // 越過視窗上方 30% 那條線的最後一題，就是目前在作答的題目
-    const line = window.innerHeight * 0.3;
-    let current = cards[0];
-    for (const card of cards) {
-      if (card.getBoundingClientRect().top <= line) current = card;
-    }
-    setPane(current.dataset.fill === "1");
-  };
-
-  // 不用 requestAnimationFrame 節流：背景分頁不會執行 rAF，這欄就永遠不更新。
-  // 幾十個 getBoundingClientRect 直接算就好。
-  const onScroll = () => {
-    if (!document.body.contains(cards[0])) {   // 換頁後就不必再算
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      return;
-    }
-    update();
-  };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  update();
-}
-
 function shuffle(arr) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -81,11 +37,9 @@ async function renderQuiz(el, slug) {
 
   el.innerHTML = `<div class="card"><h2>測驗設定</h2>
     <p>題型：<select id="qtype">
-      <option value="mixed">混合</option>
       <option value="reading">閱讀</option>
       <option value="cloze">克漏字</option></select>
-    題數：<select id="qcount"><option>10</option><option>20</option>
-      <option>40</option></select></p>
+    題數：<select id="qcount"><option>10</option><option>20</option></select></p>
     <p><label><input type="checkbox" id="timed"> 限時模擬考</label></p>
     <p class="muted">作答時閱讀題會同時顯示原文；克漏字不顯示原文，
       中譯與中文提示都要交卷後才出現。</p>
@@ -94,20 +48,13 @@ async function renderQuiz(el, slug) {
   el.querySelector("#start").addEventListener("click", () => {
     const qtype = el.querySelector("#qtype").value;
     const count = parseInt(el.querySelector("#qcount").value, 10);
-    const reading = shuffle(quiz.reading.map(q => prepQuestion(q, slug, "reading")));
-    const cloze = shuffle(quiz.cloze.map(q => prepQuestion(q, slug, "cloze")));
-    let picked;
-    if (qtype === "reading") picked = reading.slice(0, count);
-    else if (qtype === "cloze") picked = cloze.slice(0, count);
-    else {
-      const half = Math.ceil(count / 2);
-      const readingPart = reading.slice(0, Math.min(half, reading.length));
-      picked = [...readingPart, ...cloze.slice(0, count - readingPart.length)];
-    }
-    // 給原文看的題目排前面，原文欄只在中間切換一次，不會邊捲邊閃
-    const questions = [...picked.filter(q => !q.fill), ...picked.filter(q => q.fill)];
+    // 規格上閱讀題不含填空（填空一律歸克漏字）。舊資料若還有填空型閱讀題，
+    // 這裡先濾掉，免得原文欄把答案送出去；跑過 /regen 後這個過濾不會攔到東西。
+    const pool = quiz[qtype].map(q => prepQuestion(q, slug, qtype))
+      .filter(q => qtype === "cloze" || !q.fill);
+    const questions = shuffle(pool).slice(0, count);
     runQuizSession(el, questions, {
-      mode: qtype === "mixed" ? "mixed" : qtype,
+      mode: qtype,
       settings,
       timed: el.querySelector("#timed").checked,
       backHash: `#/read/${slug}`,
@@ -128,23 +75,23 @@ function runQuizSession(el, questions, opts) {
                               : settings.seconds_per_cloze), 0) : null;
 
   const qHtml = questions.map((q, n) => `
-    <div class="card" data-qid="${q.qid}" data-fill="${q.fill ? "1" : "0"}">
+    <div class="card" data-qid="${q.qid}">
       <b>${n + 1}. ${q.prompt}</b>
       ${q.options.map((o, i) =>
         `<label class="option" data-q="${q.qid}" data-i="${i}">${o}</label>`).join("")}
     </div>`).join("");
 
-  const pane = opts.content && questions.some(q => !q.fill);
-  if (pane) document.getElementById("app").classList.add("wide");
+  // 閱讀題（理解題）可以對照原文；克漏字的答案字就在原文裡，一律不給
+  const pane = opts.content && opts.mode === "reading";
+  // 只有雙欄的閱讀題需要加寬，克漏字回到單欄寬度
+  document.getElementById("app").classList.toggle("wide", pane);
   el.innerHTML = `<div id="timer-box" class="card" ${opts.timed ? "" : "hidden"}>
       剩餘 <span class="timer" id="timer"></span></div>
     <div class="quiz-layout${pane ? "" : " single"}">
-      ${pane ? `<aside class="quiz-pane card"><h4 id="pane-title">原文</h4>
-        <div id="pane-body">${articleHtml(opts.content, false)}</div></aside>` : ""}
+      ${pane ? `<aside class="quiz-pane card"><h4>原文</h4>
+        ${articleHtml(opts.content, false)}</aside>` : ""}
       <div>${qHtml}<button class="btn" id="submit">交卷</button></div>
     </div>`;
-
-  if (pane) watchPane(el, opts.content);
 
   el.querySelectorAll(".option").forEach(opt => opt.addEventListener("click", () => {
     const { q, i } = opt.dataset;
