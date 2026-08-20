@@ -1,0 +1,167 @@
+// 三個入口共用同一個加入流程，文案與去重回報只有一份
+async function addToWordlist(items) {
+  if (!items.length) return;
+  const { wordlists } = await apiGet("/api/wordlists");
+  const panel = document.createElement("div");
+  panel.className = "overlay";
+  panel.innerHTML = `<div class="card panel">
+    <h3>加入單字表（${items.length} 個字）</h3>
+    ${wordlists.length ? `<p>選擇單字表：
+      <select id="wl-pick">${wordlists.map(w =>
+        `<option value="${w.id}">${w.name}（${w.count}）</option>`).join("")}
+      </select></p>` : `<p class="muted">還沒有單字表，輸入名稱新建一份。</p>`}
+    <p>或新建：<input id="wl-new" placeholder="單字表名稱"></p>
+    <p id="wl-msg" class="muted"></p>
+    <p><button class="btn" id="wl-ok">加入</button>
+       <button class="btn secondary" id="wl-cancel">關閉</button></p>
+  </div>`;
+  document.body.appendChild(panel);
+
+  const close = () => panel.remove();
+  panel.querySelector("#wl-cancel").addEventListener("click", close);
+  panel.querySelector("#wl-ok").addEventListener("click", async () => {
+    const msg = panel.querySelector("#wl-msg");
+    const newName = panel.querySelector("#wl-new").value.trim();
+    const pick = panel.querySelector("#wl-pick");
+    try {
+      const target = newName ? await apiPost("/api/wordlists", { name: newName })
+                             : { id: pick && pick.value };
+      if (!target.id) { msg.textContent = "請選一份單字表或輸入新名稱"; return; }
+      const res = await apiPost(`/api/wordlists/${target.id}/items`, { items });
+      msg.textContent = `已加入 ${res.added} 筆，跳過 ${res.skipped} 筆重複`;
+      panel.querySelector("#wl-ok").disabled = true;
+      setTimeout(close, 1500);
+    } catch (err) {
+      msg.textContent = `失敗：${err.message}`;
+    }
+  });
+}
+
+// 批改頁與分析頁手上只有單字與中文提示，缺詞性與例句，用文章 vocab 補齊。
+// 同一篇只抓一次，批次加入時等於按 slug 分組。
+const bundleCache = new Map();
+async function vocabItemFor(slug, word, fallback) {
+  if (slug) {
+    if (!bundleCache.has(slug)) {
+      bundleCache.set(slug, apiGet(`/api/articles/${slug}`).catch(() => null));
+    }
+    const bundle = await bundleCache.get(slug);
+    const hit = bundle && bundle.vocab.find(
+      v => v.word.toLowerCase() === word.toLowerCase());
+    if (hit) return { ...hit, source_slug: slug };
+  }
+  return { word, pos: "", zh: fallback.zh || "", example: fallback.example || "",
+           source_slug: slug || null };
+}
+
+// 就地二次確認，不用 window.confirm（瀏覽器 modal 會卡住自動化驗收）
+function confirmOnce(btn, onConfirm) {
+  const original = btn.textContent;
+  let armed = false;
+  let timer = null;
+  btn.addEventListener("click", async () => {
+    if (!armed) {
+      armed = true;
+      btn.textContent = "確定刪除？";
+      timer = setTimeout(() => { armed = false; btn.textContent = original; }, 4000);
+      return;
+    }
+    clearTimeout(timer);
+    await onConfirm();
+  });
+}
+
+async function renderWordlists(el, wid) {
+  const { wordlists } = await apiGet("/api/wordlists");
+  const opened = wid ? await apiGet(`/api/wordlists/${wid}`) : null;
+
+  const rows = wordlists.map(w => `
+    <tr><td><a href="#/wordlists/${w.id}">${w.name}</a></td>
+    <td>${w.count} 筆</td><td>${w.created_at.slice(0, 10)}</td>
+    <td><button class="btn secondary rename-btn" data-id="${w.id}"
+        data-name="${w.name}">改名</button>
+      <button class="btn secondary del-list" data-id="${w.id}">刪除</button></td>
+    </tr>`).join("");
+
+  el.innerHTML = `
+    <div class="card"><h2>單字表</h2>
+      <p>新建：<input id="new-name" placeholder="單字表名稱">
+        <button class="btn" id="create">建立</button>
+        <span id="create-msg" class="muted"></span></p>
+      <table><thead><tr><th>名稱</th><th>筆數</th><th>建立</th><th></th></tr></thead>
+      <tbody>${rows || `<tr><td colspan=4 class="muted">還沒有單字表。閱讀頁的生字側欄、測驗批改頁、學習分析頁都可以加入單字。</td></tr>`}</tbody></table>
+    </div>
+    ${opened ? `<div class="card"><h3>${opened.name}</h3>
+      <table><thead><tr><th>單字</th><th>詞性</th><th>中文</th><th>出處</th><th></th></tr></thead>
+      <tbody>${opened.items.map(i => `<tr>
+        <td><b>${i.word}</b></td><td>${i.pos || ""}</td><td>${i.zh || ""}</td>
+        <td>${i.source_slug ? `<a href="#/read/${i.source_slug}">原文</a>` : "－"}</td>
+        <td><button class="btn secondary del-item"
+            data-word="${i.word}">刪除</button></td></tr>`).join("")
+        || `<tr><td colspan=5 class="muted">這份還沒有單字。</td></tr>`}</tbody></table>
+      <h4>匯出到 Quizlet</h4>
+      <p><label><input type="checkbox" id="with-example"> 含例句</label>
+        <a class="btn" id="download" href="/api/wordlists/${opened.id}/export"
+           download>下載 .txt</a></p>
+      <p class="muted">全選複製下面的文字，貼進 Quizlet 的 Import 欄，
+        分隔選「Tab」與「New line」。</p>
+      <textarea id="export-text" rows="8" readonly></textarea>
+    </div>` : ""}`;
+
+  el.querySelector("#create").addEventListener("click", async () => {
+    const name = el.querySelector("#new-name").value.trim();
+    try {
+      await apiPost("/api/wordlists", { name });
+      renderWordlists(el, wid);
+    } catch (err) {
+      el.querySelector("#create-msg").textContent = err.message;
+    }
+  });
+
+  el.querySelectorAll(".rename-btn").forEach(btn =>
+    btn.addEventListener("click", async () => {
+      const input = document.createElement("input");
+      input.value = btn.dataset.name;
+      btn.replaceWith(input);
+      input.focus();
+      input.addEventListener("keydown", async (e) => {
+        if (e.key !== "Enter") return;
+        try {
+          await apiSend(`/api/wordlists/${btn.dataset.id}`, "PATCH",
+                        { name: input.value.trim() });
+        } catch (err) {
+          el.querySelector("#create-msg").textContent = err.message;
+        }
+        renderWordlists(el, wid);
+      });
+    }));
+
+  el.querySelectorAll(".del-list").forEach(btn => confirmOnce(btn, async () => {
+    await apiSend(`/api/wordlists/${btn.dataset.id}`, "DELETE");
+    location.hash = "#/wordlists";
+    renderWordlists(el, null);
+  }));
+
+  if (!opened) return;
+
+  el.querySelectorAll(".del-item").forEach(btn => confirmOnce(btn, async () => {
+    // 多詞條目（poster child）要編碼才不會把網址切斷
+    await apiSend(`/api/wordlists/${opened.id}/items/` +
+                  encodeURIComponent(btn.dataset.word), "DELETE");
+    renderWordlists(el, wid);
+  }));
+
+  const exportUrl = () => `/api/wordlists/${opened.id}/export` +
+    (el.querySelector("#with-example").checked ? "?with_example=1" : "");
+  const refreshExport = async () => {
+    const res = await fetch(exportUrl());
+    el.querySelector("#export-text").value = await res.text();
+    el.querySelector("#download").href = exportUrl();
+  };
+  el.querySelector("#with-example").addEventListener("change", refreshExport);
+  await refreshExport();
+}
+
+window.addToWordlist = addToWordlist;
+window.vocabItemFor = vocabItemFor;
+window.renderWordlists = renderWordlists;

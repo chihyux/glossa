@@ -13,3 +13,13 @@ async function apiPost(path, body) {
   if (!res.ok) throw new Error((await res.json()).error || res.statusText);
   return res.json();
 }
+
+async function apiSend(path, method, body) {
+  const res = await fetch(path, {
+    method,
+    headers: body ? { "Content-Type": "application/json" } : {},
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (!res.ok) throw new Error((await res.json()).error || res.statusText);
+  return res.status === 204 ? null : res.json();
+}

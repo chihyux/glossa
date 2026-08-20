@@ -7,6 +7,7 @@ async function route() {
     "quiz": window.renderQuiz,
     "retry": window.renderRetry,
     "analysis": window.renderAnalysis,
+    "wordlists": window.renderWordlists,
   }[name || ""];
   if (!view) { el.textContent = "頁面不存在"; return; }
   el.textContent = "載入中…";

@@ -37,3 +37,8 @@ th, td { padding: .5rem .6rem; border-bottom: 1px solid var(--border);
 .bar { height: 10px; background: var(--accent); border-radius: 5px; }
 .bar-track { background: #e5e7eb; border-radius: 5px; margin: 2px 0 8px; }
 .result-ok { color: var(--ok); } .result-bad { color: var(--bad); }
+.overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, .35);
+           display: flex; align-items: center; justify-content: center; }
+.overlay .panel { max-width: 420px; width: 90%; margin: 0; }
+textarea { width: 100%; font-family: ui-monospace, monospace; font-size: .9rem; }
+input[type="text"], input:not([type]) { padding: .3rem .4rem; }
