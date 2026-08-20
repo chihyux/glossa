@@ -17,6 +17,7 @@
   --t1:12px; --t2:13px; --t3:15px; --t4:17px; --t5:20px; --t6:26px;
   --r1:8px; --r2:12px; --r3:16px; --rp:99px; --control-h:39px;
   --content:940px; --sidebar:216px;
+  --article-en:ui-serif, Georgia, "Times New Roman", serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark) {
@@ -124,19 +125,68 @@ th { font-size:var(--t1); font-weight:600; letter-spacing:.04em; color:var(--mut
 tbody tr:last-child td { border-bottom:none; }
 td { font-variant-numeric:tabular-nums; }
 
-/* 閱讀頁：中譯用細線帶進去，線色獨立於強調色 */
-.layout { display:grid; grid-template-columns:minmax(0,1fr) 240px; gap:var(--s5);
+/* 閱讀頁：英文正文用 serif，中譯用細線帶進去，線色獨立於強調色 */
+.meta { margin:calc(-1 * var(--s3)) 0 var(--s4); }
+.reader-tools { display:flex; gap:var(--s3); margin-bottom:var(--s5); }
+.layout { display:grid; grid-template-columns:minmax(0,1fr) 262px; gap:var(--s5);
   align-items:start; }
+.article-body { font-family:var(--article-en); }
+.article-body p { margin:0 0 var(--s5); max-width:68ch; font-size:var(--t4);
+  line-height:1.8; }
 .sent { cursor:pointer; }
+.sent:hover .en { text-decoration:underline; text-decoration-color:var(--accent-line);
+  text-underline-offset:3px; }
 .sent .zh { display:none; }
 .sent.open .zh { display:block; margin-top:var(--s2); padding-left:var(--s4);
-  border-left:2px solid var(--accent-line); color:var(--fg2); font-size:var(--t2);
-  line-height:1.7; }
-#article-body p { margin:0 0 var(--s5); line-height:1.8; }
-.vocab-item { padding:var(--s3) 0; border-bottom:1px solid var(--border); font-size:var(--t2); }
+  border-left:2px solid var(--accent-line); color:var(--fg2);
+  font-family:ui-sans-serif,-apple-system,"PingFang TC",sans-serif;
+  font-size:var(--t2); line-height:1.7; }
+.vocab-panel { position:sticky; top:var(--s5); max-height:calc(100vh - var(--s6));
+  display:flex; flex-direction:column; }
+.vocab-head { display:flex; flex-direction:column; gap:var(--s3);
+  padding-bottom:var(--s3); border-bottom:1px solid var(--border); }
+.vocab-head h4 { margin:0; }
+.vocab-list { margin:0; padding:0; list-style:none; overflow-y:auto; }
+.vocab-item { padding:var(--s3) 0; border-bottom:1px solid var(--border);
+  font-size:var(--t2); }
 .vocab-item:last-child { border-bottom:none; }
+.vocab-item label { display:block; }
 .vocab-item b { font-size:var(--t3); }
 .vocab-item i { color:var(--muted); margin-left:var(--s1); }
+.vocab-item p { margin:var(--s1) 0 0; font-size:var(--t1); line-height:1.5;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical;
+  overflow:hidden; }
+
+/* 文章列表：卡片格線 */
+.page-head { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s5);
+  margin-bottom:var(--s5); }
+.page-head h1 { margin:0; }
+.page-head .tools { display:flex; align-items:center; gap:var(--s2);
+  font-size:var(--t2); color:var(--fg2); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(258px, 1fr));
+  gap:var(--s4); }
+.grid.all-filtered::after { content:"這個條件下沒有文章。"; color:var(--muted);
+  font-size:var(--t2); }
+.article-card { display:flex; flex-direction:column; margin-bottom:0; }
+.article-card[hidden] { display:none; }   /* display:flex 會蓋掉 hidden 的預設值 */
+.article-card h3 { margin:0 0 var(--s3); }
+.article-card h3 a { color:var(--fg); text-decoration:none; }
+.article-card h3 a:hover { color:var(--accent-text); }
+.article-card .btn { margin-top:auto; align-self:flex-start; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:var(--s3); }
+.chip { font-size:var(--t1); font-weight:600; padding:4px 10px; border-radius:var(--rp);
+  background:var(--accent-soft); color:var(--accent-text); }
+.chip.plain { background:var(--surface2); color:var(--fg2); }
+.stats { font-size:var(--t2); color:var(--muted); margin-bottom:var(--s4); }
+.stats b { color:var(--fg); font-variant-numeric:tabular-nums; }
+.empty code { background:var(--surface2); padding:2px 6px; border-radius:4px;
+  font-size:var(--t2); }
+.list-card { display:flex; flex-direction:column; margin-bottom:0; }
+.list-card.on { outline:2px solid var(--accent); }
+.list-card h3 { margin:0 0 var(--s4); }
+.list-card h3 a { color:var(--fg); text-decoration:none; }
+.list-card h3 a:hover { color:var(--accent-text); }
+.row-actions { display:flex; gap:var(--s2); margin-top:auto; }
 
 /* 測驗：左欄原文、右欄題目 */
 #app.wide { --content:1180px; }

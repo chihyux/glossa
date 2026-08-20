@@ -2,27 +2,34 @@ async function renderReader(el, slug) {
   const { meta, content, vocab } = await apiGet(`/api/articles/${slug}`);
 
   const paras = content.paragraphs.map(p => `<p>${p.sentences.map(s => `
-    <span class="sent"><span class="en">${s.en}</span>
-    <span class="zh">${s.zh}</span></span>`).join(" ")}</p>`).join("");
+    <span class="sent"><span class="en">${escapeHtml(s.en)}</span>
+    <span class="zh">${escapeHtml(s.zh)}</span></span>`).join(" ")}</p>`).join("");
 
-  const vocabHtml = vocab.map((v, i) => `<div class="vocab-item">
+  const vocabHtml = vocab.map((v, i) => `<li class="vocab-item">
     <label><input type="checkbox" class="vocab-pick" data-i="${i}">
-    <b>${v.word}</b></label> <i>${v.pos}</i> ${v.zh}
-    <div class="muted">${v.example}</div></div>`).join("");
+      <b>${escapeHtml(v.word)}</b> <i>${escapeHtml(v.pos)}</i>
+      ${escapeHtml(v.zh)}</label>
+    <p class="muted">${escapeHtml(v.example)}</p></li>`).join("");
 
   el.innerHTML = `
-    <h2>${meta.title}</h2>
-    <div class="muted">${meta.published}｜CEFR ${meta.cefr}
-      ｜<a href="${meta.url}" target="_blank" rel="noreferrer">原文</a></div>
-    <p>
-      <button class="btn" id="toggle-all">展開全部中文</button>
-      <a class="btn secondary" href="#/quiz/${slug}">開始測驗</a>
-    </p>
+    <div class="page-head"><h1>${escapeHtml(meta.title)}</h1></div>
+    <div class="muted meta">${escapeHtml(meta.published)}
+      ｜CEFR ${escapeHtml(meta.cefr)}
+      ${meta.category ? `｜${escapeHtml(meta.category)}` : ""}
+      ｜<a href="${escapeAttr(meta.url)}" target="_blank" rel="noreferrer">原文</a></div>
+    <div class="reader-tools">
+      <button class="btn secondary" id="toggle-all">展開全部中文</button>
+      <a class="btn" href="#/quiz/${encodeURIComponent(slug)}">開始測驗</a>
+    </div>
     <div class="layout">
-      <div class="card" id="article-body">${paras}</div>
-      <aside class="card"><h3>生字</h3>
-        <p><button class="btn" id="add-vocab" disabled>加入單字表</button></p>
-        ${vocabHtml}</aside>
+      <article class="card article-body" id="article-body">${paras}</article>
+      <aside class="card vocab-panel">
+        <div class="vocab-head">
+          <h4>生字 <span class="muted">${vocab.length}</span></h4>
+          <button class="btn" id="add-vocab" disabled>加入單字表</button>
+        </div>
+        <ul class="vocab-list">${vocabHtml}</ul>
+      </aside>
     </div>`;
 
   el.querySelectorAll(".sent").forEach(s =>
@@ -39,7 +46,11 @@ async function renderReader(el, slug) {
   const picks = () => [...el.querySelectorAll(".vocab-pick:checked")]
     .map(c => vocab[Number(c.dataset.i)]);
   el.querySelectorAll(".vocab-pick").forEach(c =>
-    c.addEventListener("change", () => { addBtn.disabled = picks().length === 0; }));
+    c.addEventListener("change", () => {
+      const n = picks().length;
+      addBtn.disabled = n === 0;
+      addBtn.textContent = n ? `加入單字表（${n}）` : "加入單字表";
+    }));
   addBtn.addEventListener("click", () => addToWordlist(
     picks().map(v => ({ word: v.word, pos: v.pos, zh: v.zh, example: v.example,
                         source_slug: slug }))));

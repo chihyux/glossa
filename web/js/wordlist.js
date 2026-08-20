@@ -75,36 +75,52 @@ async function renderWordlists(el, wid) {
   const { wordlists } = await apiGet("/api/wordlists");
   const opened = wid ? await apiGet(`/api/wordlists/${wid}`) : null;
 
-  const rows = wordlists.map(w => `
-    <tr><td><a href="#/wordlists/${w.id}">${w.name}</a></td>
-    <td>${w.count} 筆</td><td>${w.created_at.slice(0, 10)}</td>
-    <td><button class="btn secondary rename-btn" data-id="${w.id}"
-        data-name="${escapeAttr(w.name)}">改名</button>
-      <button class="btn secondary del-list" data-id="${w.id}">刪除</button></td>
-    </tr>`).join("");
+  const cards = wordlists.map(w => `
+    <article class="card list-card${opened && w.id === opened.id ? " on" : ""}">
+      <div class="chips"><span class="chip">${w.count} 筆</span>
+        <span class="chip plain">${escapeHtml(w.created_at.slice(0, 10))}</span></div>
+      <h3><a href="#/wordlists/${encodeURIComponent(w.id)}">${escapeHtml(w.name)}</a></h3>
+      <div class="row-actions">
+        <button class="btn secondary rename-btn" data-id="${escapeAttr(w.id)}"
+          data-name="${escapeAttr(w.name)}">改名</button>
+        <button class="btn secondary del-list" data-id="${escapeAttr(w.id)}">刪除</button>
+      </div>
+    </article>`).join("");
 
   el.innerHTML = `
-    <div class="card"><h2>單字表</h2>
-      <p>新建：<input id="new-name" placeholder="單字表名稱">
+    <div class="page-head"><h1>單字表</h1>
+      <div class="tools">
+        <input id="new-name" placeholder="新單字表名稱">
         <button class="btn" id="create">建立</button>
-        <span id="create-msg" class="muted"></span></p>
-      <table><thead><tr><th>名稱</th><th>筆數</th><th>建立</th><th></th></tr></thead>
-      <tbody>${rows || `<tr><td colspan=4 class="muted">還沒有單字表。閱讀頁的生字側欄、測驗批改頁、學習分析頁都可以加入單字。</td></tr>`}</tbody></table>
+        <span id="create-msg" class="muted"></span>
+      </div>
     </div>
-    ${opened ? `<div class="card"><h3>${opened.name}</h3>
-      <table><thead><tr><th>單字</th><th>詞性</th><th>中文</th><th>出處</th><th></th></tr></thead>
-      <tbody>${opened.items.map(i => `<tr>
-        <td><b>${i.word}</b></td><td>${i.pos || ""}</td><td>${i.zh || ""}</td>
-        <td>${i.source_slug ? `<a href="#/read/${i.source_slug}">原文</a>` : "－"}</td>
-        <td><button class="btn secondary del-item"
-            data-word="${escapeAttr(i.word)}">刪除</button></td></tr>`).join("")
-        || `<tr><td colspan=5 class="muted">這份還沒有單字。</td></tr>`}</tbody></table>
+    ${cards ? `<div class="grid">${cards}</div>` : `<div class="card empty">
+      還沒有單字表。閱讀頁的生字側欄、測驗批改頁、學習分析頁都可以加入單字。</div>`}
+    ${opened ? `
+    <h2>${escapeHtml(opened.name)}</h2>
+    <div class="card">
+      ${opened.items.length ? `<table><thead><tr><th>單字</th><th>詞性</th>
+        <th>中文</th><th>出處</th><th></th></tr></thead><tbody>
+        ${opened.items.map(i => `<tr>
+          <td><b>${escapeHtml(i.word)}</b></td><td>${escapeHtml(i.pos)}</td>
+          <td>${escapeHtml(i.zh)}</td>
+          <td>${i.source_slug
+            ? `<a href="#/read/${encodeURIComponent(i.source_slug)}">原文</a>` : "－"}</td>
+          <td><button class="btn secondary del-item"
+            data-word="${escapeAttr(i.word)}">刪除</button></td></tr>`).join("")}
+        </tbody></table>`
+        : `<p class="muted">這份還沒有單字。</p>`}
+    </div>
+    <div class="card">
       <h4>匯出到 Quizlet</h4>
-      <p><label><input type="checkbox" id="with-example"> 含例句</label>
-        <a class="btn" id="download" href="/api/wordlists/${opened.id}/export"
-           download>下載 .txt</a></p>
       <p class="muted">全選複製下面的文字，貼進 Quizlet 的 Import 欄，
-        分隔選「Tab」與「New line」。</p>
+        分隔選「Tab」與「New line」。方向只有 glossa → Quizlet。</p>
+      <div class="reader-tools">
+        <label><input type="checkbox" id="with-example"> 含例句</label>
+        <a class="btn" id="download" href="/api/wordlists/${encodeURIComponent(opened.id)}/export"
+           download>下載 .txt</a>
+      </div>
       <textarea id="export-text" rows="8" readonly></textarea>
     </div>` : ""}`;
 
@@ -151,7 +167,7 @@ async function renderWordlists(el, wid) {
     renderWordlists(el, wid);
   }));
 
-  const exportUrl = () => `/api/wordlists/${opened.id}/export` +
+  const exportUrl = () => `/api/wordlists/${encodeURIComponent(opened.id)}/export` +
     (el.querySelector("#with-example").checked ? "?with_example=1" : "");
   const refreshExport = async () => {
     const res = await fetch(exportUrl());
