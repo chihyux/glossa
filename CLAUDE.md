@@ -12,7 +12,7 @@
 ## 慣例與底線
 
 - 中文輸出一律繁體中文
-- `data/`（文章、成績、報告）與 `docs/superpowers/specs/` 不進 git
+- `data/`（文章、成績、報告、單字表）與 `docs/superpowers/specs/` 不進 git
 - process 產出的 JSON 必須通過 `tests/` 的 schema 驗證才能把文章標為 `ready`
 - 可調參數（升降級門檻、提示權重、exam_style、抓取分類 categories、
   每題秒數、錯題畢業次數）集中在 `data/settings.json`，不要寫死在程式裡；
