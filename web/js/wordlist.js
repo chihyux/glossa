@@ -79,7 +79,7 @@ async function renderWordlists(el, wid) {
     <tr><td><a href="#/wordlists/${w.id}">${w.name}</a></td>
     <td>${w.count} 筆</td><td>${w.created_at.slice(0, 10)}</td>
     <td><button class="btn secondary rename-btn" data-id="${w.id}"
-        data-name="${w.name}">改名</button>
+        data-name="${escapeAttr(w.name)}">改名</button>
       <button class="btn secondary del-list" data-id="${w.id}">刪除</button></td>
     </tr>`).join("");
 
@@ -97,7 +97,7 @@ async function renderWordlists(el, wid) {
         <td><b>${i.word}</b></td><td>${i.pos || ""}</td><td>${i.zh || ""}</td>
         <td>${i.source_slug ? `<a href="#/read/${i.source_slug}">原文</a>` : "－"}</td>
         <td><button class="btn secondary del-item"
-            data-word="${i.word}">刪除</button></td></tr>`).join("")
+            data-word="${escapeAttr(i.word)}">刪除</button></td></tr>`).join("")
         || `<tr><td colspan=5 class="muted">這份還沒有單字。</td></tr>`}</tbody></table>
       <h4>匯出到 Quizlet</h4>
       <p><label><input type="checkbox" id="with-example"> 含例句</label>

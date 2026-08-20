@@ -49,8 +49,8 @@ async function renderAnalysis(el) {
     <tr><td><b>${w.word}</b></td><td>${w.zh ?? ""}</td>
     <td>${w.times_wrong} 次</td>
     <td><a href="#/read/${w.slug}">出處</a></td>
-    <td><button class="btn secondary add-wrong" data-word="${w.word}"
-        data-slug="${w.slug || ""}" data-zh="${w.zh || ""}">加入</button></td>
+    <td><button class="btn secondary add-wrong" data-word="${escapeAttr(w.word)}"
+        data-slug="${escapeAttr(w.slug)}" data-zh="${escapeAttr(w.zh)}">加入</button></td>
     </tr>`).join("");
 
   el.innerHTML = `

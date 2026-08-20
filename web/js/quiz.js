@@ -140,9 +140,9 @@ function showResults(el, questions, attempt, opts) {
         <div class="muted">${q.explanation || ""}</div>
         ${q.slug ? `<a href="#/read/${q.slug}">回原文對照</a>` : ""}
         ${(!it.correct && it.type === "cloze" && it.word) ? `
-          <button class="btn secondary add-word" data-word="${it.word}"
-            data-slug="${q.slug || ""}" data-zh="${q.hint_zh || ""}"
-            data-sentence="${q.prompt}">加入單字表</button>` : ""}
+          <button class="btn secondary add-word" data-word="${escapeAttr(it.word)}"
+            data-slug="${escapeAttr(q.slug)}" data-zh="${escapeAttr(q.hint_zh)}"
+            data-sentence="${escapeAttr(q.prompt)}">加入單字表</button>` : ""}
       </div>`;
     }).join("")}
     <a class="btn" href="${opts.backHash || "#/"}">返回</a>`;
