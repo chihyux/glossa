@@ -48,7 +48,10 @@ async function renderAnalysis(el) {
   const words = a.wrong_words.map(w => `
     <tr><td><b>${w.word}</b></td><td>${w.zh ?? ""}</td>
     <td>${w.times_wrong} 次</td>
-    <td><a href="#/read/${w.slug}">出處</a></td></tr>`).join("");
+    <td><a href="#/read/${w.slug}">出處</a></td>
+    <td><button class="btn secondary add-wrong" data-word="${w.word}"
+        data-slug="${w.slug || ""}" data-zh="${w.zh || ""}">加入</button></td>
+    </tr>`).join("");
 
   el.innerHTML = `
     <div class="card">目前等級：<b>${a.current_level}</b></div>
@@ -59,7 +62,8 @@ async function renderAnalysis(el) {
     <div class="card"><h3>成績走勢（最近 20 次）</h3>
       <table><thead><tr><th>日期</th><th>文章</th><th>CEFR</th>
       <th>分數</th><th>耗時</th></tr></thead><tbody>${trend}</tbody></table></div>
-    <div class="card"><h3>常錯單字</h3>
+    <div class="card"><h3>常錯單字
+      <button class="btn" id="add-all-wrong">全部加入單字表</button></h3>
       <table><tbody>${words || "<tr><td>尚無錯字</td></tr>"}</tbody></table></div>
     <div class="card"><h3>質性報告</h3><pre id="report">在 Claude Code 跑
 /review-progress 產生報告後顯示於此。</pre></div>`;
@@ -68,6 +72,21 @@ async function renderAnalysis(el) {
   if (btn) btn.addEventListener("click", async () => {
     await apiPost("/api/level", { level: a.suggestion.to });
     renderAnalysis(el);
+  });
+
+  const wrongItem = (data) => vocabItemFor(data.slug, data.word, { zh: data.zh });
+  el.querySelectorAll(".add-wrong").forEach(btn =>
+    btn.addEventListener("click", async () =>
+      addToWordlist([await wrongItem(btn.dataset)])));
+
+  const addAll = el.querySelector("#add-all-wrong");
+  if (addAll) addAll.addEventListener("click", async () => {
+    // vocabItemFor 內部按 slug 快取，同一篇只會抓一次
+    const items = [];
+    for (const btn of el.querySelectorAll(".add-wrong")) {
+      items.push(await wrongItem(btn.dataset));
+    }
+    addToWordlist(items);
   });
 
   const { report } = await apiGet("/api/report");

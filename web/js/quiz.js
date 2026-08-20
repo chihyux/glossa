@@ -139,9 +139,21 @@ function showResults(el, questions, attempt, opts) {
         }).join("")}</div>
         <div class="muted">${q.explanation || ""}</div>
         ${q.slug ? `<a href="#/read/${q.slug}">回原文對照</a>` : ""}
+        ${(!it.correct && it.type === "cloze" && it.word) ? `
+          <button class="btn secondary add-word" data-word="${it.word}"
+            data-slug="${q.slug || ""}" data-zh="${q.hint_zh || ""}"
+            data-sentence="${q.prompt}">加入單字表</button>` : ""}
       </div>`;
     }).join("")}
     <a class="btn" href="${opts.backHash || "#/"}">返回</a>`;
+
+  el.querySelectorAll(".add-word").forEach(btn =>
+    btn.addEventListener("click", async () => {
+      const { word, slug, zh, sentence } = btn.dataset;
+      // vocab 對不到就退回題目自帶的中文提示與句子
+      const item = await vocabItemFor(slug, word, { zh, example: sentence });
+      addToWordlist([item]);
+    }));
 }
 
 window.renderQuiz = renderQuiz;
