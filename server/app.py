@@ -31,7 +31,7 @@ def create_app(data_dir: Path | None = None) -> Flask:
         s = settings_store.load_settings(data_dir)
         exposed = {k: s[k] for k in ["current_level", "exam_style",
                                      "seconds_per_reading", "seconds_per_cloze",
-                                     "hint_weight", "graduate_correct_count"]}
+                                     "graduate_correct_count"]}
         return jsonify({"articles": store.list_articles(data_dir),
                         "settings": exposed})
 
@@ -45,8 +45,6 @@ def create_app(data_dir: Path | None = None) -> Flask:
     @app.post("/api/attempts")
     def submit():
         payload = request.get_json(force=True)
-        settings = settings_store.load_settings(data_dir)
-        payload["hint_weight"] = settings["hint_weight"]
         try:
             attempt = analysis.grade_attempt(payload, get_bundle)
         except (KeyError, TypeError) as exc:

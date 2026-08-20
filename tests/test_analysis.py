@@ -30,10 +30,14 @@ def item(qid, correct, used_hint=False, typ="cloze", word="win", diff="hard"):
             "used_hint": used_hint}
 
 
-def test_effective_score_discounts_hinted_correct():
+def test_score_is_plain_accuracy():
+    # 提示只在交卷後的檢討畫面出現，所以答對就是答對，沒有折分
     items = [item("c1", True, used_hint=True), item("c2", True), item("c3", False)]
-    # (0.5 + 1 + 0) / 3 = 50%
-    assert analysis.effective_score(items, hint_weight=0.5) == 50
+    assert analysis.score_percent(items) == 67
+
+
+def test_score_of_empty_attempt_is_zero():
+    assert analysis.score_percent([]) == 0
 
 
 def test_grade_attempt_marks_correctness_and_word():
@@ -46,26 +50,28 @@ def test_grade_attempt_marks_correctness_and_word():
     assert r1["correct"] is False and r1["answer"] == 0
     assert c1["correct"] is True and c1["word"] == "win"
     assert attempt["cefr"] == "B2"
-    assert attempt["score"] == 25  # (0 + 0.5) / 2
+    assert attempt["score"] == 50  # 一對一錯
+    # 作答期間拿不到提示，所以交卷 payload 說用了提示也不採信
+    assert c1["used_hint"] is False
 
 
 def test_level_suggestion_up_at_threshold():
     settings = {"current_level": "B2", "promote_threshold": 85,
-                "demote_threshold": 60, "window_size": 3, "hint_weight": 0.5}
+                "demote_threshold": 60, "window_size": 3}
     results = [make_attempt(85), make_attempt(85), make_attempt(85)]
     assert analysis.level_suggestion(results, settings) == {"direction": "up", "to": "C1"}
 
 
 def test_level_suggestion_down_below_threshold():
     settings = {"current_level": "B2", "promote_threshold": 85,
-                "demote_threshold": 60, "window_size": 3, "hint_weight": 0.5}
+                "demote_threshold": 60, "window_size": 3}
     results = [make_attempt(59), make_attempt(59), make_attempt(59)]
     assert analysis.level_suggestion(results, settings) == {"direction": "down", "to": "B1"}
 
 
 def test_level_suggestion_ignores_retry_and_needs_window():
     settings = {"current_level": "B2", "promote_threshold": 85,
-                "demote_threshold": 60, "window_size": 3, "hint_weight": 0.5}
+                "demote_threshold": 60, "window_size": 3}
     results = [make_attempt(90), make_attempt(90),
                make_attempt(90, mode="wrong-retry")]
     assert analysis.level_suggestion(results, settings) is None  # 有效只有 2 次
@@ -84,7 +90,7 @@ def test_wrong_bank_graduates_after_two_corrects():
 def test_build_analysis_shape():
     results = [make_attempt(80, items=[item("c1", False)])]
     settings = {"current_level": "B2", "promote_threshold": 85,
-                "demote_threshold": 60, "window_size": 3, "hint_weight": 0.5,
+                "demote_threshold": 60, "window_size": 3,
                 "graduate_correct_count": 2}
     out = analysis.build_analysis(results, settings, get_bundle)
     assert set(out) >= {"by_type", "by_difficulty", "by_cefr", "trend",

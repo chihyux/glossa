@@ -2,17 +2,12 @@ from collections import defaultdict
 from datetime import datetime
 
 from server.schemas import LEVELS
-from settings import DEFAULTS
 
 
-def effective_score(items: list[dict], hint_weight: float) -> int:
+def score_percent(items: list[dict]) -> int:
     if not items:
         return 0
-    total = 0.0
-    for it in items:
-        if it["correct"]:
-            total += hint_weight if it["used_hint"] else 1.0
-    return round(100 * total / len(items))
+    return round(100 * sum(1 for it in items if it["correct"]) / len(items))
 
 
 def find_question(quiz: dict, qid: str) -> tuple[str, dict] | None:
@@ -24,7 +19,6 @@ def find_question(quiz: dict, qid: str) -> tuple[str, dict] | None:
 
 
 def grade_attempt(payload: dict, get_bundle) -> dict:
-    hint_weight = payload.get("hint_weight", DEFAULTS["hint_weight"])
     items: list[dict] = []
     for ans in payload["answers"]:
         bundle = get_bundle(ans["slug"])
@@ -35,7 +29,8 @@ def grade_attempt(payload: dict, get_bundle) -> dict:
             "word": q["options"][q["answer"]] if typ == "cloze" else None,
             "choice": ans["choice"], "answer": q["answer"],
             "correct": ans["choice"] == q["answer"],
-            "used_hint": bool(ans.get("used_hint")),
+            # 作答期間拿不到提示，欄位保留只為了讀得懂舊紀錄
+            "used_hint": False,
         })
     retry = payload["mode"] == "wrong-retry"
     cefr = None if retry else get_bundle(payload["slug"])["meta"].get("cefr")
@@ -43,7 +38,7 @@ def grade_attempt(payload: dict, get_bundle) -> dict:
         "slug": None if retry else payload["slug"],
         "date": datetime.now().astimezone().isoformat(),
         "mode": payload["mode"], "cefr": cefr,
-        "score": effective_score(items, hint_weight), "total": len(items),
+        "score": score_percent(items), "total": len(items),
         "duration_sec": payload.get("duration_sec"),
         "timed": bool(payload.get("timed")),
         "overtime": bool(payload.get("overtime")),

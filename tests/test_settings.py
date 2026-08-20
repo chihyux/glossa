@@ -14,6 +14,11 @@ def test_defaults_include_categories():
     assert settings.DEFAULTS["categories"] == ["tech"]
 
 
+def test_hint_weight_is_retired():
+    # 提示改成只在檢討畫面出現，折分機制不存在了
+    assert "hint_weight" not in settings.DEFAULTS
+
+
 def test_save_keeps_trailing_newline(tmp_path):
     # settings.json 進版控，少了結尾換行每次存檔都會多出無意義 diff
     settings.save_settings(tmp_path, {"current_level": "C1"})

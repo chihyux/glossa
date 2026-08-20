@@ -43,6 +43,7 @@ def test_articles_list(client):
     assert data["settings"]["current_level"] == "B2"
     # 錯題畢業次數是前端文案要用的可調參數，一併曝給前端
     assert data["settings"]["graduate_correct_count"] == 2
+    assert "hint_weight" not in data["settings"]
 
 
 def test_article_bundle_and_404(client):
