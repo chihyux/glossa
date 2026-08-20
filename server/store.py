@@ -3,31 +3,6 @@ from pathlib import Path
 
 from fetcher import article_io
 
-DEFAULT_DATA_DIR = Path(__file__).resolve().parent.parent / "data"
-
-DEFAULTS = {
-    "exam_style": "entrance",
-    "current_level": "B2",
-    "promote_threshold": 85,
-    "demote_threshold": 60,
-    "window_size": 3,
-    "hint_weight": 0.5,
-    "seconds_per_reading": 75,
-    "seconds_per_cloze": 45,
-    "graduate_correct_count": 2,
-}
-
-
-def load_settings(data_dir: Path) -> dict:
-    path = data_dir / "settings.json"
-    stored = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    return {**DEFAULTS, **stored}
-
-
-def save_settings(data_dir: Path, settings: dict) -> None:
-    (data_dir / "settings.json").write_text(
-        json.dumps(settings, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
 
 def load_results(data_dir: Path) -> list[dict]:
     path = data_dir / "results.json"

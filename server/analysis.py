@@ -2,7 +2,7 @@ from collections import defaultdict
 from datetime import datetime
 
 from server.schemas import LEVELS
-from server.store import DEFAULTS
+from settings import DEFAULTS
 
 
 def effective_score(items: list[dict], hint_weight: float) -> int:

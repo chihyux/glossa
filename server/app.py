@@ -6,6 +6,7 @@ from flask import Flask, jsonify, request
 # 直接用 python server/app.py 執行時，sys.path 只有 server/，補上 repo root
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import settings as settings_store
 from server import analysis, store
 from server.schemas import LEVELS
 
@@ -13,7 +14,7 @@ WEB_DIR = Path(__file__).resolve().parent.parent / "web"
 
 
 def create_app(data_dir: Path | None = None) -> Flask:
-    data_dir = data_dir or store.DEFAULT_DATA_DIR
+    data_dir = data_dir or settings_store.DEFAULT_DATA_DIR
     app = Flask(__name__, static_folder=str(WEB_DIR), static_url_path="")
 
     def get_bundle(slug):
@@ -25,7 +26,7 @@ def create_app(data_dir: Path | None = None) -> Flask:
 
     @app.get("/api/articles")
     def articles():
-        s = store.load_settings(data_dir)
+        s = settings_store.load_settings(data_dir)
         exposed = {k: s[k] for k in ["current_level", "exam_style",
                                      "seconds_per_reading", "seconds_per_cloze",
                                      "hint_weight", "graduate_correct_count"]}
@@ -42,7 +43,7 @@ def create_app(data_dir: Path | None = None) -> Flask:
     @app.post("/api/attempts")
     def submit():
         payload = request.get_json(force=True)
-        settings = store.load_settings(data_dir)
+        settings = settings_store.load_settings(data_dir)
         payload["hint_weight"] = settings["hint_weight"]
         try:
             attempt = analysis.grade_attempt(payload, get_bundle)
@@ -54,11 +55,11 @@ def create_app(data_dir: Path | None = None) -> Flask:
     @app.get("/api/analysis")
     def analysis_view():
         return jsonify(analysis.build_analysis(
-            store.load_results(data_dir), store.load_settings(data_dir), get_bundle))
+            store.load_results(data_dir), settings_store.load_settings(data_dir), get_bundle))
 
     @app.get("/api/wrong-questions")
     def wrong_questions():
-        settings = store.load_settings(data_dir)
+        settings = settings_store.load_settings(data_dir)
         keys = analysis.wrong_bank(store.load_results(data_dir),
                                    settings["graduate_correct_count"])
         questions = []
@@ -88,9 +89,9 @@ def create_app(data_dir: Path | None = None) -> Flask:
         level = (request.get_json(force=True) or {}).get("level")
         if level not in LEVELS:
             return jsonify({"error": "等級不合法"}), 400
-        settings = store.load_settings(data_dir)
+        settings = settings_store.load_settings(data_dir)
         settings["current_level"] = level
-        store.save_settings(data_dir, settings)
+        settings_store.save_settings(data_dir, settings)
         return jsonify({"ok": True, "current_level": level})
 
     return app

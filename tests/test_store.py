@@ -21,13 +21,6 @@ def make_article(data_dir: Path, slug: str, status="ready", cefr="B2"):
         (d / name).write_text(json.dumps(payload))
 
 
-def test_settings_defaults_merge(tmp_path):
-    (tmp_path / "settings.json").write_text(json.dumps({"current_level": "C1"}))
-    s = store.load_settings(tmp_path)
-    assert s["current_level"] == "C1"
-    assert s["promote_threshold"] == 85  # 缺的欄位補預設
-
-
 def test_list_articles_only_ready_with_scores(tmp_path):
     make_article(tmp_path, "a-ready")
     make_article(tmp_path, "b-fetched", status="fetched")
@@ -52,12 +45,6 @@ def test_results_roundtrip(tmp_path):
     assert store.load_results(tmp_path) == []
     store.append_result(tmp_path, {"slug": "a", "score": 50})
     assert store.load_results(tmp_path)[0]["score"] == 50
-
-
-def test_save_settings_keeps_trailing_newline(tmp_path):
-    # settings.json 進版控，少了結尾換行每次存檔都會多出無意義 diff
-    store.save_settings(tmp_path, {"current_level": "C1"})
-    assert (tmp_path / "settings.json").read_text(encoding="utf-8").endswith("\n")
 
 
 def test_load_bundle_none_when_files_incomplete(tmp_path):
