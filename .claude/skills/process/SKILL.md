@@ -1,6 +1,6 @@
 ---
-name: process-article
-description: 對 status fetched 的文章產生逐句翻譯、生字、40 題測驗與 CEFR 分級。/process 觸發。
+name: process
+description: 對 status fetched 的文章產生逐句翻譯、生字、40 題測驗與 CEFR 分級。用法 /process。
 ---
 
 對 `data/articles/*/article.md` 中每篇 `status: fetched` 的文章，依序執行：
