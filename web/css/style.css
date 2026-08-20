@@ -88,9 +88,15 @@ a { color:var(--accent-text); }
 .filter { display:flex; align-items:center; gap:var(--s3); margin-bottom:var(--s4);
   font-size:var(--t2); color:var(--fg2); }
 select, input[type="text"], input:not([type]) {
-  font-family:inherit; font-size:var(--t3); color:var(--fg); min-height:var(--control-h);
+  font-family:inherit; font-size:var(--t3); color:var(--fg); height:var(--control-h);
   background:var(--surface); border:1px solid var(--border); border-radius:var(--r1);
   padding:0 var(--s3); }
+/* 原生 select 的文字不會因為容器變高而重新居中，多出來的高度全落在下方。
+   關掉原生外觀自己畫箭頭，行高等於內容高，垂直位置才不看平台臉色。 */
+select {
+  appearance:none; line-height:calc(var(--control-h) - 2px); padding-right:34px;
+  background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5 L6 6.5 L11 1.5' fill='none' stroke='%238a8a93' stroke-width='1.8' stroke-linecap='round'/></svg>");
+  background-repeat:no-repeat; background-position:right 12px center; }
 input[type="checkbox"] { accent-color:var(--accent); width:15px; height:15px; }
 label { cursor:pointer; }
 textarea { width:100%; font-family:ui-monospace,monospace; font-size:var(--t2);
