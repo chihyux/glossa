@@ -3,6 +3,9 @@ from datetime import datetime
 
 from server.schemas import LEVELS
 
+# 不綁任何文章的答題模式：沒有 slug 也沒有 cefr，不列入走勢圖與升降級判定
+BANKLESS_MODES = ("wrong-retry", "grammar")
+
 
 def score_percent(items: list[dict]) -> int:
     if not items:
@@ -18,24 +21,28 @@ def find_question(quiz: dict, qid: str) -> tuple[str, dict] | None:
     return None
 
 
-def grade_attempt(payload: dict, get_bundle) -> dict:
+def grade_attempt(payload: dict, get_bundle, find_grammar=None) -> dict:
     items: list[dict] = []
     for ans in payload["answers"]:
-        bundle = get_bundle(ans["slug"])
-        typ, q = find_question(bundle["quiz"], ans["qid"])
+        if ans.get("slug"):
+            typ, q = find_question(get_bundle(ans["slug"])["quiz"], ans["qid"])
+        else:
+            typ, q = "grammar", find_grammar(ans["qid"])  # 文法題不屬於任何文章
         items.append({
-            "slug": ans["slug"], "qid": ans["qid"], "type": typ,
+            "slug": ans.get("slug"), "qid": ans["qid"], "type": typ,
             "difficulty": q["difficulty"],
             "word": q["options"][q["answer"]] if typ == "cloze" else None,
+            # 文法點要跟著紀錄存，不能事後回題庫查：題庫的題目日後可能被改掉
+            "point": q.get("point"),
             "choice": ans["choice"], "answer": q["answer"],
             "correct": ans["choice"] == q["answer"],
             # 作答期間拿不到提示，欄位保留只為了讀得懂舊紀錄
             "used_hint": False,
         })
-    retry = payload["mode"] == "wrong-retry"
-    cefr = None if retry else get_bundle(payload["slug"])["meta"].get("cefr")
+    bankless = payload["mode"] in BANKLESS_MODES
+    cefr = None if bankless else get_bundle(payload["slug"])["meta"].get("cefr")
     return {
-        "slug": None if retry else payload["slug"],
+        "slug": None if bankless else payload["slug"],
         "date": datetime.now().astimezone().isoformat(),
         "mode": payload["mode"], "cefr": cefr,
         "score": score_percent(items), "total": len(items),
@@ -85,12 +92,17 @@ def build_analysis(results: list[dict], settings: dict, get_bundle) -> dict:
     by_type = defaultdict(lambda: [0, 0])
     by_diff = defaultdict(lambda: [0, 0])
     by_cefr = defaultdict(lambda: [0, 0])
+    by_point = defaultdict(lambda: [0, 0])
     wrong_counts: dict[tuple[str, str | None], int] = defaultdict(int)
     for r in results:
+        # cefr 是空的代表這次不綁文章，錯題重練與文法題要各自成一桶不能混在一起
+        cefr_key = r.get("cefr") or ("grammar" if r["mode"] == "grammar" else "retry")
         for it in r["items"]:
-            for bucket, key in [(by_type, it["type"]),
-                                (by_diff, it["difficulty"]),
-                                (by_cefr, r.get("cefr") or "retry")]:
+            buckets = [(by_type, it["type"]), (by_diff, it["difficulty"]),
+                       (by_cefr, cefr_key)]
+            if it.get("point"):
+                buckets.append((by_point, it["point"]))
+            for bucket, key in buckets:
                 bucket[key][1] += 1
                 if it["correct"]:
                     bucket[key][0] += 1
@@ -109,11 +121,12 @@ def build_analysis(results: list[dict], settings: dict, get_bundle) -> dict:
 
     trend = [{"date": r["date"], "slug": r["slug"], "score": r["score"],
               "cefr": r.get("cefr"), "duration_sec": r.get("duration_sec")}
-             for r in results if r["mode"] != "wrong-retry"]
+             for r in results if r["mode"] not in BANKLESS_MODES]
 
     return {
         "by_type": _accuracy(by_type), "by_difficulty": _accuracy(by_diff),
-        "by_cefr": _accuracy(by_cefr), "trend": trend,
+        "by_cefr": _accuracy(by_cefr), "by_point": _accuracy(by_point),
+        "trend": trend,
         "wrong_words": wrong_words,
         "suggestion": level_suggestion(results, settings),
         "current_level": settings["current_level"],

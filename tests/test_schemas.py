@@ -44,6 +44,36 @@ def test_missing_file_fails(tmp_path):
     assert any("vocab.json" in e for e in errors)
 
 
+def make_grammar_item(**over):
+    return {"id": "g1", "level": "B2", "kind": "fill", "point": "分詞構句",
+            "sentence": "___ the report, she left the office.",
+            "options": ["Having finished", "Have finished", "Finished having",
+                        "To have finish"],
+            "answer": 0, "explanation": "E", "difficulty": "medium",
+            "created_at": "2026-09-03T10:00:00+08:00", **over}
+
+
+def test_grammar_bank_valid():
+    assert schemas.validate_grammar_bank([make_grammar_item()]) == []
+
+
+def test_grammar_bad_kind_fails():
+    errors = schemas.validate_grammar_bank([make_grammar_item(kind="rewrite")])
+    assert any("kind" in e for e in errors)
+
+
+def test_grammar_fill_without_blank_fails():
+    assert schemas.validate_grammar_bank(
+        [make_grammar_item(sentence="She left the office.")]) != []
+
+
+def test_grammar_error_segment_must_appear_once():
+    errors = schemas.validate_grammar_bank([make_grammar_item(
+        kind="error", sentence="She has been working and has been waiting.",
+        options=["She", "has been", "working", "waiting"], answer=1)])
+    assert any("恰好一次" in e for e in errors)
+
+
 def test_bad_answer_index_fails(tmp_path):
     quiz = make_quiz()
     quiz["cloze"][0]["answer"] = 4

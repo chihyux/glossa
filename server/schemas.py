@@ -54,6 +54,26 @@ QUIZ_SCHEMA = {
     },
 }
 
+GRAMMAR_SCHEMA = {
+    "type": "array", "items": {
+        "type": "object",
+        "required": ["id", "level", "kind", "point", "sentence", "options",
+                     "answer", "explanation", "difficulty", "created_at"],
+        # point 不設 enum：文法點清單只留在 /grammar skill 一份，
+        # 抄一份進來就會有兩份不同步的清單
+        "properties": {"id": {"type": "string", "minLength": 1},
+                       "level": {"enum": LEVELS},
+                       "kind": {"enum": ["fill", "error"]},
+                       "point": {"type": "string", "minLength": 1},
+                       "sentence": {"type": "string", "minLength": 1},
+                       "options": OPTIONS, "answer": ANSWER,
+                       "explanation": {"type": "string", "minLength": 1},
+                       "difficulty": DIFFICULTY,
+                       "created_at": {"type": "string", "minLength": 1}},
+        "if": {"properties": {"kind": {"const": "fill"}}, "required": ["kind"]},
+        "then": {"properties": {"sentence": {"pattern": "___"}}}},
+}
+
 FILES = {"content.json": CONTENT_SCHEMA, "vocab.json": VOCAB_SCHEMA,
          "quiz.json": QUIZ_SCHEMA}
 
@@ -76,10 +96,31 @@ def validate_article_dir(article_dir: Path) -> list[str]:
     return errors
 
 
+def validate_grammar_bank(bank) -> list[str]:
+    errors = [f"grammar.json {'/'.join(str(p) for p in err.absolute_path)}: {err.message}"
+              for err in Draft202012Validator(GRAMMAR_SCHEMA).iter_errors(bank)]
+    # 改錯題的選項是句中片段，作答者要自己在句子裡找；同一片段出現兩次題目就有歧義
+    for item in bank if isinstance(bank, list) else []:
+        if not isinstance(item, dict) or item.get("kind") != "error":
+            continue
+        sentence = item.get("sentence") or ""
+        for opt in item.get("options") or []:
+            times = sentence.count(opt) if isinstance(opt, str) else 0
+            if times != 1:
+                errors.append(f"grammar.json {item.get('id')}: 改錯題片段"
+                              f"「{opt}」在句中出現 {times} 次，必須恰好一次")
+    return errors
+
+
 if __name__ == "__main__":
-    root = Path(__file__).resolve().parent.parent / "data" / "articles"
-    target = root / sys.argv[1]
-    errs = validate_article_dir(target)
+    data_root = Path(__file__).resolve().parent.parent / "data"
+    if len(sys.argv) > 1 and sys.argv[1] == "--grammar":
+        bank_path = data_root / "grammar.json"
+        errs = validate_grammar_bank(
+            json.loads(bank_path.read_text(encoding="utf-8"))) \
+            if bank_path.exists() else ["grammar.json: 檔案不存在"]
+    else:
+        errs = validate_article_dir(data_root / "articles" / sys.argv[1])
     for e in errs:
         print(e, file=sys.stderr)
     print("驗證通過" if not errs else f"共 {len(errs)} 個錯誤")

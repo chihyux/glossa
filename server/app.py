@@ -8,7 +8,7 @@ from flask import Flask, Response, jsonify, request
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import settings as settings_store
-from server import analysis, quizlet, store
+from server import analysis, grammar, quizlet, store
 from server import wordlists as wordlists_store
 from server.schemas import LEVELS
 
@@ -22,6 +22,9 @@ def create_app(data_dir: Path | None = None) -> Flask:
     def get_bundle(slug):
         return store.load_bundle(data_dir, slug)
 
+    def find_grammar(qid):
+        return grammar.find(grammar.load_bank(data_dir), qid)
+
     @app.get("/")
     def index():
         return app.send_static_file("index.html")
@@ -31,6 +34,7 @@ def create_app(data_dir: Path | None = None) -> Flask:
         s = settings_store.load_settings(data_dir)
         exposed = {k: s[k] for k in ["current_level", "exam_style",
                                      "seconds_per_reading", "seconds_per_cloze",
+                                     "seconds_per_grammar",
                                      "graduate_correct_count"]}
         return jsonify({"articles": store.list_articles(data_dir),
                         "settings": exposed})
@@ -46,7 +50,7 @@ def create_app(data_dir: Path | None = None) -> Flask:
     def submit():
         payload = request.get_json(force=True)
         try:
-            attempt = analysis.grade_attempt(payload, get_bundle)
+            attempt = analysis.grade_attempt(payload, get_bundle, find_grammar)
         except (KeyError, TypeError) as exc:
             return jsonify({"error": f"交卷內容不合法: {exc}"}), 400
         store.append_result(data_dir, attempt)
@@ -57,6 +61,10 @@ def create_app(data_dir: Path | None = None) -> Flask:
         return jsonify(analysis.build_analysis(
             store.load_results(data_dir), settings_store.load_settings(data_dir), get_bundle))
 
+    @app.get("/api/grammar")
+    def grammar_bank():
+        return jsonify({"questions": grammar.load_bank(data_dir)})
+
     @app.get("/api/wrong-questions")
     def wrong_questions():
         settings = settings_store.load_settings(data_dir)
@@ -64,6 +72,14 @@ def create_app(data_dir: Path | None = None) -> Flask:
                                    settings["graduate_correct_count"])
         questions = []
         for slug, qid in keys:
+            if slug is None:  # 文法題不屬於任何文章，改從題庫找
+                q = find_grammar(qid)
+                if q is not None:
+                    # 重練頁把 article_title 當出處標籤印在題目後面，
+                    # 文法題沒有出處文章，就印文法點
+                    questions.append({**q, "type": "grammar", "slug": None,
+                                      "article_title": f"文法題：{q['point']}"})
+                continue
             bundle = get_bundle(slug)
             if bundle is None:
                 continue

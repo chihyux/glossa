@@ -7,6 +7,7 @@ async function route() {
     "": window.renderList,
     "read": window.renderReader,
     "quiz": window.renderQuiz,
+    "grammar": window.renderGrammar,
     "retry": window.renderRetry,
     "analysis": window.renderAnalysis,
     "wordlists": window.renderWordlists,

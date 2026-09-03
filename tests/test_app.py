@@ -27,6 +27,13 @@ def seed(data_dir: Path):
                     "options": ["win", "w2", "w3", "w4"], "answer": 0,
                     "hint_zh": "提示", "explanation": "E", "paragraph": 0,
                     "difficulty": "hard"}]}))
+    (data_dir / "grammar.json").write_text(json.dumps(
+        [{"id": "g1", "level": "B2", "kind": "fill", "point": "分詞構句",
+          "sentence": "___ the report, she left.",
+          "options": ["Having finished", "Have finished", "Finished having",
+                      "To have finish"],
+          "answer": 0, "explanation": "E", "difficulty": "medium",
+          "created_at": "2026-09-03T10:00:00+08:00"}]))
     (data_dir / "settings.json").write_text(json.dumps({"current_level": "B2"}))
 
 
@@ -43,6 +50,7 @@ def test_articles_list(client):
     assert data["settings"]["current_level"] == "B2"
     # 錯題畢業次數是前端文案要用的可調參數，一併曝給前端
     assert data["settings"]["graduate_correct_count"] == 2
+    assert data["settings"]["seconds_per_grammar"] == 40
     assert "hint_weight" not in data["settings"]
 
 
@@ -71,6 +79,25 @@ def test_wrong_questions_endpoint(client):
     qs = client.get("/api/wrong-questions").get_json()["questions"]
     assert qs[0]["id"] == "c1" and qs[0]["slug"] == "s1"
     assert qs[0]["article_title"] == "T"
+
+
+def test_grammar_bank_endpoint(client):
+    questions = client.get("/api/grammar").get_json()["questions"]
+    assert [q["id"] for q in questions] == ["g1"]
+
+
+def test_grammar_wrong_answer_reaches_wrong_bank(client):
+    payload = {"slug": None, "mode": "grammar", "timed": False,
+               "duration_sec": 40, "overtime": False,
+               "answers": [{"slug": None, "qid": "g1", "choice": 3}]}
+    assert client.post("/api/attempts", json=payload).get_json()["attempt"]["score"] == 0
+    qs = client.get("/api/wrong-questions").get_json()["questions"]
+    # 錯題本同一支 API 要從文章與題庫兩個來源找題
+    assert [q["id"] for q in qs] == ["g1"]
+    assert qs[0]["type"] == "grammar" and qs[0]["slug"] is None
+    assert qs[0]["article_title"] == "文法題：分詞構句"
+    # 文法題不綁文章，也不該混進成績走勢
+    assert client.get("/api/analysis").get_json()["trend"] == []
 
 
 def test_update_level_validates(client):

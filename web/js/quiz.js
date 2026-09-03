@@ -15,6 +15,12 @@ function articleHtml(content, withZh) {
     .join("");
 }
 
+const SECONDS_KEY = {
+  reading: "seconds_per_reading",
+  cloze: "seconds_per_cloze",
+  grammar: "seconds_per_grammar",
+};
+
 function shuffle(arr) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -32,8 +38,8 @@ function prepQuestion(q, slug, type) {
     slug,
     qid: q.id,
     type,
-    // 填空題的答案字原封不動在原文裡，作答時不能給原文看。
-    // 閱讀題也有填空型的文法題，所以判準是題目本身而不是題型。
+    // 填空題的答案字原封不動在原文裡，作答時不能給原文看。舊資料的閱讀題
+    // 可能還有填空題（現行規格已禁止），所以判準是題目本身而不是題型。
     fill: type === "cloze" || prompt.includes("___"),
     prompt,
     options: order.map((i) => q.options[i]),
@@ -86,14 +92,7 @@ function runQuizSession(el, questions, opts) {
   let overtime = false;
 
   const limitSec = opts.timed
-    ? questions.reduce(
-        (s, q) =>
-          s +
-          (q.type === "reading"
-            ? settings.seconds_per_reading
-            : settings.seconds_per_cloze),
-        0,
-      )
+    ? questions.reduce((s, q) => s + settings[SECONDS_KEY[q.type]], 0)
     : null;
 
   const qHtml = questions

@@ -24,10 +24,22 @@ def make_attempt(score, cefr="B2", mode="reading", items=None):
             "items": items or []}
 
 
-def item(qid, correct, used_hint=False, typ="cloze", word="win", diff="hard"):
-    return {"slug": "s", "qid": qid, "type": typ, "difficulty": diff,
-            "word": word, "choice": 0, "answer": 0, "correct": correct,
-            "used_hint": used_hint}
+def item(qid, correct, used_hint=False, typ="cloze", word="win", diff="hard",
+         point=None, slug="s"):
+    return {"slug": slug, "qid": qid, "type": typ, "difficulty": diff,
+            "word": word, "point": point, "choice": 0, "answer": 0,
+            "correct": correct, "used_hint": used_hint}
+
+
+GRAMMAR_Q = {"id": "g1", "kind": "fill", "point": "分詞構句",
+             "sentence": "___ the report, she left.",
+             "options": ["Having finished", "Have finished", "Finished having",
+                         "To have finish"],
+             "answer": 0, "explanation": "E", "difficulty": "hard"}
+
+
+def find_grammar(qid):
+    return GRAMMAR_Q if qid == GRAMMAR_Q["id"] else None
 
 
 def test_score_is_plain_accuracy():
@@ -53,6 +65,33 @@ def test_grade_attempt_marks_correctness_and_word():
     assert attempt["score"] == 50  # 一對一錯
     # 作答期間拿不到提示，所以交卷 payload 說用了提示也不採信
     assert c1["used_hint"] is False
+
+
+def test_grade_attempt_grades_grammar_without_article():
+    payload = {"slug": None, "mode": "grammar", "timed": False,
+               "duration_sec": 40, "overtime": False,
+               "answers": [{"slug": None, "qid": "g1", "choice": 0}]}
+    attempt = analysis.grade_attempt(payload, get_bundle, find_grammar)
+    g1 = attempt["items"][0]
+    assert g1["type"] == "grammar" and g1["correct"] is True
+    assert g1["point"] == "分詞構句"
+    assert g1["word"] is None  # 文法題的正解不是單字，不進單字表
+    assert attempt["slug"] is None and attempt["cefr"] is None
+
+
+def test_grammar_results_stay_out_of_trend_and_have_own_buckets():
+    settings = {"current_level": "B2", "promote_threshold": 85,
+                "demote_threshold": 60, "window_size": 3,
+                "graduate_correct_count": 2}
+    results = [make_attempt(80, items=[item("c1", True)]),
+               make_attempt(0, cefr=None, mode="grammar",
+                            items=[item("g1", False, typ="grammar", word=None,
+                                        point="分詞構句", slug=None)])]
+    out = analysis.build_analysis(results, settings, get_bundle)
+    assert len(out["trend"]) == 1  # 文法題不綁文章，不進成績走勢
+    assert out["by_point"]["分詞構句"]["pct"] == 0
+    # cefr 空的兩種模式要各自成一桶，文法題不能被算進錯題重練
+    assert set(out["by_cefr"]) == {"B2", "grammar"}
 
 
 def test_level_suggestion_up_at_threshold():

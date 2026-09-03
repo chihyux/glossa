@@ -699,6 +699,10 @@ details.card .pane-review {
 .bar-label {
   color: var(--fg2);
 }
+/* 文法點的標籤比 B2、cloze 之類的標籤長，只有那張圖要加寬標籤欄 */
+.card.wide-label .bar-row {
+  grid-template-columns: 112px minmax(0, 1fr) 42px 46px;
+}
 .bar-track {
   display: block;
   height: 8px;

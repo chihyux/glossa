@@ -60,7 +60,7 @@ function bindTip(node, text) {
 }
 
 // 單一系列的橫向長條：資料端圓角、起點貼齊基線、數值直接標在旁邊
-function barChart(title, bucket) {
+function barChart(title, bucket, cls = "") {
   const rows = Object.entries(bucket)
     .map(
       ([label, v]) => `
@@ -72,7 +72,7 @@ function barChart(title, bucket) {
     </div>`,
     )
     .join("");
-  return `<div class="card"><h4>${escapeHtml(title)}</h4>
+  return `<div class="card ${cls}"><h4>${escapeHtml(title)}</h4>
     ${rows || `<p class="muted">尚無資料</p>`}</div>`;
 }
 
@@ -166,6 +166,12 @@ async function renderAnalysis(el) {
       ${barChart("依題目難度", a.by_difficulty)}
       ${barChart("依文章 CEFR", a.by_cefr)}
     </div>
+    ${
+      // 沒做過文法題就不佔版面
+      Object.keys(a.by_point).length
+        ? barChart("依文法點", a.by_point, "wide-label")
+        : ""
+    }
     ${lineChart(a.trend.slice(-20), a.thresholds)}
     <div class="card"><h3>常錯單字
       <button class="btn" id="add-all-wrong">全部加入單字表</button></h3>

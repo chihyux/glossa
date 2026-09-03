@@ -5,6 +5,8 @@ data/articles/
 data/results.json
 data/reports/
 data/wordlists.json
+data/grammar.json
+data/grammar-new.json
 
 docs
 
