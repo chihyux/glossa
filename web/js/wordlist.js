@@ -2,6 +2,8 @@
 async function addToWordlist(items) {
   if (!items.length) return;
   const { wordlists } = await apiGet("/api/wordlists");
+  // 自己圈選的字不在文章 vocab 裡，沒有中文；卡背空白的卡片練不起來，就地補
+  const needZh = items.filter((i) => !i.zh);
   const panel = document.createElement("div");
   panel.className = "overlay";
   panel.innerHTML = `<div class="card panel">
@@ -16,6 +18,18 @@ async function addToWordlist(items) {
         : `<p class="muted">還沒有單字表，輸入名稱新建一份。</p>`
     }
     <p>或新建：<input id="wl-new" placeholder="單字表名稱"></p>
+    ${
+      needZh.length
+        ? `<div class="zh-fill"><p class="muted">這些字在文章生字表裡查不到中文，
+        要補就填，留空也可以加：</p>
+      ${needZh
+        .map(
+          (i, n) => `<p><b>${escapeHtml(i.word)}</b>
+        <input class="zh-input" data-n="${n}" placeholder="中文意思"></p>`,
+        )
+        .join("")}</div>`
+        : ""
+    }
     <p id="wl-msg" class="muted"></p>
     <p><button class="btn" id="wl-ok">加入</button>
        <button class="btn secondary" id="wl-cancel">關閉</button></p>
@@ -26,6 +40,10 @@ async function addToWordlist(items) {
   panel.querySelector("#wl-cancel").addEventListener("click", close);
   panel.querySelector("#wl-ok").addEventListener("click", async () => {
     const msg = panel.querySelector("#wl-msg");
+    // needZh 裡是 items 的同一批物件，改這裡等於改要送出的內容
+    panel.querySelectorAll(".zh-input").forEach((input) => {
+      needZh[Number(input.dataset.n)].zh = input.value.trim();
+    });
     const newName = panel.querySelector("#wl-new").value.trim();
     const pick = panel.querySelector("#wl-pick");
     try {

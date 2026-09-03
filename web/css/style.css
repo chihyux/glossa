@@ -640,6 +640,49 @@ details.card summary {
 details.card .pane-review {
   margin-top: var(--s4);
 }
+/* 檢討畫面圈選生字的工具列。題目卡在頁面下方，所以要黏在上緣，
+   不然圈完字要往上滾才按得到「標注」 */
+.mark-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+/* 不換行：換行了會把按鈕擠到第二列，工具列是黏在上緣的，高度一變整頁就往下跳 */
+.mark-tools {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--s2);
+}
+/* 圈到長片語時按鈕會變寬，讓提示文字縮短讓位，按鈕不縮 */
+.mark-tools .muted {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mark-tools .btn {
+  flex: none;
+}
+.mark-bar .chips {
+  margin: var(--s2) 0 0;
+}
+.mark-bar .chips:empty {
+  display: none;
+}
+.chip-x {
+  margin-left: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.zh-input {
+  margin-left: var(--s2);
+}
 
 /* 測驗 */
 .option {

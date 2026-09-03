@@ -170,15 +170,123 @@ function runQuizSession(el, questions, opts) {
   });
 }
 
+// 圈選來的字或片語要存進單字表，先擋掉不像詞條的選取（跨到中譯、整段、只選到
+// 標點）。片語連著圈就好，上限六個詞，再長的通常是整句而不是詞條
+function cleanSelection(text) {
+  const term = (text || "").replace(/\s+/g, " ").trim()
+    .replace(/^[^A-Za-z]+/, "").replace(/[^A-Za-z]+$/, "");
+  return /^[A-Za-z][A-Za-z'’-]*( [A-Za-z][A-Za-z'’-]*){0,5}$/.test(term) ? term : "";
+}
+
+// 錯題重練的題目字串夾了出處標籤的 HTML，當例句用要先去掉標籤
+const plainText = (html) =>
+  html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+
+// 圈到的字要記出處：題目卡帶著自己的例句與 slug，原文面板則往上找句子
+function contextOf(node, defaultSlug) {
+  const start = node && (node.nodeType === 1 ? node : node.parentElement);
+  // pane-sent 的第一個子節點是英文，中譯是後面另一個 span
+  const sent = start && start.closest(".pane-sent");
+  if (sent) return { example: sent.childNodes[0].textContent.trim(), slug: defaultSlug };
+  const card = start && start.closest("[data-example]");
+  return {
+    example: card ? card.dataset.example : "",
+    slug: (card && card.dataset.slug) || defaultSlug,
+  };
+}
+
+// 檢討畫面圈選生字：原文面板與題目卡都能圈，標注成 chip 後一次加進單字表。
+// 自動產的 vocab 難免漏字，漏掉的字往往是看檢討時才發現
+function bindWordMarking(root, defaultSlug) {
+  const bar = root.querySelector(".mark-bar");
+  const markBtn = root.querySelector("#mark-sel");
+  const addBtn = root.querySelector("#add-marked");
+  const chips = root.querySelector("#marked");
+  const marked = new Map(); // 小寫的詞條 -> { word, example, slug }
+  let pending = null;
+
+  const paint = () => {
+    chips.innerHTML = [...marked.values()]
+      .map(
+        (m) => `<span class="chip">${escapeHtml(m.word)}
+        <button class="chip-x" data-key="${escapeAttr(m.word.toLowerCase())}"
+          aria-label="移除 ${escapeAttr(m.word)}">×</button></span>`,
+      )
+      .join("");
+    addBtn.disabled = marked.size === 0;
+    addBtn.textContent = marked.size
+      ? `加入單字表（${marked.size}）`
+      : "加入單字表";
+    chips.querySelectorAll(".chip-x").forEach((b) =>
+      b.addEventListener("click", () => {
+        marked.delete(b.dataset.key);
+        paint();
+      }),
+    );
+  };
+
+  const readSelection = () => {
+    const sel = document.getSelection();
+    // 工具列自己的文字不算，其餘（原文面板、題目、選項、解釋）都可以圈
+    const inside =
+      sel &&
+      sel.rangeCount &&
+      root.contains(sel.anchorNode) &&
+      root.contains(sel.focusNode) &&
+      !bar.contains(sel.anchorNode);
+    const word = inside ? cleanSelection(sel.toString()) : "";
+    pending = word
+      ? { word, ...contextOf(sel.anchorNode, defaultSlug) }
+      : null;
+    markBtn.disabled = !pending;
+    // 長片語不完整顯示：工具列是黏在上緣的，按鈕變寬會把它擠成兩行、頁面跳動
+    markBtn.textContent = pending
+      ? `標注「${pending.word.length > 16 ? `${pending.word.slice(0, 16)}…` : pending.word}」`
+      : "標注";
+  };
+
+  root.addEventListener("mouseup", readSelection);
+  root.addEventListener("keyup", readSelection);
+
+  markBtn.addEventListener("click", () => {
+    if (!pending) return;
+    marked.set(pending.word.toLowerCase(), pending);
+    document.getSelection().removeAllRanges();
+    readSelection();
+    paint();
+  });
+
+  addBtn.addEventListener("click", async () => {
+    const items = [];
+    for (const m of marked.values()) {
+      // vocab 有這個詞條就帶詞性、中文與例句，沒有就留空讓加入面板補中文
+      items.push(await vocabItemFor(m.slug, m.word, { example: m.example }));
+    }
+    addToWordlist(items);
+  });
+
+  paint();
+}
+
 function showResults(el, questions, attempt, opts) {
   const byQid = new Map(attempt.items.map((it) => [it.qid, it]));
   document.getElementById("app").classList.remove("wide");
-  el.innerHTML = `${
-    opts.content
-      ? `<details class="card"><summary>原文與中譯（交卷後解鎖）</summary>
+  el.innerHTML = `
+    <div class="card mark-bar">
+      <div class="mark-tools">
+        <span class="muted">不會的字或片語直接拉過去圈起來（片語連著圈），
+          再按「標注」。題目、選項與原文都可以圈。</span>
+        <button class="btn secondary" id="mark-sel" disabled>標注</button>
+        <button class="btn" id="add-marked" disabled>加入單字表</button>
+      </div>
+      <div class="chips" id="marked"></div>
+    </div>
+    ${
+      opts.content
+        ? `<details class="card"><summary>原文與中譯（交卷後解鎖）</summary>
       <div class="pane-review">${articleHtml(opts.content, true)}</div></details>`
-      : ""
-  }
+        : ""
+    }
     <div class="card"><h2>得分 ${attempt.score} 分</h2>
     <div class="muted">耗時 ${attempt.duration_sec} 秒
       ${attempt.overtime ? "（超時）" : ""}</div></div>
@@ -186,7 +294,9 @@ function showResults(el, questions, attempt, opts) {
       .map((q, n) => {
         const it = byQid.get(q.qid);
         const cls = it.correct ? "result-ok" : "result-bad";
-        return `<div class="card">
+        // data-example／data-slug 是圈題目裡的字時要記的例句與出處
+        return `<div class="card" data-example="${escapeAttr(plainText(q.prompt))}"
+        data-slug="${escapeAttr(q.slug || "")}">
         <b class="${cls}">${n + 1}. ${it.correct ? "✓" : "✗"}</b> ${q.prompt}
         <div>${q.options
           .map((o, i) => {
@@ -221,6 +331,8 @@ function showResults(el, questions, attempt, opts) {
       addToWordlist([item]);
     }),
   );
+
+  bindWordMarking(el, opts.attemptSlug);
 }
 
 window.renderQuiz = renderQuiz;
