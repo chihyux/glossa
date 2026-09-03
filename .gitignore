@@ -6,8 +6,7 @@ data/results.json
 data/reports/
 data/wordlists.json
 
-docs/superpowers/specs/
-docs/superpowers/plans/
+docs
 
 # Python
 __pycache__/
