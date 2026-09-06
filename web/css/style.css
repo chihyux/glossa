@@ -14,6 +14,8 @@
   --dk-accent-line: #4d6630;
   --dk-ok: #4ade80;
   --dk-bad: #f87171;
+  --dk-warn: #fbbf24;
+  --dk-hl: #574d16;
   --dk-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 
   --bg: #f7f7f6;
@@ -30,6 +32,8 @@
   --accent-line: #9ab86a;
   --ok: #15803d;
   --bad: #b91c1c;
+  --warn: #b45309;
+  --hl: #fdf0a8;
   --shadow:
     0 1px 2px rgba(24, 24, 27, 0.05), 0 10px 28px -14px rgba(24, 24, 27, 0.16);
 
@@ -72,6 +76,8 @@
     --accent-line: var(--dk-accent-line);
     --ok: var(--dk-ok);
     --bad: var(--dk-bad);
+    --warn: var(--dk-warn);
+    --hl: var(--dk-hl);
     --shadow: var(--dk-shadow);
     color-scheme: dark;
   }
@@ -91,6 +97,8 @@
   --accent-line: var(--dk-accent-line);
   --ok: var(--dk-ok);
   --bad: var(--dk-bad);
+  --warn: var(--dk-warn);
+  --hl: var(--dk-hl);
   --shadow: var(--dk-shadow);
   color-scheme: dark;
 }
@@ -614,14 +622,25 @@ td {
   max-height: calc(100vh - var(--s6));
   overflow-y: auto;
 }
-.quiz-pane h4 {
+.pane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
   margin: 0 0 var(--s3);
+}
+.quiz-pane h4 {
+  margin: 0;
   font-size: var(--t2);
   color: var(--muted);
 }
 .quiz-pane p {
   margin: 0 0 var(--s4);
   line-height: 1.8;
+}
+::highlight(note) {
+  background-color: var(--hl);
+  color: var(--fg);
 }
 .pane-review .pane-zh,
 .quiz-pane .pane-zh {
@@ -711,8 +730,24 @@ details.card .pane-review {
   font-variant-numeric: tabular-nums;
   font-weight: 700;
 }
+.timer.warn {
+  color: var(--warn);
+}
 .timer.overtime {
   color: var(--bad);
+}
+/* 1440px 以下沒有空間可以浮，計時器維持原本跟著內容捲動的卡片 */
+@media (min-width: 1440px) {
+  #timer-box {
+    position: fixed;
+    left: var(--s4);
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(var(--sidebar) - var(--s4) * 2);
+    margin: 0;
+    padding: var(--s4);
+    z-index: 30;
+  }
 }
 .result-ok {
   color: var(--ok);

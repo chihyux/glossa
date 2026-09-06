@@ -15,6 +15,53 @@ function articleHtml(content, withZh) {
     .join("");
 }
 
+// 作答時在原文上畫記。用 Custom Highlight API 上色而不是包 <mark>：包標籤會在
+// 原文裡插進新節點，檢討畫面靠 .pane-sent 往上找出處的那段就會被打亂
+const HIGHLIGHT_OK = typeof CSS !== "undefined" && !!CSS.highlights;
+
+function bindPaneHighlight(pane, clearBtn) {
+  const ranges = [];
+  const paint = () => {
+    const hl = new Highlight();
+    ranges.forEach((r) => hl.add(r));
+    CSS.highlights.set("note", hl);
+  };
+
+  // 畫記沒有對應的 DOM 節點，要靠 range 自己的矩形判斷點到了哪一筆
+  const hitAt = (x, y) =>
+    ranges.findIndex((r) =>
+      [...r.getClientRects()].some(
+        (b) => x >= b.left && x <= b.right && y >= b.top && y <= b.bottom,
+      ),
+    );
+
+  pane.addEventListener("mouseup", (e) => {
+    const sel = document.getSelection();
+    const inside =
+      sel &&
+      sel.rangeCount &&
+      pane.contains(sel.anchorNode) &&
+      pane.contains(sel.focusNode);
+    if (inside && sel.toString().trim()) {
+      ranges.push(sel.getRangeAt(0).cloneRange());
+      sel.removeAllRanges();
+      paint();
+      return;
+    }
+    // 沒選到字就是單純點一下，點在畫記上代表要取消那一筆
+    const i = hitAt(e.clientX, e.clientY);
+    if (i >= 0) {
+      ranges.splice(i, 1);
+      paint();
+    }
+  });
+
+  clearBtn.addEventListener("click", () => {
+    ranges.length = 0;
+    paint();
+  });
+}
+
 const SECONDS_KEY = {
   reading: "seconds_per_reading",
   cloze: "seconds_per_cloze",
@@ -119,12 +166,18 @@ function runQuizSession(el, questions, opts) {
     <div class="quiz-layout${pane ? "" : " single"}">
       ${
         pane
-          ? `<aside class="quiz-pane card"><h4>原文</h4>
+          ? `<aside class="quiz-pane card">
+        <div class="pane-head"><h4>原文</h4>
+          ${HIGHLIGHT_OK ? `<button class="btn secondary" id="clear-hl">清除畫記</button>` : ""}</div>
         ${articleHtml(opts.content, false)}</aside>`
           : ""
       }
       <div>${qHtml}<button class="btn" id="submit">交卷</button></div>
     </div>`;
+
+  if (pane && HIGHLIGHT_OK) {
+    bindPaneHighlight(el.querySelector(".quiz-pane"), el.querySelector("#clear-hl"));
+  }
 
   el.querySelectorAll(".option").forEach((opt) =>
     opt.addEventListener("click", () => {
@@ -146,6 +199,8 @@ function runQuizSession(el, questions, opts) {
         overtime = true;
         timerEl.classList.add("overtime");
       }
+      // 剩不到兩成先變色，不然整段時間長得都一樣，很容易看過去就忘了
+      timerEl.classList.toggle("warn", remain >= 0 && remain <= limitSec * 0.2);
       const shown = Math.abs(remain);
       timerEl.textContent = `${remain < 0 ? "超時 " : ""}${Math.floor(shown / 60)}:${String(shown % 60).padStart(2, "0")}`;
     }, 500);
@@ -153,6 +208,7 @@ function runQuizSession(el, questions, opts) {
 
   el.querySelector("#submit").addEventListener("click", async () => {
     if (tick) clearInterval(tick);
+    if (HIGHLIGHT_OK) CSS.highlights.delete("note");
     const payload = {
       slug: opts.attemptSlug || null,
       mode: opts.mode,
