@@ -134,7 +134,7 @@ async function renderQuiz(el, slug) {
 
 function runQuizSession(el, questions, opts) {
   const { settings } = opts;
-  const answers = new Map(); // qid -> 顯示位置索引
+  const answers = new Map();
   const startedAt = Date.now();
   let overtime = false;
 
@@ -145,12 +145,12 @@ function runQuizSession(el, questions, opts) {
   const qHtml = questions
     .map(
       (q, n) => `
-    <div class="card" data-qid="${q.qid}">
+    <div class="card">
       <b>${n + 1}. ${q.prompt}</b>
       ${q.options
         .map(
           (o, i) =>
-            `<label class="option" data-q="${q.qid}" data-i="${i}">${o}</label>`,
+            `<label class="option" data-q="${n}" data-i="${i}">${o}</label>`,
         )
         .join("")}
     </div>`,
@@ -176,7 +176,10 @@ function runQuizSession(el, questions, opts) {
     </div>`;
 
   if (pane && HIGHLIGHT_OK) {
-    bindPaneHighlight(el.querySelector(".quiz-pane"), el.querySelector("#clear-hl"));
+    bindPaneHighlight(
+      el.querySelector(".quiz-pane"),
+      el.querySelector("#clear-hl"),
+    );
   }
 
   el.querySelectorAll(".option").forEach((opt) =>
@@ -215,11 +218,14 @@ function runQuizSession(el, questions, opts) {
       timed: !!opts.timed,
       duration_sec: Math.floor((Date.now() - startedAt) / 1000),
       overtime,
-      answers: questions.map((q) => ({
-        slug: q.slug,
-        qid: q.qid,
-        choice: answers.has(q.qid) ? q.originalIndex[answers.get(q.qid)] : -1,
-      })),
+      answers: questions.map((q, n) => {
+        const pick = answers.get(String(n));
+        return {
+          slug: q.slug,
+          qid: q.qid,
+          choice: pick === undefined ? -1 : q.originalIndex[pick],
+        };
+      }),
     };
     const { attempt } = await apiPost("/api/attempts", payload);
     showResults(el, questions, attempt, opts);
@@ -229,21 +235,33 @@ function runQuizSession(el, questions, opts) {
 // 圈選來的字或片語要存進單字表，先擋掉不像詞條的選取（跨到中譯、整段、只選到
 // 標點）。片語連著圈就好，上限六個詞，再長的通常是整句而不是詞條
 function cleanSelection(text) {
-  const term = (text || "").replace(/\s+/g, " ").trim()
-    .replace(/^[^A-Za-z]+/, "").replace(/[^A-Za-z]+$/, "");
-  return /^[A-Za-z][A-Za-z'’-]*( [A-Za-z][A-Za-z'’-]*){0,5}$/.test(term) ? term : "";
+  const term = (text || "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/^[^A-Za-z]+/, "")
+    .replace(/[^A-Za-z]+$/, "");
+  return /^[A-Za-z][A-Za-z'’-]*( [A-Za-z][A-Za-z'’-]*){0,5}$/.test(term)
+    ? term
+    : "";
 }
 
 // 錯題重練的題目字串夾了出處標籤的 HTML，當例句用要先去掉標籤
 const plainText = (html) =>
-  html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  html
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 
 // 圈到的字要記出處：題目卡帶著自己的例句與 slug，原文面板則往上找句子
 function contextOf(node, defaultSlug) {
   const start = node && (node.nodeType === 1 ? node : node.parentElement);
   // pane-sent 的第一個子節點是英文，中譯是後面另一個 span
   const sent = start && start.closest(".pane-sent");
-  if (sent) return { example: sent.childNodes[0].textContent.trim(), slug: defaultSlug };
+  if (sent)
+    return {
+      example: sent.childNodes[0].textContent.trim(),
+      slug: defaultSlug,
+    };
   const card = start && start.closest("[data-example]");
   return {
     example: card ? card.dataset.example : "",
@@ -291,9 +309,7 @@ function bindWordMarking(root, defaultSlug) {
       root.contains(sel.focusNode) &&
       !bar.contains(sel.anchorNode);
     const word = inside ? cleanSelection(sel.toString()) : "";
-    pending = word
-      ? { word, ...contextOf(sel.anchorNode, defaultSlug) }
-      : null;
+    pending = word ? { word, ...contextOf(sel.anchorNode, defaultSlug) } : null;
     markBtn.disabled = !pending;
     // 長片語不完整顯示：工具列是黏在上緣的，按鈕變寬會把它擠成兩行、頁面跳動
     markBtn.textContent = pending
@@ -325,7 +341,6 @@ function bindWordMarking(root, defaultSlug) {
 }
 
 function showResults(el, questions, attempt, opts) {
-  const byQid = new Map(attempt.items.map((it) => [it.qid, it]));
   document.getElementById("app").classList.remove("wide");
   el.innerHTML = `
     <div class="card mark-bar">
@@ -348,7 +363,7 @@ function showResults(el, questions, attempt, opts) {
       ${attempt.overtime ? "（超時）" : ""}</div></div>
     ${questions
       .map((q, n) => {
-        const it = byQid.get(q.qid);
+        const it = attempt.items[n]; // 後端逐題照送出的順序批改
         const cls = it.correct ? "result-ok" : "result-bad";
         // data-example／data-slug 是圈題目裡的字時要記的例句與出處
         return `<div class="card" data-example="${escapeAttr(plainText(q.prompt))}"

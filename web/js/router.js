@@ -22,4 +22,10 @@ async function route() {
 }
 
 window.addEventListener("hashchange", route);
+// hash 沒變就不會有 hashchange：連到目前這一頁的連結（檢討畫面的返回、
+// 側欄的目前頁）要自己重繪，不然點下去像壞掉
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a && a.getAttribute("href") === location.hash) route();
+});
 window.addEventListener("DOMContentLoaded", route);
