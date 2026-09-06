@@ -9,13 +9,14 @@ async function renderRetry(el) {
   }
   el.innerHTML = `<div class="card"><h2>錯題重練</h2>
     <p>目前累積 ${questions.length} 題未畢業錯題（答對 ${settings.graduate_correct_count} 次即畢業）。</p>
+    <p class="muted">只收克漏字與文法題。閱讀題要對著原文作答，回文章頁重測。</p>
     <button class="btn" id="start">開始重練</button></div>`;
   el.querySelector("#start").addEventListener("click", () => {
     const prepped = questions.map((q) => ({
       slug: q.slug,
       qid: q.id,
       type: q.type,
-      prompt: `${q.type === "reading" ? q.question : q.sentence}
+      prompt: `${q.sentence}
                <span class="muted">（${q.article_title}）</span>`,
       options: q.options,
       originalIndex: q.options.map((_, i) => i),

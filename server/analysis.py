@@ -69,6 +69,12 @@ def level_suggestion(results: list[dict], settings: dict) -> dict | None:
     return None
 
 
+def asked_grammar_qids(results: list[dict]) -> set[str]:
+    """抽過的文法題 id，含在錯題重練裡出過的。"""
+    return {it["qid"] for r in results for it in r["items"]
+            if it["type"] == "grammar"}
+
+
 def wrong_bank(results: list[dict], graduate_count: int) -> list[tuple[str, str]]:
     wrong_at_least_once: list[tuple[str, str]] = []
     corrects: dict[tuple[str, str], int] = defaultdict(int)

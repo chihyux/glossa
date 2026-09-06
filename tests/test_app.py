@@ -81,9 +81,30 @@ def test_wrong_questions_endpoint(client):
     assert qs[0]["article_title"] == "T"
 
 
+def test_wrong_questions_skips_reading(client):
+    payload = {"slug": "s1", "mode": "reading", "timed": False,
+               "duration_sec": 30, "overtime": False,
+               "answers": [{"slug": "s1", "qid": "r1", "choice": 2},
+                           {"slug": "s1", "qid": "c1", "choice": 1}]}
+    client.post("/api/attempts", json=payload)
+    qs = client.get("/api/wrong-questions").get_json()["questions"]
+    # 閱讀題答錯也不進重練（重練給不了原文），克漏字照收
+    assert [q["id"] for q in qs] == ["c1"]
+
+
 def test_grammar_bank_endpoint(client):
-    questions = client.get("/api/grammar").get_json()["questions"]
-    assert [q["id"] for q in questions] == ["g1"]
+    body = client.get("/api/grammar").get_json()
+    assert [q["id"] for q in body["questions"]] == ["g1"] and body["total"] == 1
+
+
+def test_grammar_bank_drops_asked_questions(client):
+    payload = {"slug": None, "mode": "grammar", "timed": False,
+               "duration_sec": 40, "overtime": False,
+               "answers": [{"slug": None, "qid": "g1", "choice": 0}]}
+    client.post("/api/attempts", json=payload)
+    body = client.get("/api/grammar").get_json()
+    # 抽過就不再出，答對答錯都一樣；total 仍是整份題庫的題數
+    assert body["questions"] == [] and body["total"] == 1
 
 
 def test_grammar_wrong_answer_reaches_wrong_bank(client):

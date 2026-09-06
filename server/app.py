@@ -63,7 +63,12 @@ def create_app(data_dir: Path | None = None) -> Flask:
 
     @app.get("/api/grammar")
     def grammar_bank():
-        return jsonify({"questions": grammar.load_bank(data_dir)})
+        # 抽過的題目不再回傳：同一題重複練沒有練習價值，答錯的那些走錯題重練。
+        # total 是整份題庫的題數，前端要用它說明剩幾題沒抽過
+        bank = grammar.load_bank(data_dir)
+        asked = analysis.asked_grammar_qids(store.load_results(data_dir))
+        return jsonify({"questions": [q for q in bank if q["id"] not in asked],
+                        "total": len(bank)})
 
     @app.get("/api/wrong-questions")
     def wrong_questions():
@@ -87,6 +92,10 @@ def create_app(data_dir: Path | None = None) -> Flask:
             if found is None:
                 continue
             typ, q = found
+            # 閱讀題要對著原文才練得起來，而一輪重練是多篇文章混在一起，給不了
+            # 原文，所以不收。閱讀題的錯題仍留在學習分析的錯題統計裡
+            if typ == "reading":
+                continue
             questions.append({**q, "type": typ, "slug": slug,
                               "article_title": bundle["meta"]["title"]})
         return jsonify({"questions": questions})
