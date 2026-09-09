@@ -14,6 +14,7 @@ DEFAULTS = {
     "seconds_per_reading": 75,
     "seconds_per_cloze": 45,
     "seconds_per_grammar": 40,
+    "seconds_per_vocab": 30,
     "graduate_correct_count": 2,
 }
 

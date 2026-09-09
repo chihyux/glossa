@@ -3,8 +3,10 @@ from datetime import datetime
 
 from server.schemas import LEVELS
 
-# 不綁任何文章的答題模式：沒有 slug 也沒有 cefr，不列入走勢圖與升降級判定
-BANKLESS_MODES = ("wrong-retry", "grammar")
+# 不綁任何文章的答題模式：沒有 slug 也沒有 cefr，不列入走勢圖與升降級判定。
+# 值是學習分析的分桶名稱；收藏輪出的就是文法題，跟文法題同一桶
+BANKLESS_MODES = {"wrong-retry": "retry", "grammar": "grammar",
+                  "favorite": "grammar", "vocab": "vocab"}
 
 
 def score_percent(items: list[dict]) -> int:
@@ -21,13 +23,14 @@ def find_question(quiz: dict, qid: str) -> tuple[str, dict] | None:
     return None
 
 
-def grade_attempt(payload: dict, get_bundle, find_grammar=None) -> dict:
+def grade_attempt(payload: dict, get_bundle, find_bankless=None) -> dict:
     items: list[dict] = []
     for ans in payload["answers"]:
         if ans.get("slug"):
             typ, q = find_question(get_bundle(ans["slug"])["quiz"], ans["qid"])
         else:
-            typ, q = "grammar", find_grammar(ans["qid"])  # 文法題不屬於任何文章
+            # 文法題與單字題都不屬於任何文章，題型由題庫那端認
+            typ, q = find_bankless(ans["qid"])
         items.append({
             "slug": ans.get("slug"), "qid": ans["qid"], "type": typ,
             "difficulty": q["difficulty"],
@@ -69,10 +72,10 @@ def level_suggestion(results: list[dict], settings: dict) -> dict | None:
     return None
 
 
-def asked_grammar_qids(results: list[dict]) -> set[str]:
-    """抽過的文法題 id，含在錯題重練裡出過的。"""
+def asked_qids(results: list[dict], typ: str) -> set[str]:
+    """某個題型抽過的題目 id，含在錯題重練與收藏輪裡出過的。"""
     return {it["qid"] for r in results for it in r["items"]
-            if it["type"] == "grammar"}
+            if it["type"] == typ}
 
 
 def wrong_bank(results: list[dict], graduate_count: int) -> list[tuple[str, str]]:
@@ -101,8 +104,8 @@ def build_analysis(results: list[dict], settings: dict, get_bundle) -> dict:
     by_point = defaultdict(lambda: [0, 0])
     wrong_counts: dict[tuple[str, str | None], int] = defaultdict(int)
     for r in results:
-        # cefr 是空的代表這次不綁文章，錯題重練與文法題要各自成一桶不能混在一起
-        cefr_key = r.get("cefr") or ("grammar" if r["mode"] == "grammar" else "retry")
+        # cefr 是空的代表這次不綁文章，各種不綁文章的模式要分桶不能混在一起
+        cefr_key = r.get("cefr") or BANKLESS_MODES.get(r["mode"], "retry")
         for it in r["items"]:
             buckets = [(by_type, it["type"]), (by_diff, it["difficulty"]),
                        (by_cefr, cefr_key)]

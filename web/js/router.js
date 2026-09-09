@@ -8,6 +8,7 @@ async function route() {
     "read": window.renderReader,
     "quiz": window.renderQuiz,
     "grammar": window.renderGrammar,
+    "vocab": window.renderVocab,
     "retry": window.renderRetry,
     "analysis": window.renderAnalysis,
     "wordlists": window.renderWordlists,

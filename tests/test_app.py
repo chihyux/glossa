@@ -34,6 +34,12 @@ def seed(data_dir: Path):
                       "To have finish"],
           "answer": 0, "explanation": "E", "difficulty": "medium",
           "created_at": "2026-09-03T10:00:00+08:00"}]))
+    (data_dir / "vocab.json").write_text(json.dumps(
+        [{"id": "v1", "word": "spur",
+          "sentence": "The subsidy will ___ demand for electric cars.",
+          "options": ["spur", "spare", "spurn", "sprout"], "answer": 0,
+          "hint_zh": "刺激、促進", "explanation": "E", "difficulty": "medium",
+          "created_at": "2026-09-09T10:00:00+08:00"}]))
     (data_dir / "settings.json").write_text(json.dumps({"current_level": "B2"}))
 
 
@@ -51,6 +57,7 @@ def test_articles_list(client):
     # 錯題畢業次數是前端文案要用的可調參數，一併曝給前端
     assert data["settings"]["graduate_correct_count"] == 2
     assert data["settings"]["seconds_per_grammar"] == 40
+    assert data["settings"]["seconds_per_vocab"] == 30
     assert "hint_weight" not in data["settings"]
 
 
@@ -204,3 +211,79 @@ def test_wordlist_export_is_tab_separated_text(client):
     with_example = client.get(f"/api/wordlists/{wid}/export?with_example=1")
     assert with_example.get_data(as_text=True) == "win\tn. 勝利｜例：We win here."
     assert client.get("/api/wordlists/wl-9/export").status_code == 404
+
+
+def grammar_attempt(client, choice):
+    payload = {"slug": None, "mode": "grammar", "timed": False,
+               "duration_sec": 40, "overtime": False,
+               "answers": [{"slug": None, "qid": "g1", "choice": choice}]}
+    return client.post("/api/attempts", json=payload).get_json()
+
+
+def test_favorites_toggle_and_survive_in_grammar_payload(client):
+    assert client.get("/api/grammar").get_json()["favorites"] == []
+    body = client.post("/api/favorites", json={"qid": "g1", "on": True}).get_json()
+    assert body["favorites"] == ["g1"]
+    favorites = client.get("/api/grammar").get_json()["favorites"]
+    assert [q["id"] for q in favorites] == ["g1"]
+    assert favorites[0]["sentence"]  # 給的是題目本體，收藏輪直接拿去出題
+    assert client.post("/api/favorites",
+                       json={"qid": "g1", "on": False}).get_json()["favorites"] == []
+
+
+def test_favorite_of_unknown_question_is_404(client):
+    assert client.post("/api/favorites", json={"qid": "g99", "on": True}).status_code \
+        == 404
+
+
+def test_favorites_ignore_the_asked_filter(client):
+    client.post("/api/favorites", json={"qid": "g1", "on": True})
+    grammar_attempt(client, 0)  # 抽過了
+    body = client.get("/api/grammar").get_json()
+    assert body["questions"] == []  # 抽過的不再出
+    assert [q["id"] for q in body["favorites"]] == ["g1"]  # 收藏照樣練得到
+
+
+def test_favorite_round_is_graded_and_kept_out_of_trend(client):
+    payload = {"slug": None, "mode": "favorite", "timed": False,
+               "duration_sec": 40, "overtime": False,
+               "answers": [{"slug": None, "qid": "g1", "choice": 0}]}
+    attempt = client.post("/api/attempts", json=payload).get_json()["attempt"]
+    assert attempt["score"] == 100 and attempt["slug"] is None
+    analysis = client.get("/api/analysis").get_json()
+    assert analysis["trend"] == []
+    assert analysis["by_point"]["分詞構句"]["total"] == 1
+
+
+def test_vocab_bank_endpoint_and_asked_filter(client):
+    body = client.get("/api/vocab").get_json()
+    assert body["total"] == 1 and body["questions"][0]["id"] == "v1"
+    assert "level" not in body["questions"][0]
+    payload = {"slug": None, "mode": "vocab", "timed": False,
+               "duration_sec": 30, "overtime": False,
+               "answers": [{"slug": None, "qid": "v1", "choice": 0}]}
+    assert client.post("/api/attempts", json=payload).get_json()["attempt"]["score"] \
+        == 100
+    after = client.get("/api/vocab").get_json()
+    assert after["questions"] == [] and after["total"] == 1
+
+
+def test_vocab_wrong_answer_reaches_wrong_bank_without_leaking_the_word(client):
+    payload = {"slug": None, "mode": "vocab", "timed": False,
+               "duration_sec": 30, "overtime": False,
+               "answers": [{"slug": None, "qid": "v1", "choice": 1}]}
+    client.post("/api/attempts", json=payload)
+    qs = client.get("/api/wrong-questions").get_json()["questions"]
+    assert [q["id"] for q in qs] == ["v1"]
+    assert qs[0]["type"] == "vocab" and qs[0]["slug"] is None
+    # 出處標籤印在題目後面，印出單字就等於送答案
+    assert qs[0]["article_title"] == "單字題"
+
+
+def test_quizlet_parse_endpoint(client):
+    body = client.post("/api/quizlet/parse",
+                       json={"text": "spur\tv. 刺激\nobstacle\t障礙"}).get_json()
+    assert [i["word"] for i in body["items"]] == ["spur", "obstacle"]
+    assert body["items"][0]["pos"] == "v."
+    # 只解析不寫檔，寫入走既有的 items 端點
+    assert client.get("/api/wordlists").get_json()["wordlists"] == []

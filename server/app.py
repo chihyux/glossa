@@ -8,7 +8,7 @@ from flask import Flask, Response, jsonify, request
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import settings as settings_store
-from server import analysis, grammar, quizlet, store
+from server import analysis, grammar, quizlet, store, vocab
 from server import wordlists as wordlists_store
 from server.schemas import LEVELS
 
@@ -22,8 +22,11 @@ def create_app(data_dir: Path | None = None) -> Flask:
     def get_bundle(slug):
         return store.load_bundle(data_dir, slug)
 
-    def find_grammar(qid):
-        return grammar.find(grammar.load_bank(data_dir), qid)
+    # 兩份不綁文章的題庫共用同一個 qid 空間，用 id 前綴分流
+    def find_bankless(qid):
+        if str(qid).startswith("v"):
+            return "vocab", vocab.find(vocab.load_bank(data_dir), qid)
+        return "grammar", grammar.find(grammar.load_bank(data_dir), qid)
 
     @app.get("/")
     def index():
@@ -34,7 +37,7 @@ def create_app(data_dir: Path | None = None) -> Flask:
         s = settings_store.load_settings(data_dir)
         exposed = {k: s[k] for k in ["current_level", "exam_style",
                                      "seconds_per_reading", "seconds_per_cloze",
-                                     "seconds_per_grammar",
+                                     "seconds_per_grammar", "seconds_per_vocab",
                                      "graduate_correct_count"]}
         return jsonify({"articles": store.list_articles(data_dir),
                         "settings": exposed})
@@ -50,7 +53,7 @@ def create_app(data_dir: Path | None = None) -> Flask:
     def submit():
         payload = request.get_json(force=True)
         try:
-            attempt = analysis.grade_attempt(payload, get_bundle, find_grammar)
+            attempt = analysis.grade_attempt(payload, get_bundle, find_bankless)
         except (KeyError, TypeError) as exc:
             return jsonify({"error": f"交卷內容不合法: {exc}"}), 400
         store.append_result(data_dir, attempt)
@@ -64,9 +67,27 @@ def create_app(data_dir: Path | None = None) -> Flask:
     @app.get("/api/grammar")
     def grammar_bank():
         # 抽過的題目不再回傳：同一題重複練沒有練習價值，答錯的那些走錯題重練。
-        # total 是整份題庫的題數，前端要用它說明剩幾題沒抽過
+        # total 是整份題庫的題數，前端要用它說明剩幾題沒抽過。
+        # favorites 是題目本體，收藏輪要練的就是這些（抽過也照樣給）
         bank = grammar.load_bank(data_dir)
-        asked = analysis.asked_grammar_qids(store.load_results(data_dir))
+        asked = analysis.asked_qids(store.load_results(data_dir), "grammar")
+        return jsonify({"questions": [q for q in bank if q["id"] not in asked],
+                        "total": len(bank),
+                        "favorites": grammar.favorite_questions(data_dir)})
+
+    @app.post("/api/favorites")
+    def toggle_favorite():
+        payload = request.get_json(force=True) or {}
+        qid = payload.get("qid")
+        if grammar.find(grammar.load_bank(data_dir), qid) is None:
+            return jsonify({"error": "題目不存在"}), 404
+        ids = grammar.toggle_favorite(data_dir, qid, bool(payload.get("on")))
+        return jsonify({"favorites": ids})
+
+    @app.get("/api/vocab")
+    def vocab_bank():
+        bank = vocab.load_bank(data_dir)
+        asked = analysis.asked_qids(store.load_results(data_dir), "vocab")
         return jsonify({"questions": [q for q in bank if q["id"] not in asked],
                         "total": len(bank)})
 
@@ -77,13 +98,14 @@ def create_app(data_dir: Path | None = None) -> Flask:
                                    settings["graduate_correct_count"])
         questions = []
         for slug, qid in keys:
-            if slug is None:  # 文法題不屬於任何文章，改從題庫找
-                q = find_grammar(qid)
+            if slug is None:  # 文法題與單字題不屬於任何文章，改從題庫找
+                typ, q = find_bankless(qid)
                 if q is not None:
-                    # 重練頁把 article_title 當出處標籤印在題目後面，
-                    # 文法題沒有出處文章，就印文法點
-                    questions.append({**q, "type": "grammar", "slug": None,
-                                      "article_title": f"文法題：{q['point']}"})
+                    # 重練頁把 article_title 當出處標籤印在題目後面。文法題沒有
+                    # 出處文章，就印文法點；單字題只印題型，印出單字就是送答案
+                    label = f"文法題：{q['point']}" if typ == "grammar" else "單字題"
+                    questions.append({**q, "type": typ, "slug": None,
+                                      "article_title": label})
                 continue
             bundle = get_bundle(slug)
             if bundle is None:
@@ -170,6 +192,12 @@ def create_app(data_dir: Path | None = None) -> Flask:
         except KeyError:
             return jsonify({"error": "單字表不存在"}), 404
         return jsonify({"ok": True})
+
+    @app.post("/api/quizlet/parse")
+    def parse_quizlet():
+        # 只解析不寫檔：前端拿去出預覽，使用者確認後才走既有的 items 端點
+        text = (request.get_json(force=True) or {}).get("text") or ""
+        return jsonify({"items": quizlet.from_quizlet(text)})
 
     @app.get("/api/wordlists/<wid>/export")
     def export_wordlist(wid):

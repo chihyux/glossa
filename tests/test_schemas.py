@@ -79,3 +79,36 @@ def test_bad_answer_index_fails(tmp_path):
     quiz["cloze"][0]["answer"] = 4
     write_bundle(tmp_path / "a", quiz=quiz)
     assert schemas.validate_article_dir(tmp_path / "a") != []
+
+
+def make_vocab_item(**over):
+    return {"id": "v1", "word": "spur",
+            "sentence": "The subsidy will ___ demand for electric cars.",
+            "options": ["spur", "spare", "spurn", "sprout"], "answer": 0,
+            "hint_zh": "刺激、促進", "explanation": "E", "difficulty": "medium",
+            "created_at": "2026-09-09T10:00:00+08:00", **over}
+
+
+def test_vocab_bank_valid():
+    assert schemas.validate_vocab_bank([make_vocab_item()]) == []
+
+
+def test_vocab_without_blank_fails():
+    assert schemas.validate_vocab_bank(
+        [make_vocab_item(sentence="The subsidy will help.")]) != []
+
+
+def test_vocab_answer_must_be_the_word():
+    errors = schemas.validate_vocab_bank([make_vocab_item(answer=1)])
+    assert any("不是這一題的字" in e for e in errors)
+
+
+def test_vocab_word_must_not_show_in_sentence():
+    errors = schemas.validate_vocab_bank([make_vocab_item(
+        sentence="The spur was clear: the subsidy will ___ demand.")])
+    assert any("答案會直接被看到" in e for e in errors)
+
+
+def test_vocab_has_no_level_field():
+    # 單字題不存 level：文法題那個欄位沒有任何讀取端，不再複製一份
+    assert "level" not in schemas.VOCAB_BANK_SCHEMA["items"]["properties"]

@@ -724,6 +724,26 @@ details.card .pane-review {
 .option.correct {
   border-color: var(--ok);
 }
+/* 改錯題檢討：正解那段劃在句子裡，顏色跟正解選項的框線同一個 */
+.answer-seg {
+  text-decoration-color: var(--ok);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+/* 收藏用的星星浮在題目卡右上角，不必為它改卡片結構 */
+.star {
+  float: right;
+  padding: 0 0 var(--s2) var(--s2);
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--t4);
+  line-height: 1;
+  cursor: pointer;
+}
+.star[aria-pressed="true"] {
+  color: var(--warn);
+}
 .option.wrong {
   border-color: var(--bad);
 }

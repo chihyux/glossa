@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -74,6 +75,23 @@ GRAMMAR_SCHEMA = {
         "then": {"properties": {"sentence": {"pattern": "___"}}}},
 }
 
+# 單字題庫。沒有 level：題目的難度來自單字表裡的字，不來自 CEFR 等級，
+# 而且文法題那個 level 也沒有任何讀取端在用
+VOCAB_BANK_SCHEMA = {
+    "type": "array", "items": {
+        "type": "object",
+        "required": ["id", "word", "sentence", "options", "answer", "hint_zh",
+                     "explanation", "difficulty", "created_at"],
+        "properties": {"id": {"type": "string", "minLength": 1},
+                       "word": {"type": "string", "minLength": 1},
+                       "sentence": {"type": "string", "pattern": "___"},
+                       "options": OPTIONS, "answer": ANSWER,
+                       "hint_zh": {"type": "string", "minLength": 1},
+                       "explanation": {"type": "string", "minLength": 1},
+                       "difficulty": DIFFICULTY,
+                       "created_at": {"type": "string", "minLength": 1}}},
+}
+
 FILES = {"content.json": CONTENT_SCHEMA, "vocab.json": VOCAB_SCHEMA,
          "quiz.json": QUIZ_SCHEMA}
 
@@ -112,13 +130,37 @@ def validate_grammar_bank(bank) -> list[str]:
     return errors
 
 
+def validate_vocab_bank(bank) -> list[str]:
+    errors = [f"vocab.json {'/'.join(str(p) for p in err.absolute_path)}: {err.message}"
+              for err in Draft202012Validator(VOCAB_BANK_SCHEMA).iter_errors(bank)]
+    for item in bank if isinstance(bank, list) else []:
+        if not isinstance(item, dict):
+            continue
+        word = item.get("word") or ""
+        options = item.get("options") or []
+        answer = item.get("answer")
+        if isinstance(answer, int) and 0 <= answer < len(options):
+            # 正解就是這個字，不然題目挖的空跟考的字是兩回事
+            if str(options[answer]).casefold() != word.casefold():
+                errors.append(f"vocab.json {item.get('id')}: 正解選項"
+                              f"「{options[answer]}」不是這一題的字「{word}」")
+        if word and re.search(rf"\b{re.escape(word)}\b",
+                              item.get("sentence") or "", re.I):
+            errors.append(f"vocab.json {item.get('id')}: 句子裡出現了「{word}」，"
+                          f"答案會直接被看到")
+    return errors
+
+
+BANK_VALIDATORS = {"--grammar": ("grammar.json", validate_grammar_bank),
+                   "--vocab": ("vocab.json", validate_vocab_bank)}
+
 if __name__ == "__main__":
     data_root = Path(__file__).resolve().parent.parent / "data"
-    if len(sys.argv) > 1 and sys.argv[1] == "--grammar":
-        bank_path = data_root / "grammar.json"
-        errs = validate_grammar_bank(
-            json.loads(bank_path.read_text(encoding="utf-8"))) \
-            if bank_path.exists() else ["grammar.json: 檔案不存在"]
+    if len(sys.argv) > 1 and sys.argv[1] in BANK_VALIDATORS:
+        name, validate = BANK_VALIDATORS[sys.argv[1]]
+        bank_path = data_root / name
+        errs = validate(json.loads(bank_path.read_text(encoding="utf-8"))) \
+            if bank_path.exists() else [f"{name}: 檔案不存在"]
     else:
         errs = validate_article_dir(data_root / "articles" / sys.argv[1])
     for e in errs:

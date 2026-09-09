@@ -63,3 +63,38 @@ def test_find_by_id(tmp_path):
 def test_broken_bank_file_reads_as_empty(tmp_path):
     (tmp_path / "grammar.json").write_text("{壞檔", encoding="utf-8")
     assert grammar.load_bank(tmp_path) == []
+
+
+def test_toggle_favorite_adds_and_removes(tmp_path):
+    grammar.append_items(tmp_path, [fill_item(), error_item()])
+    assert grammar.toggle_favorite(tmp_path, "g1", True) == ["g1"]
+    assert grammar.toggle_favorite(tmp_path, "g2", True) == ["g1", "g2"]
+    assert grammar.toggle_favorite(tmp_path, "g1", False) == ["g2"]
+    assert grammar.load_favorites(tmp_path) == ["g2"]
+
+
+def test_toggle_favorite_twice_does_not_duplicate(tmp_path):
+    grammar.append_items(tmp_path, [fill_item()])
+    grammar.toggle_favorite(tmp_path, "g1", True)
+    assert grammar.toggle_favorite(tmp_path, "g1", True) == ["g1"]
+
+
+def test_favorite_questions_returns_bodies_in_order(tmp_path):
+    grammar.append_items(tmp_path, [fill_item(), error_item()])
+    grammar.toggle_favorite(tmp_path, "g2", True)
+    grammar.toggle_favorite(tmp_path, "g1", True)
+    assert [q["id"] for q in grammar.favorite_questions(tmp_path)] == ["g2", "g1"]
+
+
+def test_favorites_survive_new_questions_and_ignore_gone_ids(tmp_path):
+    grammar.append_items(tmp_path, [fill_item()])
+    grammar.toggle_favorite(tmp_path, "g1", True)
+    grammar.toggle_favorite(tmp_path, "g9", True)  # 題庫裡沒有這一題
+    grammar.append_items(tmp_path, [fill_item(sentence="___ it twice, he gave up.")])
+    assert grammar.load_favorites(tmp_path) == ["g1", "g9"]
+    assert [q["id"] for q in grammar.favorite_questions(tmp_path)] == ["g1"]
+
+
+def test_broken_favorites_file_reads_as_empty(tmp_path):
+    (tmp_path / "favorites.json").write_text("{壞檔", encoding="utf-8")
+    assert grammar.load_favorites(tmp_path) == []

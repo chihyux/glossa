@@ -74,6 +74,39 @@ def append_items(data_dir: Path, new_items: list[dict]) -> dict:
     return {"added": len(added), "skipped": len(new_items) - len(added)}
 
 
+# 收藏另存一份檔案，不寫回題庫：題庫每次 append 都要整份通過 schema 驗證，
+# 把使用者狀態混進去，出新題就得順手保住舊欄位
+def _favorites_path(data_dir: Path) -> Path:
+    return data_dir / "favorites.json"
+
+
+def load_favorites(data_dir: Path) -> list[str]:
+    path = _favorites_path(data_dir)
+    if not path.exists():
+        return []
+    try:
+        ids = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    return [i for i in ids if isinstance(i, str)]
+
+
+def toggle_favorite(data_dir: Path, qid: str, on: bool) -> list[str]:
+    ids = [i for i in load_favorites(data_dir) if i != qid]
+    if on:
+        ids.append(qid)
+    _favorites_path(data_dir).write_text(
+        json.dumps(ids, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return ids
+
+
+def favorite_questions(data_dir: Path) -> list[dict]:
+    """收藏的題目本體，依收藏順序。抽過的題不濾掉：收藏就是為了再練。"""
+    bank = load_bank(data_dir)
+    found = (find(bank, qid) for qid in load_favorites(data_dir))
+    return [q for q in found if q is not None]
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 3 or sys.argv[1] != "add":
         print("用法：python -m server.grammar add <新題目 json 檔>", file=sys.stderr)

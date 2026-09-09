@@ -1,4 +1,5 @@
-// 三個入口共用同一個加入流程，文案與去重回報只有一份
+// 四個入口共用同一個加入流程，文案與去重回報只有一份。回傳的 promise 在面板
+// 關閉時完成，單字表頁的匯入靠它決定什麼時候重繪
 async function addToWordlist(items) {
   if (!items.length) return;
   const { wordlists } = await apiGet("/api/wordlists");
@@ -36,7 +37,12 @@ async function addToWordlist(items) {
   </div>`;
   document.body.appendChild(panel);
 
-  const close = () => panel.remove();
+  let done;
+  const closed = new Promise((resolve) => (done = resolve));
+  const close = () => {
+    panel.remove();
+    done();
+  };
   panel.querySelector("#wl-cancel").addEventListener("click", close);
   panel.querySelector("#wl-ok").addEventListener("click", async () => {
     const msg = panel.querySelector("#wl-msg");
@@ -62,6 +68,8 @@ async function addToWordlist(items) {
       msg.textContent = `失敗：${err.message}`;
     }
   });
+
+  return closed;
 }
 
 // 批改頁與分析頁手上只有單字與中文提示，缺詞性與例句，用文章 vocab 補齊。
@@ -138,6 +146,15 @@ async function renderWordlists(el, wid) {
         <span id="create-msg" class="muted"></span>
       </div>
     </div>
+    <details class="card"><summary>從 Quizlet 匯入</summary>
+      <p class="muted">在 Quizlet 開字卡集，Export 出來的文字整段貼進來。每行
+        一張卡，第一個 Tab（沒有 Tab 就退而用半形逗號）前面當單字，後面是中文，
+        開頭若是 n. v. adj. 這類會切成詞性。</p>
+      <textarea id="import-text" rows="6"
+        placeholder="proliferation&#9;n. 激增、擴散"></textarea>
+      <p><button class="btn secondary" id="import-parse">解析預覽</button></p>
+      <div id="import-preview"></div>
+    </details>
     ${
       cards
         ? `<div class="grid">${cards}</div>`
@@ -184,6 +201,34 @@ async function renderWordlists(el, wid) {
     </div>`
         : ""
     }`;
+
+  el.querySelector("#import-parse").addEventListener("click", async () => {
+    const box = el.querySelector("#import-preview");
+    const { items } = await apiPost("/api/quizlet/parse", {
+      text: el.querySelector("#import-text").value,
+    });
+    if (!items.length) {
+      box.innerHTML = `<p class="muted">沒有解析到任何一行。</p>`;
+      return;
+    }
+    // 格式不一定切得乾淨，先讓使用者看過再寫進單字表
+    const rows = items
+      .map(
+        (i) => `<tr><td><b>${escapeHtml(i.word)}</b></td>
+        <td>${escapeHtml(i.pos)}</td>
+        <td>${escapeHtml(i.zh) || `<span class="muted">（空白）</span>`}</td></tr>`,
+      )
+      .join("");
+    box.innerHTML = `<p class="muted">解析到 ${items.length} 筆，確認沒切錯再加入。
+      重複的字會在加入時自動跳過。</p>
+      <table><thead><tr><th>單字</th><th>詞性</th><th>中文</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+      <button class="btn" id="import-add">加入單字表（${items.length}）</button>`;
+    box.querySelector("#import-add").addEventListener("click", async () => {
+      await addToWordlist(items);
+      renderWordlists(el, wid);
+    });
+  });
 
   el.querySelector("#create").addEventListener("click", async () => {
     const name = el.querySelector("#new-name").value.trim();

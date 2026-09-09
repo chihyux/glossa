@@ -66,6 +66,7 @@ const SECONDS_KEY = {
   reading: "seconds_per_reading",
   cloze: "seconds_per_cloze",
   grammar: "seconds_per_grammar",
+  vocab: "seconds_per_vocab",
 };
 
 function shuffle(arr) {
@@ -85,6 +86,7 @@ function prepQuestion(q, slug, type) {
     slug,
     qid: q.id,
     type,
+    kind: q.kind || null, // 只有文法題有：檢討時要靠它決定要不要在句子裡劃線
     // 填空題的答案字原封不動在原文裡，作答時不能給原文看。舊資料的閱讀題
     // 可能還有填空題（現行規格已禁止），所以判準是題目本身而不是題型。
     fill: type === "cloze" || prompt.includes("___"),
@@ -340,6 +342,14 @@ function bindWordMarking(root, defaultSlug) {
   paint();
 }
 
+// 改錯題的四個選項是句中片段，題庫驗證保證每段在句中恰好出現一次。檢討時把正解
+// 那段直接劃在句子裡，不然還要自己在句子裡找它在哪。錯題重練的題目字串後面夾了
+// 出處標籤，只取代第一個出現處就不會劃到標籤上
+function underlineAnswer(prompt, kind, segment) {
+  if (kind !== "error" || !segment) return prompt;
+  return prompt.replace(segment, () => `<u class="answer-seg">${segment}</u>`);
+}
+
 function showResults(el, questions, attempt, opts) {
   document.getElementById("app").classList.remove("wide");
   el.innerHTML = `
@@ -365,10 +375,22 @@ function showResults(el, questions, attempt, opts) {
       .map((q, n) => {
         const it = attempt.items[n]; // 後端逐題照送出的順序批改
         const cls = it.correct ? "result-ok" : "result-bad";
+        // 正解在洗牌後的顯示位置，用來劃線與畫星星
+        const answerText = q.options[q.originalIndex.indexOf(it.answer)];
+        const starred = opts.favorites && opts.favorites.has(q.qid);
         // data-example／data-slug 是圈題目裡的字時要記的例句與出處
         return `<div class="card" data-example="${escapeAttr(plainText(q.prompt))}"
         data-slug="${escapeAttr(q.slug || "")}">
-        <b class="${cls}">${n + 1}. ${it.correct ? "✓" : "✗"}</b> ${q.prompt}
+        ${
+          // 收藏只做文法題：克漏字與閱讀題的錯題已經有錯題重練在管
+          it.type === "grammar"
+            ? `<button class="star" data-qid="${escapeAttr(q.qid)}"
+          aria-pressed="${starred}" title="收藏這一題，之後可以只練收藏">
+          ${starred ? "★" : "☆"}</button>`
+            : ""
+        }
+        <b class="${cls}">${n + 1}. ${it.correct ? "✓" : "✗"}</b>
+        ${underlineAnswer(q.prompt, q.kind, answerText)}
         <div>${q.options
           .map((o, i) => {
             const orig = q.originalIndex[i];
@@ -393,6 +415,15 @@ function showResults(el, questions, attempt, opts) {
       })
       .join("")}
     <a class="btn" href="${opts.backHash || "#/"}">返回</a>`;
+
+  el.querySelectorAll(".star").forEach((btn) =>
+    btn.addEventListener("click", async () => {
+      const on = btn.getAttribute("aria-pressed") !== "true";
+      await apiPost("/api/favorites", { qid: btn.dataset.qid, on });
+      btn.setAttribute("aria-pressed", String(on));
+      btn.textContent = on ? "★" : "☆";
+    }),
+  );
 
   el.querySelectorAll(".add-word").forEach((btn) =>
     btn.addEventListener("click", async () => {

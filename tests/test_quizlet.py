@@ -39,3 +39,38 @@ def test_missing_example_with_flag_on_is_ignored():
 
 def test_empty_list_is_empty_string():
     assert quizlet.to_quizlet([]) == ""
+
+
+def test_from_quizlet_splits_term_and_definition():
+    items = quizlet.from_quizlet("proliferation\tn. 激增、擴散")
+    assert items == [{"word": "proliferation", "pos": "n.", "zh": "激增、擴散",
+                      "example": "", "source_slug": None}]
+
+
+def test_from_quizlet_without_pos_prefix():
+    items = quizlet.from_quizlet("obstacle\t障礙")
+    assert items[0]["pos"] == "" and items[0]["zh"] == "障礙"
+
+
+def test_from_quizlet_falls_back_to_comma():
+    # 使用者在 Quizlet 選的分隔可能是逗號；中文釋義用的是全形「，」，切不到
+    items = quizlet.from_quizlet("obstacle,障礙，阻礙")
+    assert items[0]["word"] == "obstacle" and items[0]["zh"] == "障礙，阻礙"
+
+
+def test_from_quizlet_skips_blank_lines():
+    assert len(quizlet.from_quizlet("a\t甲\n\n   \nb\t乙\n")) == 2
+
+
+def test_from_quizlet_keeps_lines_it_cannot_split():
+    # 切不乾淨照樣收，中文留空由匯入前的預覽讓使用者看到
+    items = quizlet.from_quizlet("obstacle")
+    assert items == [{"word": "obstacle", "pos": "", "zh": "", "example": "",
+                      "source_slug": None}]
+
+
+def test_round_trip_recovers_example():
+    out = quizlet.to_quizlet([ITEM], with_example=True)
+    back = quizlet.from_quizlet(out)[0]
+    assert back["word"] == ITEM["word"] and back["pos"] == ITEM["pos"]
+    assert back["zh"] == ITEM["zh"] and back["example"] == ITEM["example"]

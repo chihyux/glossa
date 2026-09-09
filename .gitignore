@@ -7,6 +7,9 @@ data/reports/
 data/wordlists.json
 data/grammar.json
 data/grammar-new.json
+data/vocab.json
+data/vocab-new.json
+data/favorites.json
 
 docs
 

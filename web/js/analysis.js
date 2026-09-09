@@ -1,7 +1,9 @@
 async function renderRetry(el) {
-  const [{ questions }, { settings }] = await Promise.all([
+  // 重練混了文法題，星星要顯示正確狀態就得知道哪些題目已經收藏
+  const [{ questions }, { settings }, { favorites }] = await Promise.all([
     apiGet("/api/wrong-questions"),
     apiGet("/api/articles"),
+    apiGet("/api/grammar"),
   ]);
   if (!questions.length) {
     el.innerHTML = `<div class="card">錯題庫是空的，太強了。</div>`;
@@ -9,13 +11,15 @@ async function renderRetry(el) {
   }
   el.innerHTML = `<div class="card"><h2>錯題重練</h2>
     <p>目前累積 ${questions.length} 題未畢業錯題（答對 ${settings.graduate_correct_count} 次即畢業）。</p>
-    <p class="muted">只收克漏字與文法題。閱讀題要對著原文作答，回文章頁重測。</p>
+    <p class="muted">只收克漏字、文法題與單字題。閱讀題要對著原文作答，
+      回文章頁重測。</p>
     <button class="btn" id="start">開始重練</button></div>`;
   el.querySelector("#start").addEventListener("click", () => {
     const prepped = questions.map((q) => ({
       slug: q.slug,
       qid: q.id,
       type: q.type,
+      kind: q.kind || null,
       prompt: `${q.sentence}
                <span class="muted">（${q.article_title}）</span>`,
       options: q.options,
@@ -30,6 +34,7 @@ async function renderRetry(el) {
       timed: false,
       backHash: "#/retry",
       attemptSlug: null,
+      favorites: new Set(favorites.map((q) => q.id)),
     });
   });
 }
