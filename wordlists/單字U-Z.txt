@@ -1,0 +1,406 @@
+ulcer	[n] 潰瘍｜例：The doctor said that bacteria, not stress, caused his stomach ulcer.
+ultimate	[adj] 最終的；極限的｜例：Our ultimate goal is to finish the project by the end of June.
+umbrella	[n] 雨傘｜例：I left my umbrella on the bus and got soaked on the way home.
+unanimous	[adj] 全體一致的｜例：The committee made a unanimous decision to approve the plan.
+uncle	[n] 叔叔；伯伯；舅舅｜例：My uncle lives in Canada and visits us every summer.
+uncover	[v] 揭開；發現｜例：Police managed to uncover the truth about the robbery.
+under	[prep, adv] 在...之下｜例：The cat is sleeping under the table.
+underestimate	[v] 低估｜例：Never underestimate how hard the exam will be.
+undergo	[v] 經歷；接受(治療/檢查)｜例：The patient will undergo surgery early next week.
+undergraduate	[n] 大學生｜例：She is an undergraduate studying biology at the university.
+underground	[adj, adv, n] 地下的；秘密的；地下鐵｜例：The subway is an underground train system that carries millions of people daily.
+underline	[v] 畫底線；強調｜例：Please underline the most important words in the text.
+underlying	[adj] 潛在的；根本的｜例：The underlying cause of the problem is a lack of funding.
+undermine	[v] 破壞；削弱｜例：Constant criticism can undermine a child's confidence.
+underneath	[prep, adv] 在...底下｜例：The keys were hidden underneath a pile of papers.
+understand	[v] 了解｜例：I don't understand why the train is late again.
+undertake	[v] 承擔；著手進行｜例：The city will undertake a large project to repair the bridge.
+underwear	[n] 內衣｜例：He packed socks and underwear in his small bag.
+undo	[v] 解開；取消；破壞｜例：Can you help me undo this knot in my shoelace?
+undoubtedly	[adv] 無疑地｜例：She is undoubtedly the best player on the team.
+unemployment	[n] 失業｜例：Unemployment rose sharply when the factory closed down.
+unfold	[v] 展開；顯露｜例：The story began to unfold slowly as the detective asked more questions.
+uniform	[n, adj] 制服；一致的｜例：The students wear a blue uniform to school every day.
+unify	[v] 統一｜例：The new leader tried to unify the divided country.
+union	[n] 工會；結合｜例：The workers formed a union to ask for better pay.
+unique	[adj] 獨特的｜例：Every snowflake has a unique shape.
+unit	[n] 單位；單元｜例：The apartment building has twenty units on five floors.
+unite	[v] 團結；使結合｜例：People from many countries united to fight hunger.
+unity	[n] 團結；一致性｜例：The festival is a symbol of unity among the villagers.
+universal	[adj] 普遍的；宇宙的｜例：Music is a universal language that everyone can enjoy.
+universe	[n] 宇宙｜例：Scientists believe the universe is about fourteen billion years old.
+university	[n] 大學｜例：My sister studies law at a famous university in the capital.
+unless	[conj] 除非｜例：We will go hiking tomorrow unless it rains.
+unlike	[prep, adj] 不像；不同的｜例：Unlike his brother, he enjoys staying at home on weekends.
+unlikely	[adj] 不太可能的｜例：It is unlikely that the store will be open on a holiday.
+unload	[v] 卸貨｜例：The workers unload the boxes from the truck every morning.
+unlock	[v] 開鎖；揭開｜例：He used a small key to unlock the front door.
+until	[prep, conj] 直到｜例：Wait here until I come back from the store.
+unusual	[adj] 不尋常的｜例：It was unusual for him to be late, so we began to worry.
+up	[adv, prep, adj] 向上｜例：Please look up at the sky and tell me what you see.
+upbringing	[n] 教養；養育｜例：Her strict upbringing taught her to be honest and hardworking.
+update	[v, n] 更新｜例：You should update your phone to fix the security problem.
+upgrade	[v, n] 升級｜例：The company decided to upgrade its computers to make work faster.
+uphold	[v] 支持；維護｜例：Judges must uphold the law and treat everyone fairly.
+upon	[prep] 在...之上｜例：The cat jumped upon the table and knocked over a cup.
+upper	[adj] 上面的｜例：The books are on the upper shelf, so I need a chair.
+upright	[adj, adv] 正直的；垂直的｜例：He is an upright man who has never cheated anyone.
+upset	[v, adj] 使心煩；翻倒；心煩的｜例：The bad news upset her so much that she began to cry.
+upside	[n] 好的一面；上部｜例：The upside of working from home is that I never sit in traffic.
+upstairs	[adv, adj] 在樓上｜例：The bedrooms are upstairs, and the kitchen is downstairs.
+upward	[adj, adv] 向上的｜例：The road climbs upward through the forest to the top of the hill.
+uranium	[n] 鈾｜例：Uranium is used as fuel in nuclear power plants.
+urban	[adj] 都市的｜例：More and more young people are moving to urban areas to find jobs.
+urge	[v, n] 催促；強烈的慾望｜例：My parents urged me to study harder for the exam.
+urgency	[n] 緊急｜例：The doctor spoke with great urgency, asking everyone to leave the room.
+urgent	[adj] 緊急的｜例：I have an urgent message for the manager, so please let me in.
+urine	[n] 尿｜例：The doctor asked for a sample of urine to test for infection.
+us	[pron] 我們(受格)｜例：Please call us when you arrive at the station.
+usage	[n] 用法；使用｜例：Water usage rises sharply in the summer months.
+use	[v, n] 使用｜例：You can use my pen if yours has run out of ink.
+used	[adj] 習慣於；舊的｜例：After a year abroad, she got used to eating cold sandwiches for lunch.
+useful	[adj] 有用的｜例：A dictionary is a useful tool for learning a new language.
+user	[n] 使用者｜例：Each user needs a password to log into the system.
+usher	[n, v] 接待員；引導｜例：The usher showed us to our seats just before the movie began.
+usual	[adj] 通常的｜例：He arrived at the usual time and sat in the usual chair.
+usually	[adv] 通常｜例：I usually wake up at six and have a cup of coffee.
+utensil	[n] 器皿；用具｜例：A fork is a common eating utensil in many countries.
+utility	[n] 效用；公用事業(水電)｜例：This old tool still has some utility for fixing small things.
+utilize	[v] 利用｜例：Farmers utilize new technology to grow more food with less water.
+utmost	[adj, n] 極度的；最大極限｜例：This matter is of the utmost importance to our company.
+utter	[v, adj] 發出(聲音)；完全的｜例：He was so shocked that he could not utter a single word.
+vacancy	[n] 空缺；空房｜例：The hotel has no vacancy this weekend because of the big festival.
+vacant	[adj] 空的｜例：The vacant seat next to me was soon taken by a tall man.
+vacation	[n] 假期｜例：We are going on vacation to Japan next month.
+vaccine	[n] 疫苗｜例：The new vaccine protects people from a dangerous virus.
+vacuum	[n, v] 真空；吸塵｜例：Space is a vacuum, so there is no air and no sound.
+vague	[adj] 模糊的｜例：His answer was so vague that nobody understood what he meant.
+vain	[adj] 徒勞的；虛榮的｜例：All our efforts were in vain because the storm destroyed the camp.
+valentine	[n] 情人；情人節卡片｜例：She sent a card to her valentine on February 14.
+valiant	[adj] 英勇的｜例：Despite a valiant effort, the team lost in the final minute.
+valid	[adj] 有效的；有根據的｜例：You need a valid ticket to enter the museum.
+validity	[n] 有效性；正確性｜例：Scientists questioned the validity of the results because the test was too small.
+valley	[n] 山谷｜例：A small river runs through the green valley between the hills.
+valuable	[adj] 貴重的｜例：The old painting is very valuable and is kept in a safe.
+value	[n, v] 價值；重視｜例：The value of the house has doubled in ten years.
+valve	[n] 閥；瓣膜｜例：The plumber turned the valve to stop the water.
+van	[n] 廂型車｜例：The delivery van stopped in front of our house.
+vanish	[v] 消失｜例：The magician made the coin vanish into thin air.
+vanity	[n] 虛榮心｜例：His vanity made him spend hours looking at himself in the mirror.
+vapor	[n] 蒸氣｜例：Steam is water vapor that rises from hot water.
+variable	[adj, n] 易變的；變數｜例：The weather in spring is variable, so bring a coat just in case.
+variation	[n] 變化；變動｜例：There is a small variation in price between the two stores.
+variety	[n] 多樣性；種類｜例：The market sells a wide variety of fruit and vegetables.
+various	[adj] 各式各樣的｜例：The shop sells various kinds of tea from around the world.
+vary	[v] 變化｜例：Prices vary from one shop to another.
+vase	[n] 花瓶｜例：She put the fresh roses in a glass vase on the table.
+vast	[adj] 廣大的｜例：The vast desert stretches for thousands of kilometers.
+vegetable	[n] 蔬菜｜例：Eat more vegetables, because they are good for your health.
+vegetarian	[n] 素食者｜例：My friend is a vegetarian, so she does not eat meat or fish.
+vegetation	[n] 植被｜例：The island is covered with thick green vegetation.
+vehicle	[n] 車輛；媒介｜例：The police stopped the vehicle because it was going too fast.
+veil	[n, v] 面紗；遮掩｜例：The bride wore a white veil over her face.
+vein	[n] 靜脈；葉脈｜例：Blood flows back to the heart through the veins.
+velocity	[n] 速度｜例：The scientist measured the velocity of the falling ball.
+velvet	[n] 天鵝絨｜例：The old theater still has its red velvet seats and heavy curtains.
+vend	[v] 販賣｜例：Small shops along the road vend snacks and cold drinks to tourists.
+vendor	[n] 小販｜例：A street vendor sold hot noodles near the station.
+vent	[n, v] 通風口；發洩｜例：Hot air comes out of the vent in the ceiling.
+ventilate	[v] 使通風｜例：Open the windows to ventilate the room after cooking.
+venture	[n, v] 冒險；風險投資｜例：Climbing the mountain without a guide was a dangerous venture.
+venue	[n] 會場；舉辦地點｜例：The concert venue can hold about five thousand people.
+verb	[n] 動詞｜例：The word "run" is a verb, and it describes an action.
+verbal	[adj] 口頭的；言語的｜例：He gave a verbal promise, but he did not put it in writing.
+verdict	[n] 判決｜例：The jury announced its verdict, and the man was found not guilty.
+verge	[n, v] 邊緣；瀕臨｜例：The company was on the verge of closing because it had no money.
+verify	[v] 證實；核對｜例：Please verify your email address before you log in.
+versatile	[adj] 多才多藝的；多功能的｜例：A versatile player can play in several positions on the field.
+verse	[n] 詩句；韻文｜例：He read a few verses from the old poem aloud.
+version	[n] 版本；說法｜例：The new version of the app is much faster than the old one.
+versus	[prep] 對抗；與...相對｜例：Tonight's game is Taiwan versus Japan.
+vertical	[adj] 垂直的｜例：Draw a vertical line from the top of the page to the bottom.
+very	[adv, adj] 非常；正是那個｜例：The soup is very hot, so be careful.
+vessel	[n] 船艦；血管；容器｜例：The huge vessel carried cars across the ocean.
+vest	[n] 背心｜例：He wore a warm vest under his jacket in the cold wind.
+veteran	[n] 退伍軍人；老手｜例：The veteran told the students about his time in the army.
+veterinarian	[n] 獸醫｜例：The veterinarian gave our dog an injection and checked his teeth.
+veto	[n, v] 否決(權)｜例：The president may veto the bill if he disagrees with it.
+vibrate	[v] 震動｜例：My phone began to vibrate on the desk during the meeting.
+vibration	[n] 震動｜例：We felt a slight vibration when the truck drove past.
+vice	[n, adj] 惡習；副的｜例：Gambling is a vice that has ruined many families.
+victim	[n] 受害者｜例：The victim of the crime was taken to the hospital.
+victimize	[v] 使受害｜例：Dishonest sellers often victimize elderly people by selling them fake products.
+victor	[n] 勝利者｜例：The victor of the race received a gold medal.
+victorious	[adj] 勝利的｜例：The victorious team held the cup high above their heads.
+victory	[n] 勝利｜例：The team celebrated its first victory of the season.
+video	[n] 影片；錄影｜例：We watched a short video about how bees make honey.
+view	[n, v] 景色；觀點；觀看｜例：From the top of the hill, you can enjoy a beautiful view of the sea.
+viewer	[n] 觀看者｜例：Millions of viewers watched the final match on television.
+vigor	[n] 活力｜例：The old man still walks every morning with surprising vigor.
+vigorous	[adj] 精力充沛的｜例：Vigorous exercise like running makes your heart beat faster.
+villa	[n] 別墅｜例：They rented a villa by the sea for the summer holiday.
+village	[n] 村莊｜例：The village has only one shop and one small school.
+villain	[n] 反派角色；惡棍｜例：In the film, the villain tries to take over the world.
+vine	[n] 藤蔓｜例：Green vines covered the old stone wall.
+vinegar	[n] 醋｜例：Add a little vinegar and oil to the salad.
+vineyard	[n] 葡萄園｜例：The family owns a large vineyard where they grow grapes for wine.
+violate	[v] 違反；侵犯｜例：Drivers who violate the speed limit will have to pay a fine.
+violation	[n] 違反｜例：Parking here is a violation of the city rules.
+violence	[n] 暴力｜例：The film was banned because it contained too much violence.
+violent	[adj] 暴力的；猛烈的｜例：He has a violent temper and sometimes breaks things when he is angry.
+violet	[n, adj] 紫羅蘭；藍紫色的｜例：The garden was full of violets, small flowers with a deep purple color.
+violin	[n] 小提琴｜例：She has been learning to play the violin since she was six.
+violinist	[n] 小提琴家｜例：The violinist played a beautiful song at the wedding.
+virgin	[n, adj] 處女；未開發的｜例：Few tourists have visited the virgin forest, which is still untouched.
+virtual	[adj] 虛擬的；實質上的｜例：Students attended the virtual class from their homes through the internet.
+virtue	[n] 美德；優點｜例：Patience is a virtue that is useful in every job.
+virus	[n] 病毒｜例：A virus can spread quickly in a crowded room.
+visa	[n] 簽證｜例：You need a visa to stay in that country for more than three months.
+visible	[adj] 看得見的｜例：The mountain was visible from our window on clear days.
+vision	[n] 視力；遠見；幻象｜例：Old people often have poor vision and need strong glasses.
+visit	[v, n] 拜訪；參觀｜例：We plan to visit my grandparents during the holiday.
+visitor	[n] 訪客｜例：The museum had over a thousand visitors on Sunday.
+visual	[adj] 視覺的｜例：Pictures and charts are visual aids that make a talk easier to follow.
+vital	[adj] 維持生命所必需的；極重要的｜例：The heart and lungs are vital organs.
+vitality	[n] 活力｜例：The young coach brought new vitality to the tired team.
+vitamin	[n] 維他命｜例：Oranges are rich in vitamin C.
+vivid	[adj] 生動的｜例：She has a vivid memory of her first day at school.
+vocabulary	[n] 字彙｜例：Reading books every day will improve your vocabulary.
+vocal	[adj] 聲音的；直言不諱的｜例：The vocal cords in your throat produce the sounds of your voice.
+vocation	[n] 職業；天職｜例：Teaching was not just a job for her but a true vocation.
+vocational	[adj] 職業的｜例：He attended a vocational school to learn how to repair cars.
+vogue	[n] 流行｜例：Long hair for men was in vogue during the 1970s.
+voice	[n, v] 聲音；表達｜例：She has a soft voice, so it is hard to hear her in a big room.
+volcano	[n] 火山｜例：The volcano erupted and covered the village with ash.
+volleyball	[n] 排球｜例：We play volleyball on the beach every Saturday.
+volume	[n] 體積；音量；卷｜例：Please turn down the volume of the television.
+voluntary	[adj] 自願的｜例：Joining the cleaning team is voluntary, and nobody is forced to come.
+volunteer	[n, v] 志工；自願｜例：She is a volunteer at the animal shelter on weekends.
+vomit	[v, n] 嘔吐｜例：The child felt sick and began to vomit after the long car ride.
+vote	[v, n] 投票｜例：Citizens over eighteen can vote in the national election.
+voter	[n] 選民｜例：Each voter must show an identity card at the polling station.
+vow	[v, n] 發誓；誓言｜例：He made a vow to always take care of his sick mother.
+vowel	[n] 母音｜例：The letters a, e, i, o, and u are vowels in English.
+voyage	[n] 航海；航行｜例：The long voyage across the ocean took more than a month.
+vulgar	[adj] 粗俗的｜例：His vulgar jokes made the guests feel uncomfortable.
+vulnerable	[adj] 易受傷的；脆弱的｜例：Young children are especially vulnerable to the cold weather.
+wag	[v, n] 搖擺(尾巴)｜例：The happy dog began to wag its tail when it saw me.
+wage	[n, v] 工資；發動(戰爭)｜例：Workers asked for a higher wage because prices were rising.
+wagon	[n] 運貨馬車｜例：The farmer loaded the wagon with hay and drove to the market.
+wail	[v, n] 痛哭；嚎啕｜例：The baby began to wail loudly in the middle of the night.
+waist	[n] 腰｜例：He tied a belt around his waist to keep his pants up.
+wait	[v] 等待｜例：Please wait here until the doctor calls your name.
+waiter	[n] 男服務生｜例：The waiter brought us the menu and a jug of water.
+waitress	[n] 女服務生｜例：The waitress smiled and asked if we were ready to order.
+wake	[v] 醒來｜例：I usually wake up at seven on school days.
+waken	[v] 弄醒；覺醒｜例：The loud noise from the street wakened the sleeping baby.
+walk	[v, n] 走路；散步｜例：I like to walk in the park after dinner.
+wall	[n] 牆｜例：She hung a large picture on the wall above the sofa.
+wallet	[n] 皮夾｜例：He lost his wallet on the bus, with all his cards inside.
+walnut	[n] 核桃｜例：My grandmother baked a cake with chopped walnuts.
+wander	[v] 漫遊；閒逛｜例：We like to wander through the old streets without a map.
+want	[v, n] 想要；缺乏｜例：I want to learn how to play the guitar.
+war	[n] 戰爭｜例：The war destroyed many cities and left thousands of people homeless.
+ward	[n] 病房；受監護者｜例：The nurse walked through the children's ward to check on each patient.
+wardrobe	[n] 衣櫥｜例：She hung her coats in the wooden wardrobe in the bedroom.
+ware	[n] 製品；器皿｜例：The potter sold her wares at the market every Sunday.
+warehouse	[n] 倉庫｜例：The goods are stored in a large warehouse near the harbor.
+warfare	[n] 戰爭；交戰｜例：Modern warfare uses drones and computers as well as soldiers.
+warm	[adj, v] 溫暖的｜例：Wear a warm jacket because it is cold outside.
+warmth	[n] 溫暖｜例：We sat by the fire and enjoyed its warmth.
+warn	[v] 警告｜例：The sign warns drivers to slow down near the school.
+warning	[n] 警告｜例：The weather office issued a warning about heavy rain tonight.
+warrant	[n, v] 搜查令；保證｜例：The police needed a warrant before they could search the house.
+warrior	[n] 戰士｜例：The warrior carried a long sword and a wooden shield.
+warship	[n] 軍艦｜例：The warship sailed into the harbor with its flag flying.
+wary	[adj] 謹慎的｜例：Be wary of strangers who ask for your bank details.
+wash	[v, n] 清洗｜例：Can you help me wash the dishes after dinner?
+waste	[v, n, adj] 浪費；廢棄物｜例：Don't waste water while you brush your teeth.
+watch	[v, n] 觀看；手錶｜例：We like to watch movies together on Friday nights.
+water	[n, v] 水；澆水｜例：Drink plenty of water on hot days.
+waterfall	[n] 瀑布｜例：We hiked for two hours to see the beautiful waterfall.
+watermelon	[n] 西瓜｜例：Watermelon is a sweet, juicy fruit that people eat in summer.
+waterproof	[adj] 防水的｜例：Her waterproof jacket kept her dry in the heavy rain.
+wave	[n, v] 波浪；揮手｜例：A huge wave knocked the surfer off his board.
+wax	[n, v] 蠟；打蠟｜例：The candle was made of soft white wax.
+way	[n] 方法；道路｜例：What is the best way to get to the train station?
+we	[pron] 我們｜例：We are going to the library after class today.
+weak	[adj] 虛弱的｜例：After the long illness, he felt too weak to climb the stairs.
+weaken	[v] 減弱｜例：Years of heavy rain began to weaken the old bridge.
+wealth	[n] 財富｜例：He used his wealth to build a school in his hometown.
+wealthy	[adj] 富有的｜例：The wealthy family owns several houses in different countries.
+weapon	[n] 武器｜例：The police found a weapon hidden in the car.
+wear	[v, n] 穿戴；磨損｜例：You must wear a helmet when you ride a bicycle.
+weary	[adj, v] 疲憊的｜例：After walking all day, the weary travelers fell asleep quickly.
+weather	[n, v] 天氣；度過(難關)｜例：The weather was cold and windy during our trip.
+weave	[v] 編織｜例：She learned to weave baskets from her grandmother.
+web	[n] 網；網路｜例：A spider spun a web between two branches.
+wedding	[n] 婚禮｜例：Their wedding will take place in a small church next spring.
+wedge	[n, v] 楔子；擠進｜例：He put a wedge under the door to keep it open.
+wednesday	[n] 星期三｜例：The meeting has been moved from Tuesday to Wednesday.
+wee	[adj] 極小的｜例：The wee kitten could fit in the palm of my hand.
+weed	[n, v] 雜草；除草｜例：The garden was full of weeds, so we spent the morning pulling them out.
+week	[n] 週｜例：I go to the gym three times a week.
+weekday	[n] 平日｜例：The shop is open every weekday from nine to six.
+weekend	[n] 週末｜例：What are you doing this weekend?
+weekly	[adj, adv, n] 每週的；週刊｜例：The class holds a weekly meeting on Monday mornings.
+weep	[v] 哭泣｜例：She could not help but weep when she read the sad letter.
+weigh	[v] 稱重；權衡｜例：Please weigh the fruit before you put it in the bag.
+weight	[n] 重量｜例：The weight of the box was more than twenty kilograms.
+weird	[adj] 怪異的｜例：I had a weird dream about a flying fish last night.
+welcome	[v, adj, n] 歡迎｜例：We welcome all new students to our school.
+welfare	[n] 福利｜例：The government should care about the welfare of old people.
+well	[adv, adj, n] 很好地；健康的；水井｜例：She speaks English very well for someone who started only last year.
+west	[n, adj, adv] 西方｜例：The wind was blowing from the west.
+western	[adj] 西方的｜例：They live in the western part of the country, near the sea.
+wet	[adj, v] 濕的；弄濕｜例：Your shoes are wet, so take them off at the door.
+whale	[n] 鯨魚｜例：The whale rose to the surface of the sea to breathe.
+wharf	[n] 碼頭｜例：Fishermen unloaded their catch at the wharf early in the morning.
+what	[pron, adj] 什麼｜例：What time does the train leave for Taipei?
+whatever	[pron, adj] 無論什麼｜例：You can choose whatever you like from the menu.
+wheat	[n] 小麥｜例：Farmers grow wheat to make flour and bread.
+wheel	[n, v] 輪子；推動｜例：The front wheel of my bicycle is broken.
+wheelchair	[n] 輪椅｜例：A ramp makes it easy for people in a wheelchair to enter the building.
+when	[adv, conj] 何時；當...時｜例：When did you first start learning English?
+whenever	[conj, adv] 無論何時｜例：Call me whenever you need some help.
+where	[adv, conj] 哪裡｜例：Where did you put the keys to the car?
+whereabouts	[n, adv] 下落；在哪裡｜例：The police still do not know the whereabouts of the missing man.
+whereas	[conj] 然而；鑑於｜例：My brother loves sports, whereas I prefer reading books.
+whereby	[adv] 藉以｜例：They created a system whereby students can borrow books without paying.
+wherever	[conj, adv] 無論哪裡｜例：You can sit wherever you like in the classroom.
+whether	[conj] 是否｜例：I can't decide whether to take the bus or walk.
+which	[pron, adj] 哪一個｜例：Which of these two shirts do you like better?
+while	[conj, n] 當...時；一會兒｜例：Someone called while you were in the shower.
+whim	[n] 突發奇想｜例：He dyed his hair green on a whim and regretted it the next day.
+whine	[v, n] 哀鳴；抱怨｜例：The puppy began to whine at the door because it wanted to go outside.
+whip	[v, n] 鞭打；鞭子｜例：The rider used a whip to make the horse run faster.
+whirl	[v, n] 旋轉｜例：Leaves began to whirl in the wind outside the window.
+whisk	[v, n] 拂去；攪拌器｜例：She whisked the crumbs off the table with her hand.
+whiskey	[n] 威士忌｜例：He poured a glass of whiskey and sat by the fire.
+whisper	[v, n] 低語｜例：She leaned over and began to whisper a secret in my ear.
+whistle	[v, n] 吹口哨；哨子｜例：He whistled a happy song as he walked to work.
+white	[adj, n] 白色的｜例：She wore a white dress to the wedding.
+who	[pron] 誰｜例：Who is the woman standing next to the teacher?
+whoever	[pron] 無論是誰｜例：Whoever finishes first will win a small prize.
+whole	[adj, n] 整個的｜例：I ate the whole pizza by myself.
+wholesome	[adj] 有益健康的｜例：Fresh fruit and vegetables are wholesome food for growing children.
+wholly	[adv] 完全地｜例：I am not wholly convinced that this plan will work.
+whom	[pron] 誰(受格)｜例：To whom should I send this letter?
+whose	[pron] 誰的｜例：Whose bag is this on the chair?
+why	[adv, n] 為什麼｜例：Why are you laughing at me?
+wicked	[adj] 邪惡的｜例：The wicked queen in the fairy tale tried to poison the princess.
+wide	[adj, adv] 寬的｜例：The river is very wide at this point, so we cannot swim across.
+widespread	[adj] 廣泛的｜例：There is widespread concern about the rising cost of food.
+widow	[n] 寡婦｜例：The widow lived alone in the small house after her husband died.
+widower	[n] 鰥夫｜例：The widower raised his two children by himself.
+width	[n] 寬度｜例：The width of the table is about one meter.
+wife	[n] 妻子｜例：He cooked dinner for his wife on their anniversary.
+wig	[n] 假髮｜例：The actor wore a long gray wig for the role.
+wild	[adj, n] 野生的；荒野｜例：Wild animals like tigers should never be kept as pets.
+wilderness	[n] 荒野｜例：They spent a week camping in the wilderness, far from any town.
+wildlife	[n] 野生生物｜例：The national park is a safe home for much of the country's wildlife.
+will	[aux, n] 將；意志；遺囑｜例：She will start her new job next Monday.
+willow	[n] 柳樹｜例：A willow tree grows beside the pond, and its branches touch the water.
+win	[v] 贏｜例：Our team hopes to win the game on Saturday.
+wind	[n, v] 風；蜿蜒；轉動｜例：A strong wind blew the leaves off the trees.
+window	[n] 窗戶｜例：Please open the window because the room is too hot.
+windshield	[n] 擋風玻璃｜例：Rain ran down the windshield, so I turned on the wipers.
+windy	[adj] 多風的｜例：Hsinchu is known as Taiwan's windy city.
+wine	[n] 葡萄酒｜例：They drank a glass of red wine with dinner.
+wing	[n] 翅膀｜例：The bird hurt its wing and could not fly.
+wink	[v, n] 眨眼｜例：He gave me a wink to show that he was only joking.
+winner	[n] 贏家｜例：The winner of the contest will receive a free trip to Hawaii.
+winter	[n] 冬天｜例：It often snows here in winter.
+wipe	[v] 擦拭｜例：Wipe the table with a clean cloth after you eat.
+wire	[n, v] 金屬線；電線；匯款｜例：The electrician connected the lamp with a thin copper wire.
+wisdom	[n] 智慧｜例：Older people often share their wisdom with the young.
+wise	[adj] 明智的｜例：It is wise to save some money for the future.
+wish	[v, n] 希望；祝福｜例：I wish I could fly like a bird.
+wit	[n] 機智｜例：Her quick wit made everyone at the dinner table laugh.
+witch	[n] 女巫｜例：In the story, a witch turned the prince into a frog.
+with	[prep] 和；用｜例：I went to the movies with my best friend.
+withdraw	[v] 提款；撤退｜例：I need to withdraw some cash from the bank machine.
+wither	[v] 枯萎｜例：Without water, the flowers will wither and die within days.
+withhold	[v] 扣留；保留｜例：The company decided to withhold payment until the work was finished.
+within	[prep, adv] 在...之內｜例：The doctor will see you within ten minutes.
+without	[prep] 沒有｜例：You can't make a cake without eggs.
+withstand	[v] 抵擋；禁得起｜例：The old building was strong enough to withstand the earthquake.
+witness	[n, v] 目擊者；作證｜例：A witness told the police that he saw the car drive away.
+witty	[adj] 詼諧的；機智的｜例：The witty speaker kept the audience laughing all evening.
+woe	[n] 悲痛；災難｜例：The villagers told stories of woe about the long and terrible drought.
+wolf	[n] 狼｜例：A wolf howled in the forest at night.
+woman	[n] 女人｜例：The woman at the front desk gave us a map of the city.
+wonder	[v, n] 納悶；奇蹟｜例：I wonder what time the store opens on Sundays.
+wonderful	[adj] 極好的｜例：We had a wonderful time at your party.
+wood	[n] 木頭｜例：The table is made of solid wood.
+wooden	[adj] 木製的｜例：He sat on a wooden bench and ate his lunch.
+woodpecker	[n] 啄木鳥｜例：The woodpecker knocked on the tree with its sharp beak.
+wool	[n] 羊毛｜例：This warm sweater is made of pure wool.
+word	[n] 字；話語｜例：I do not know the meaning of this word.
+work	[v, n] 工作；運作｜例：My father has to work late tonight.
+worker	[n] 工人｜例：The factory worker starts his shift at seven every morning.
+workshop	[n] 工作坊｜例：She joined a writing workshop to improve her stories.
+world	[n] 世界｜例：Many people in the world do not have clean drinking water.
+worm	[n] 蠕蟲；蚯蚓｜例：After the heavy rain, worms came up out of the soil.
+worn	[adj] 磨損的；憔悴的｜例：His shoes were so worn that they had holes in the bottom.
+worry	[v, n] 擔心｜例：Don't worry about the test, because you have studied hard.
+worse	[adj, adv] 更糟的｜例：The weather got worse in the afternoon, and the wind grew stronger.
+worship	[v, n] 崇拜；敬神｜例：Many people go to the temple to worship every morning.
+worst	[adj, adv] 最糟的｜例：This is the worst storm we have had in twenty years.
+worth	[adj, n] 值得的；價值｜例：The old coin is worth more than a thousand dollars.
+worthless	[adj] 無價值的｜例：Without a signature, the contract is worthless.
+worthwhile	[adj] 值得的｜例：Learning a second language is a worthwhile effort.
+worthy	[adj] 值得的；配得上的｜例：He was a worthy winner who trained hard for many years.
+wound	[n, v] 傷口；使受傷｜例：The soldier had a deep wound on his left arm.
+wrap	[v] 包裝｜例：She wrapped the gift in bright red paper.
+wrath	[n] 憤怒｜例：The king's wrath fell on anyone who refused to obey him.
+wreath	[n] 花圈｜例：They hung a Christmas wreath on the front door.
+wreck	[v, n] 破壞；殘骸｜例：The heavy rain could wreck all the crops in the valley.
+wreckage	[n] 殘骸｜例：Rescue teams searched the wreckage of the plane for survivors.
+wrench	[v, n] 猛扭；扳手｜例：He tried to wrench the door open, but it was stuck.
+wrestle	[v] 摔角；扭打｜例：The two boys like to wrestle on the grass after school.
+wretched	[adj] 悲慘的；不幸的｜例：The wretched dog was thin and cold, so we took it home.
+wring	[v] 擰；絞｜例：Wring out the wet towel before you hang it up.
+wrinkle	[n, v] 皺紋；起皺｜例：There was a deep wrinkle across her forehead when she frowned.
+wrist	[n] 手腕｜例：She wore a thin gold watch on her left wrist.
+write	[v] 寫｜例：Please write your name at the top of the page.
+writer	[n] 作家｜例：The writer spent three years working on her first novel.
+writing	[n] 寫作；作品｜例：Good writing needs clear ideas and simple words.
+wrong	[adj, n] 錯誤的｜例：Sorry, I think you have the wrong number.
+xerox	[n, v] 影印｜例：Could you xerox this page for me, please?
+x-ray	[n] X光｜例：The doctor took an x-ray to check whether the bone was broken.
+yacht	[n] 遊艇｜例：The rich man sailed his yacht around the Mediterranean Sea.
+yam	[n] 山藥；番薯｜例：We baked a sweet yam in the oven for dinner.
+yard	[n] 庭院；碼｜例：The children are playing football in the yard.
+yarn	[n] 紗線；故事｜例：She used red yarn to knit a scarf for her brother.
+yawn	[v, n] 打哈欠｜例：He yawned and stretched after the long, boring lecture.
+year	[n] 年｜例：I will turn thirty next year.
+yearly	[adj, adv] 每年的｜例：The company holds a yearly party for all its workers.
+yearn	[v] 渴望｜例：Living abroad, she began to yearn for her mother's cooking.
+yeast	[n] 酵母｜例：Bakers add yeast to the dough to make the bread rise.
+yell	[v, n] 喊叫｜例：The fans yelled with excitement when their team scored.
+yellow	[adj, n] 黃色的｜例：The sunflowers in the field were bright yellow.
+yes	[adv, n] 是｜例：When the teacher asked if we were ready, we all said yes.
+yesterday	[adv, n] 昨天｜例：I met an old friend at the supermarket yesterday.
+yet	[adv, conj] 尚未；然而｜例：I haven't finished my homework yet.
+yield	[v, n] 產生；屈服；產量｜例：The farm can yield more rice if the weather stays good.
+yoga	[n] 瑜珈｜例：She does yoga every morning to stay calm and flexible.
+yogurt	[n] 優格｜例：I eat yogurt with fresh fruit for breakfast.
+yoke	[n] 軛；枷鎖｜例：The farmer put a wooden yoke on the two oxen so they could pull the plow.
+yolk	[n] 蛋黃｜例：The yolk is the yellow part in the middle of an egg.
+you	[pron] 你；你們｜例：Are you ready to order, or do you need a few more minutes?
+young	[adj] 年輕的｜例：The young boy was already good at playing chess.
+youngster	[n] 年輕人｜例：The youngsters in the village played soccer in the street every evening.
+your	[pron] 你的；你們的｜例：Please bring your passport to the airport tomorrow.
+yours	[pron] 你的(東西)｜例：This umbrella is mine, and the blue one is yours.
+yourself	[pron] 你自己｜例：Be careful not to cut yourself with that knife.
+youth	[n] 青春；年輕人｜例：In his youth, he dreamed of becoming a famous pilot.
+youthful	[adj] 年輕的｜例：At seventy, she still has a youthful smile and lots of energy.
+zeal	[n] 熱誠｜例：The new teacher taught with great zeal and inspired her students.
+zebra	[n] 斑馬｜例：We saw a zebra drinking water at the river in the national park.
+zero	[n] 零｜例：The thermometer showed zero, but the pond had not frozen yet.
+zinc	[n] 鋅｜例：Zinc is a metal that is often used to cover iron and stop it from rusting.
+zone	[n] 地帶；區域｜例：Cars are not allowed in the school zone during class hours.
+zoo	[n] 動物園｜例：We saw lions and monkeys on our trip to the zoo.
+zoom	[v] 呼嘯而過；鏡頭拉近/遠｜例：The sports cars zoom past the crowd at great speed.
+zucchini	[n] 櫛瓜｜例：She sliced a zucchini and fried it with garlic.

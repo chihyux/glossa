@@ -1,0 +1,348 @@
+inhibit	[v] 抑制，阻礙｜例：Fear of failure can inhibit students from actively experimenting with unfamiliar learning strategies.
+interject	[v] 插話，插入 (意見)｜例：She interjected a brief clarification before the discussion completely drifted off topic.
+intercept	[v] 攔截，截獲｜例：The security team managed to intercept the confidential message before it reached the wrong hands.
+oversee	[v] 監督，監管｜例：A senior administrator was appointed to oversee the full implementation of the revised curriculum.
+withhold	[v] 保留，扣留｜例：The company decided to withhold critical financial data until the audit was finalized.
+deduce	[v] 推論，演繹出｜例：The detective was able to deduce the true motive behind the crime after examining all the evidence.
+obliterate	[v] 徹底摧毀，抹除｜例：The sudden explosion obliterated the entire structure, leaving investigators with no evidence.
+evoke	[v] 喚起，引發｜例：The documentary evokes a deep sense of urgency about environmental responsibility worldwide.
+deter	[v] 嚇阻，阻止｜例：Strict penalties are intended to deter future violations.
+simplistic	[adj] 過度簡化的｜例：Attributing the crisis solely to individual failure is a simplistic and misleading explanation.
+trivial	[adj] 瑣碎的，不重要的｜例：The committee dismissed the error as trivial and easily corrected.
+erudite	[adj] 博學的，學識淵博的｜例：The professor's lecture was erudite, filled with complex ideas that required deep concentration.
+ambiguous	[adj] 模稜兩可的｜例：The politician's response was ambiguous, leaving the audience unsure of their true stance.
+archaic	[adj] 過時的，古老的｜例：The text was written in an archaic style, making it difficult for modern readers to understand.
+austere	[adj] 簡樸的，嚴厲的｜例：Her austere demeanor often intimidated those who didn't know her well.
+gregarious	[adj] 合群的，愛社交的｜例：Despite being gregarious by nature, he values solitude when working on complex ideas.
+indulgent	[adj] 放縱的，寬容的｜例：The indulgent policy toward late submissions gradually undermined students' sense of responsibility.
+negligent	[adj] 疏忽的，怠忽職守的｜例：The investigation concluded that the error resulted from negligent oversight rather than malice.
+lethargic	[adj] 無精打采的，遲鈍的｜例：After weeks of monotonous routines, the team became lethargic and disengaged from innovation.
+herculean	[adj] 極為艱鉅的｜例：The team was praised for their herculean effort in completing the project under tight deadlines.
+conjecture	[n, v] 推測，臆測｜例：Any explanation at this stage remains conjecture until further data can be verified.
+speculation	[n] 推測，揣測｜例：Media speculation intensified as officials refused to release confirmed information.
+anomaly	[n] 異常，反常現象｜例：Researchers treated the unexpected result as an anomaly rather than immediate proof of error.
+tranquility	[n] 平靜，安寧｜例：The researcher valued moments of tranquility that allowed for sustained concentration and reflection.
+compliance	[n] 遵從，順從｜例：Regulatory compliance became increasingly complex as international standards continued to evolve.
+uproar	[n] 喧鬧，強烈抗議｜例：The journalist's exposé caused a public uproar, leading to widespread protests.
+concord	[n] 和諧，一致｜例：Diplomatic efforts focused on restoring concord after years of political hostility.
+rebuttal	[n] 反駁，駁斥｜例：The scientist's theory faced strong rebuttals from the academic community due to its controversial nature.
+endorse	[v] 支持，背書｜例：Several academic associations chose to endorse the revised ethical guidelines.
+conform	[v] 遵守，符合｜例：All submissions must conform to the journal's formatting guidelines.
+impetuous	[adj] 衝動的，魯莽的｜例：His impetuous decision to quit his job surprised everyone.
+flippant	[adj] 輕率的，不當玩笑的｜例：The speaker's flippant remarks undermined the gravity of the humanitarian crisis.
+compartment	[n] 隔間，分隔空間｜例：On the way home we shared our first-class compartment with a group of businessmen.
+compliment	[n, v] 稱讚｜例：She received numerous compliments on her thorough analysis.
+component	[n] 組成部分｜例：Carbon is an essential component of all organic compounds.
+complement	[n, v] 補充，相輔相成｜例：The scarf is a perfect complement to her outfit.
+avaricious	[adj] 貪婪的，貪財的｜例：The novel portrays an avaricious elite willing to exploit others for personal profit.
+morbid	[adj] 病態的，過度關注死亡的｜例：He has a morbid fascination with plane crashes.
+exhilarating	[adj] 令人振奮的，使人興奮的｜例：The intellectually demanding debate proved exhilarating despite its intense and exhausting pace.
+revert	[v] 恢復原狀，回到先前狀態｜例：Without consistent enforcement, the system quickly reverted to its outdated operational norms.
+adhere	[v] 黏附；遵守｜例：We can ensure a safe and enjoyable holiday season by adhering to these precautions.
+subscribe	[v] 贊同，支持｜例：Few scholars fully subscribe to the theory without demanding stronger empirical evidence.
+allocate	[v] 分配，配置｜例：The government will allocate more money to schools in rural areas.
+incorporate	[v] 納入，結合｜例：The revised curriculum incorporates digital tools to enhance long-term learner engagement.
+exacerbate	[v] 惡化，加劇｜例：Student demonstrations included opposition to single-party rule, on the grounds that it would exacerbate the problem of corruption.
+substantiate	[v] 證實，證明｜例：To substantiate his theory, Dr. Hayes offered experimental evidence.
+susceptible	[adj] 易受影響的｜例：New learners are particularly susceptible to misinformation presented with false authority.
+intangible	[adj] 無形的，難以捉摸的｜例：Trust is an intangible asset that strongly shapes organizational culture and cooperation.
+leverage	[n, v] 運用；槓桿作用，影響力｜例：To take the research further, the team plans to leverage single-cell technology.
+screen	[v] 篩選，審查｜例：All applicants were carefully screened before being invited to the final interview stage.
+exquisite	[adj] 精緻的，極其優美的｜例：The manuscript revealed exquisite attention to linguistic nuance and rhetorical balance.
+tenacious	[adj] 頑強的，堅持不懈的｜例：The tenacious islanders responded reluctantly to the government's compromises on land settlement.
+mediocre	[adj] 平庸的，普通的｜例：Relying on routine methods produced only mediocre results despite significant investment.
+expound	[v] 闡述，詳述｜例：The lecturer expounded the theory patiently, linking abstract concepts to real-world cases.
+expunge	[v] 刪除，抹去｜例：The editor would not allow the paper to go to press until certain passages were expunged.
+dismantle	[v] 拆卸；逐漸廢除｜例：The reform aimed to dismantle outdated hierarchies that hindered institutional flexibility.
+profanity	[n] 褻瀆語，粗俗語言｜例：When the judge pronounced the sentence, the convicted criminal shouted profanities at the jury.
+approbation	[n] 稱許，認可｜例：The proposal received widespread approbation from both scholars and policymakers.
+benediction	[n] 祝福，祈福｜例：The ceremony concluded with a benediction that emphasized unity and collective responsibility.
+amenity	[n] 便利設施，生活機能｜例：Access to basic amenities significantly influences residents' overall quality of life.
+divergence	[n] 分歧，偏離｜例：The divergence between policy intentions and actual outcomes raised serious concerns.
+grievance	[n] 不滿，委屈｜例：Many workers complained about the job conditions, so a special committee was set up to investigate the workers' grievances.
+serendipity	[n] 意外收穫，機緣巧合｜例：Many scientific breakthroughs result from serendipity rather than deliberate planning alone.
+disparage	[v] 貶低，輕視｜例：The critic chose to disparage the methodology instead of engaging with the findings directly.
+extravagant	[adj] 奢侈的，過度的｜例：The proposal was criticized as extravagant given the organization's limited financial resources.
+antithetical	[adj] 完全對立的｜例：The school's policy was antithetical to its mission of educating all of its students.
+ubiquitous	[adj] 無所不在的｜例：Bicycles are so ubiquitous in this town that you can see someone riding one on every street.
+preposterous	[adj] 荒謬的，不合理的｜例：The claim was dismissed as preposterous due to its lack of logical coherence.
+depletion	[n] 耗盡，枯竭｜例：Rapid resource depletion forced policymakers to reconsider long-term sustainability strategies.
+destitution	[n] 赤貧，極度貧困｜例：Prolonged conflict pushed entire communities into destitution and social instability.
+haphazard	[adj] 雜亂無章的，隨意的｜例：The haphazard implementation of reforms led to inconsistent outcomes across regions.
+evade	[v] 逃避，迴避｜例：The actor tried to evade difficult questions during the press conference.
+redundant	[adj] 多餘的，冗贅的｜例：This paragraph appears redundant in your essay.
+unanimous	[adj] 一致同意的｜例：The board reached a unanimous decision after lengthy discussion.
+unsightly	[adj] 難看的，不雅觀的｜例：Rubbish is unsightly and spoils an otherwise beautiful place.
+overdraw	[v] 透支，超額提取｜例：Many households overdrew their accounts to cope with unexpected medical expenses.
+coalition	[n] 聯盟，結盟｜例：A fragile coalition was formed to pass the controversial legislation.
+displace	[v] 迫使遷移，取代｜例：The construction project displaced hundreds of residents from their original neighborhoods.
+bilateral	[adj] 雙邊的｜例：These two countries have signed a bilateral peace treaty.
+deplorable	[adj] 可悲的，應受譴責的｜例：The report condemned the deplorable working conditions endured by migrant laborers.
+vulnerable	[adj] 脆弱的，易受影響的｜例：Children are especially vulnerable to this disease.
+banish	[v] 驅逐，消除｜例：Outdated assumptions must be banished if meaningful educational reform is to occur.
+squander	[v] 浪費，揮霍｜例：I can't believe you squander all your free time playing video games.
+efface	[v] 抹去，消除｜例：Years of censorship attempted to efface the cultural memory of the movement.
+commissary	[n] 補給品商店｜例：Access to the prison commissary became a crucial factor in inmates' daily well-being.
+conceal	[v] 隱藏，隱瞞｜例：The report was criticized for attempting to conceal key findings.
+compulsory	[adj] 強制的，義務的｜例：Pakistan's parliament voted to make education compulsory for all children aged 5 to 16.
+ferocious	[adj] 兇猛的，激烈的｜例：The proposal faced ferocious opposition from groups threatened by structural change.
+ephemeral	[adj] 短暫的，轉瞬即逝的｜例：Public outrage proved ephemeral once media attention shifted to another crisis.
+permeate	[v] 滲透，瀰漫｜例：A foul smell of stale beer permeated the whole building.
+ratify	[v] 正式批准｜例：Many countries have now ratified the UN convention on the rights of the child.
+designate	[v] 指定，選定｜例：The committee designated the site as a protected cultural heritage area.
+delude	[v] 欺騙，矇騙｜例：He deluded himself into believing that the warning signs could be safely ignored.
+infrastructure	[n] 基礎建設｜例：A resilient infrastructure is essential for economic stability and disaster preparedness.
+bliss	[n] 極樂，幸福｜例：For a brief moment, the silence after submission felt like academic bliss.
+mortgage	[n, v] 抵押貸款，抵押｜例：Many families mortgage their homes to finance higher education or medical expenses.
+accomplice	[n] 共犯，幫兇｜例：By remaining silent, the official risked being seen as an accomplice to corruption.
+haven	[n] 避風港，庇護所｜例：The library served as a haven for students seeking focus amid campus chaos.
+mimic	[v] 模仿｜例：The robot was programmed to mimic human gestures and expressions, making it seem incredibly lifelike.
+decompose	[v] 分解，腐化｜例：Organic waste begins to decompose rapidly under warm and humid conditions.
+deploy	[v] 部署，運用｜例：The agency deployed additional staff to manage the sudden surge in applications.
+flag	[v] 疲乏，衰退｜例：It had been a long day and the children were beginning to flag.
+protrude	[v] 突出，伸出｜例：Wires protruded from the wall, raising immediate safety concerns.
+quintessential	[adj] 典型的，精髓的｜例：Founded in a Palo Alto garage, Hewlett-Packard is the quintessential Silicon Valley success story.
+forgery	[n] 偽造，假造｜例：The contract was invalidated after investigators confirmed it was a forgery.
+looming	[adj] 迫近的，逼近的｜例：With deadlines looming, the team intensified its coordination efforts.
+bypass	[v] 繞過，避開｜例：Some European countries are trying to create an economic mechanism that can bypass the dollar.
+alleged	[adj] 聲稱的，未證實的｜例：The report detailed alleged misconduct pending further legal review.
+escalate	[v] 升高，惡化｜例：Minor disagreements quickly escalated into a broader institutional conflict.
+broker	[n, v] 居中協調，仲介｜例：The diplomat's negotiation skills were pivotal in brokering a consensus among the warring factions.
+disrupt	[v] 擾亂，改變行業傳統運作方式｜例：New technologies continue to disrupt traditional business models worldwide.
+commendable	[adj] 值得稱讚的｜例：Her ability to remain calm and composed under pressure was truly commendable.
+reprehensible	[adj] 應受譴責的｜例：The committee described the data manipulation as reprehensible and fundamentally unethical.
+apathy	[n] 冷漠，漠不關心｜例：Widespread political apathy weakened public oversight of government decisions.
+dissent	[n, v] 異議，反對｜例：The policy to impose new taxes sparked dissent among the citizens, leading to widespread protests.
+acquiescence	[n] 默許，順從｜例：The policy survived largely because of public acquiescence rather than active support.
+acclamation	[n] 歡呼認可，一致稱讚｜例：The reform was adopted amid widespread acclamation from professional associations.
+consternation	[n] 驚愕，不安｜例：The CEO's announcement to downsize the company was met with consternation from employees who feared losing their jobs.
+deportation	[n] 驅逐出境｜例：The ruling raised international concern over mass deportation practices.
+orthodox	[adj] 正統的，傳統的｜例：The journal favors orthodox methodologies over experimental approaches.
+avant-garde	[adj, n] 前衛的，先鋒派｜例：His avant-garde approach to problem-solving often yielded innovative solutions that others hadn't considered.
+meticulous	[adj] 一絲不苟的｜例：Her meticulous documentation strengthened the reliability of the entire project.
+salacious	[adj] 淫穢的，猥褻的｜例：The article relied on salacious details to attract attention rather than substantive analysis.
+fallacious	[adj] 謬誤的，站不住腳的｜例：The speaker's fallacious arguments were met with skepticism from the audience.
+prodigious	[adj] 驚人的，巨大的｜例：The orchestra's performance was prodigious, leaving the audience in awe of their musical prowess.
+refrain	[v] 克制，忍住｜例：Researchers refrained from drawing conclusions until the full dataset was analyzed.
+contain	[v] 遏制，控制｜例：Thanks to rapid vaccination and media promotion, the disease was quickly contained.
+maintain	[v] 主張，斷言｜例：The author maintained that transparency was essential for institutional trust.
+decasualize	[v] 去除臨時化，正式化｜例：The reform aimed to decasualize employment and improve job security.
+desensitize	[v] 使麻木，降低敏感度｜例：Constant exposure to violent imagery can desensitize viewers over time.
+destigmatize	[v] 去污名化｜例：To destigmatize conversations about mental health, the university passed a proposal for mental health leave.
+decriminalize	[v] 非刑事化，除罪化｜例：Lawmakers debated whether to decriminalize minor drug offenses.
+debut	[n, v] 首次亮相，初次推出｜例：The first time someone performs in public is a debut.
+facade	[n] 外觀，表象｜例：She puts on a happy facade, but she is really very sad.
+alleviate	[v] 緩解，減輕｜例：They administered an injection which would help alleviate the pain.
+aspire	[v] 渴望，立志｜例：Many students aspire to contribute meaningfully to society through their research.
+encompass	[v] 涵蓋，包括｜例：The definition of literacy now encompasses digital and critical competencies.
+tenement	[n] 廉價公寓，舊式集合住宅｜例：Urban reforms targeted unsafe tenements that lacked basic sanitation.
+relic	[n] 遺物，殘留物｜例：The abandoned factory stands as a relic of industrial expansion.
+blockage	[n] 阻塞，堵塞｜例：The scan revealed a blockage that required immediate medical intervention.
+stupor	[n] 昏迷，恍惚狀態｜例：He remained in a stupor after the unexpected shock of the announcement.
+secretion	[n] 分泌，分泌物｜例：Hormonal secretion plays a critical role in regulating bodily functions.
+emission	[n] 排放，散發｜例：Some people are urging the government to put more controls on automobile emissions.
+entity	[n] 實體，個體，機構｜例：The university operates as a legal entity separate from its affiliated research centers.
+subsidize	[v] 補助，資助｜例：The government chose to subsidize renewable energy to accelerate the transition away from fossil fuels.
+outback	[n] 內陸荒野地區｜例：Researchers conducted fieldwork in the Australian outback under extremely harsh conditions.
+scrimmage	[n] 對抗練習，模擬賽｜例：The team treated the scrimmage as an opportunity to test experimental strategies.
+havoc	[n] 大混亂，嚴重破壞｜例：The typhoon wreaked havoc on farms across the island.
+snippet	[n] 片段，摘錄｜例：Only a short snippet of the interview was released to the public.
+fleck	[n, v] 小斑點，點綴｜例：He went to the men's room to wash flecks of blood from his shirt.
+dapple	[v] 使成斑點，斑駁｜例：Sunlight dappled the floor through the leaves, creating shifting patterns.
+scorch	[v] 燒焦，灼傷｜例：The heatwave scorched crops and intensified concerns about climate resilience.
+equity	[n] 公平，公正｜例：Educational equity remains a central goal in debates over resource allocation.
+equilibrium	[n] 平衡，均衡｜例：Water vapor, liquid water, and ice can exist in equilibrium only at one specific temperature and pressure.
+enunciation	[n] 清晰發音，表達｜例：Clear enunciation is essential when presenting complex arguments to a diverse audience.
+reimbursement	[n] 費用償還，報帳｜例：Employees must submit receipts promptly to qualify for reimbursement.
+fritter	[v] 浪費，消磨｜例：The team frittered away valuable time debating minor procedural details.
+fabricate	[v] 捏造，製造｜例：The journalist was dismissed after evidence showed he had fabricated sources.
+jiggle	[v] 輕輕晃動｜例：He tried to jiggle the handle loose when the door refused to open.
+substantial	[adj] 大量的，實質的｜例：She made substantial changes to her research paper after reading her advisor's feedback.
+validation	[n] 確認，驗證｜例：The scientist conducted extensive experiments for the validation of the newly proposed theory.
+juggle	[v] 同時應付；拋接｜例：She juggled teaching, research, and administrative duties with remarkable efficiency.
+evaporate	[v] 蒸發，消失｜例：Public trust evaporated quickly after repeated policy reversals.
+mitigate	[v] 緩和，減輕｜例：The doctor prescribed medication to mitigate the patient's pain and discomfort.
+reconcile	[v] 調和，使一致｜例：The study attempts to reconcile conflicting theoretical perspectives.
+embark	[v] 著手，啟程｜例：Students often feel a mix of excitement and nervousness as they embark on their college journey.
+provocative	[adj] 挑釁的；促進討論的｜例：The journalist wrote a provocative article that addressed controversial issues.
+stagnant	[adj] 停滯的，不流通的｜例：Economic opportunity remained stagnant despite repeated policy interventions.
+affluent	[adj] 富裕的｜例：Affluent communities often have greater access to educational and health resources.
+archive	[n, v] 檔案，歸檔｜例：Around a year ago, the file was archived because a worker erroneously marked it as inactive.
+celebrate	[v] 慶祝；讚揚，讚美｜例：The recording has been reissued to celebrate the conductor's 80th birthday.
+hierarchy	[n] 階層體系｜例：John ascended quickly through the corporate hierarchy, progressing from a sales clerk to the position of CEO.
+judicial	[adj] 司法的，法庭的｜例：Judicial oversight plays a critical role in protecting constitutional rights.
+gauge	[n, v] 評估，衡量｜例：To accurately gauge the temperature, it is advisable to use a thermometer.
+memento	[n] 紀念品，信物｜例：The handwritten note served as a memento of years of academic collaboration.
+perceive	[v] 察覺，理解｜例：Participants perceived the change as largely positive.
+recite	[v] 背誦，朗誦｜例：Students were asked to recite key definitions during the seminar.
+moderator	[n] 主持人；調解人｜例：The moderator ensured the debate remained respectful and focused on evidence.
+lucrative	[adj] 獲利豐厚的｜例：Selling bottled water has become a lucrative business in many countries.
+aesthetic	[adj, n] 美學的；審美觀｜例：The minimalist design reflects a modern aesthetic valued by younger audiences.
+cynical	[adj] 憤世嫉俗的｜例：Voters grew cynical after repeated promises failed to produce tangible reform.
+abound	[v] 大量存在｜例：Most of her poems abound in imagery.
+abate	[v] 減弱，緩和｜例：Public concern gradually abated as clearer information became available.
+incidental	[adj] 附帶的，非主要的｜例：Any financial benefit was incidental to the project's educational mission.
+indiscriminate	[adj] 不加區別的，不分青紅皂白的｜例：Indiscriminate attacks are those that may strike legitimate targets and civilians without distinction.
+vigilant	[adj] 警覺的，警惕的｜例：The guards stayed vigilant all night in case of an attack.
+hale	[adj] 健康強壯的｜例：Despite his age, the professor remained hale and intellectually active.
+binge	[n, v] 暴飲暴食，狂看；無節制的狂熱行為｜例：I tend to binge on ice cream when I am lonely.
+emergent	[adj] 新興的，浮現的｜例：The team struggled to respond to an emergent problem that no one had anticipated.
+impassive	[adj] 神情冷漠的，木然的｜例：The witness remained impassive despite intense cross-examination.
+indigenous	[adj] 原生的，本土的｜例：Coriander is indigenous to southern Europe.
+myriad	[adj, n] 大量，無數的｜例：Myriads of mosquitoes swarmed out of the drains every evening.
+ebb	[n, v] 衰退，逐漸減少｜例：Although the rising tide of joblessness is beginning to ebb in some major economies, unemployment levels continue to be high.
+trample	[v] 踐踏，蹂躪｜例：Rapid development threatened to trample long-established community traditions.
+shambles	[n] 混亂狀態，一團亂｜例：After years of war, the country's economy was in shambles.
+arable	[adj] 可耕作的｜例：Climate change is reducing the amount of arable land worldwide.
+stakeout	[n] 埋伏監視｜例：Investigators conducted a lengthy stakeout to gather sufficient evidence.
+starlet	[n] 新進女明星，年輕女演員｜例：The film introduced a promising starlet whose performance drew critical praise.
+stallholder	[n] 攤販，攤位經營者｜例：Local stallholders expressed concern about declining foot traffic in traditional markets.
+stalemate	[n] 僵局｜例：Tomorrow's meeting between the two leaders is expected to break a diplomatic stalemate that has lasted for ten years.
+teeter	[v] 搖晃，岌岌可危｜例：Several countries in the region are teetering on the brink of humanitarian catastrophe.
+truncate	[v] 截短，刪節｜例：The editor chose to truncate the article to meet publication limits.
+taunt	[n, v] 嘲弄，奚落｜例：Opponents attempted to taunt the candidate during the heated debate.
+tally	[n, v] 計數，記錄｜例：Officials tallied the votes carefully before announcing the final result.
+triplet	[n] 三胞胎，三個一組｜例：The theory rests on a triplet of interconnected assumptions.
+tramp	[n, v] 沉重地走，長途跋涉｜例：He tramped the streets for hours, looking for his missing dog.
+tyro	[n] 新手，初學者｜例：The software is simple enough for a complete tyro to use.
+travail	[n] 辛勞，艱辛努力｜例：The Olympics involve travails and triumphs for spectators as well as the participants.
+confound	[v] 使困惑，混淆｜例：The unexpected results confounded researchers who anticipated a clear trend.
+overstretch	[v] 使過度擴張，使吃緊｜例：Rapid expansion overstretched the organization's managerial capacity.
+overhaul	[n, v] 徹底改革，全面檢修｜例：According to the manager, our protocol is poorly designed, and must be overhauled from the bottom up.
+pivot	[n, v] 轉向；關鍵點｜例：This YouTube channel has pivoted to airing anime, comedy and talk shows because they attract more viewers.
+curtail	[v] 削減，限制｜例：Budget constraints forced the program to curtail several outreach initiatives.
+condolence	[n] 哀悼，慰問｜例：Leaders sent messages of condolence following the devastating earthquake.
+conclave	[n] 秘密會議，高層會談｜例：The policy was finalized during a closed-door conclave of senior officials.
+antipathy	[n] 反感，厭惡｜例：The two men were longtime friends, united by their political affinities, including a bone-deep antipathy to a certain political party.
+antiquity	[n] 古代，古物｜例：Cannabis has been used for medicinal purposes since antiquity.
+antidote	[n] 解毒劑；對策｜例：Open dialogue was proposed as an antidote to growing political polarization.
+anterior	[adj] 前面的，較早的｜例：Damage to the anterior region of the brain affected decision-making abilities.
+extricate	[v] 使脫身，使擺脫｜例：Negotiators struggled to extricate the talks from months of deadlock.
+excoriate	[v] 嚴厲抨擊，擦傷｜例：The report excoriated officials for ignoring repeated safety warnings.
+exonerate	[v] 使免罪，洗清罪名｜例：New forensic evidence helped exonerate the wrongly accused suspect.
+unblemished	[adj] 無瑕疵的，清白的｜例：She maintained an unblemished professional record throughout her career.
+unscathed	[adj] 毫髮無傷的｜例：Her husband died in the car accident but she, amazingly, escaped unscathed.
+undulate	[v] 起伏，波動｜例：The terrain undulates gently toward the distant horizon.
+insipid	[adj] 乏味的，無味的｜例：The book critic found the new novel insipid because the characters were only two-dimensional.
+palatable	[adj] 可口的；可接受的｜例：The compromise made the policy more palatable to skeptical voters.
+imperious	[adj] 專橫的，傲慢的｜例：His imperious tone alienated potential allies within the coalition.
+raft	[n] 木筏；大量｜例：The report introduced a raft of recommendations for systemic reform.
+rift	[n] 裂痕，分歧｜例：The royal family has recently been engulfed by a series of rifts and scandals.
+sift	[v] 篩選，仔細檢查｜例：Analysts sifted through thousands of records to identify meaningful patterns.
+reed	[n] 蘆葦｜例：Reeds growing along the riverbank helped stabilize the soil against erosion.
+maim	[v] 使殘廢，嚴重傷害｜例：The explosion maimed several workers and prompted calls for stricter safety regulations.
+mince	[v] 剁碎；小心措辭｜例：He doesn't mince words about the proposed law, which he considers "unconstitutional" and "idiotic."
+mutate	[v] 突變，改變形態｜例：Viruses mutate all the time, so the trick is to find a stable part of the virus.
+sanguine	[adj] 樂觀的，樂天的｜例：Despite setbacks, the team remained sanguine about long-term progress.
+dexterity	[n] 靈巧，熟練｜例：The surgeon's dexterity was critical during the delicate procedure.
+stigma	[n] 污名，恥辱標記｜例：Being an unmarried mother no longer carries the social stigma that it used to.
+enzyme	[n] 酶，酵素｜例：Digestive enzymes play a vital role in breaking down nutrients.
+infringement	[n] 侵害，侵犯｜例：The company was involved in a blatant infringement of trademark rights that were recognized under federal law.
+seclusion	[n] 隱居，隔離狀態｜例：Extended seclusion allowed the author to complete the manuscript without distraction.
+pluck	[v] 拔；鼓起勇氣｜例：She finally plucked up the courage to challenge the unfair decision.
+quarantine	[n, v] 隔離，檢疫｜例：Travelers were placed under quarantine to contain the outbreak.
+repudiate	[v] 否認，拒絕接受｜例：The administration repudiated the allegations as unfounded.
+engulf	[v] 吞沒，席捲｜例：Northern areas of the country were engulfed in a snowstorm last night.
+lust	[n] 色慾，貪慾｜例：The novel explores the destructive consequences of unchecked lust for power.
+proliferation	[n] 激增，擴散｜例：The proliferation of misinformation complicated public health responses.
+null	[adj] 無效的，沒有作用的｜例：The contract was declared null due to procedural violations.
+ulterior	[adj] 另有用心的，隱藏的｜例：Critics questioned whether the proposal served an ulterior motive.
+protracted	[adj] 曠日費時的，拖長的｜例：The negotiations became protracted due to repeated disagreements over funding.
+inaugural	[adj] 就職的；首次的｜例：The inaugural lecture set the tone for the entire academic conference.
+immaculate	[adj] 一塵不染的；完美無瑕的｜例：The laboratory maintained immaculate conditions to ensure reliable results.
+proactive	[adj] 積極主動的｜例：William Christensen praised Taiwan's proactive role in the Indo-Pacific region.
+mandatory	[adj] 強制的，義務的｜例：During the pandemic, arriving travelers had to undergo a mandatory 14-day quarantine.
+obstruct	[v] 阻礙，妨礙｜例：Bureaucratic delays continued to obstruct effective policy implementation.
+resurgence	[n] 復甦，再起｜例：The resurgence of regional conflicts raised international concern.
+dejected	[adj] 沮喪的，垂頭喪氣的｜例：She appeared dejected after the proposal was unexpectedly rejected.
+impartial	[adj] 公正的，不偏頗的｜例：Judges must remain impartial and decide each case on the evidence alone.
+painstaking	[adj] 費心費力的，一絲不苟的｜例：After the war, the family began the painstaking process of rebuilding their home.
+relent	[v] 緩和，讓步｜例：After weeks of criticism, the company finally relented and revised its policy.
+annex	[v] 吞併，強佔｜例：Russia illegally annexed Crimea when President Obama was in office.
+cavort	[v] 嬉戲，蹦跳；尋歡作樂｜例：Dolphins cavorted around the boat as it left the harbor.
+lambast	[v] 嚴厲抨擊｜例：Critics lambasted the government for its slow response to the floods.
+relish	[n, v] 樂於，享受｜例：She relished the opportunity to engage in something different from her routine.
+abdicate	[v] 退位，放棄責任｜例：The king was forced to abdicate after losing the support of the army.
+stance	[n] 立場，態度｜例：The minister clarified the government's stance on data privacy reform.
+covet	[v] 貪求，覬覦｜例：Many firms covet access to proprietary research data.
+retard	[v] 延緩，阻礙｜例：Outdated infrastructure continues to retard economic growth.
+shoulder	[v] 承擔，扛起｜例：Local communities were forced to shoulder the long-term environmental costs.
+absurd	[adj] 荒謬的｜例：It seems absurd to spend more on packaging than on the product itself.
+acute	[adj] 嚴重的；敏銳的｜例：The region faces an acute shortage of medical professionals.
+adverse	[adj] 不利的，有害的｜例：Adverse weather conditions delayed the rescue operation.
+advocate	[n, v] 提倡；擁護者｜例：She consistently advocated for greater transparency in public institutions.
+affection	[n] 情感，喜愛｜例：The letter expressed genuine affection for the mentor who shaped his career.
+articulate	[adj, v] 表達清楚 (的)｜例：He articulated his concerns with precision and restraint.
+cognitive	[adj] 認知的｜例：Cognitive development is influenced by both biology and environment.
+condemn	[v] 譴責，指責｜例：Human rights groups condemned the use of excessive force.
+defy	[v] 違抗，挑戰｜例：The findings defy conventional explanations.
+deliberate	[adj, v] 深思熟慮 (的)，故意的｜例：The committee made a deliberate effort to include diverse perspectives.
+eloquent	[adj] 雄辯的，有說服力的｜例：Her eloquent speech captured the urgency of the issue.
+facilitate	[v] 促進，使更容易｜例：Digital platforms facilitate collaboration across institutions.
+foster	[v] 培養，促進｜例：The program aims to foster critical thinking skills.
+indifferent	[adj] 冷漠的，不關心的｜例：The government cannot afford to be indifferent to public opinion.
+indispensable	[adj] 不可或缺的｜例：Reliable data is indispensable for sound policy decisions.
+obscure	[adj, v] 晦澀的，使模糊｜例：Technical jargon can obscure the central argument.
+rhetoric	[n] 修辭，空談｜例：The proposal relied more on rhetoric than on practical solutions.
+rigid	[adj] 僵化的，嚴格的｜例：Rigid procedures often hinder innovation.
+undermine	[v] 削弱，破壞｜例：Corruption undermines public trust in institutions.
+viable	[adj] 可行的，能存活的｜例：The plan offers a viable alternative to current practices.
+alienate	[v] 使疏離，使反感｜例：Harsh rhetoric risks alienating moderate voters.
+align	[v] 使一致，校準｜例：The policy aligns national goals with international standards.
+analogy	[n] 類比，比喻｜例：The professor used an analogy to make the abstract theory accessible.
+avert	[v] 避免，防止｜例：Early intervention helped avert a potential crisis.
+cement	[v] 鞏固｜例：Shared interests helped cement the long-term partnership.
+comprehensive	[adj] 全面的，綜合的｜例：The report provides a comprehensive overview of the issue.
+contention	[n] 爭論；主張｜例：Privatization of the health service remains a point of contention.
+curb	[n, v] 抑制，限制｜例：New regulations aim to curb excessive spending.
+dubious	[adj] 可疑的，不確定的｜例：These claims are dubious and not scientifically proven.
+endowment	[n] 捐贈；天賦｜例：The university relies heavily on its endowment for research funding.
+formidable	[adj] 令人敬畏的，強大的｜例：She proved a formidable opponent in the debate.
+forsake	[v] 拋棄，放棄｜例：The leader refused to forsake core principles.
+gloom	[n] 陰鬱，悲觀｜例：Economic uncertainty cast a gloom over the market.
+hamper	[v] 妨礙，阻礙｜例：Poor communication hampered effective coordination.
+hedge	[v] 避免正面回答｜例：The spokesperson hedged when pressed for specifics.
+imminent	[adj] 迫在眉睫的｜例：Evacuation was ordered due to the imminent storm.
+imposing	[adj] 壯觀的，令人印象深刻的｜例：The imposing building symbolized institutional authority.
+intimidate	[v] 恐嚇，威嚇｜例：They were intimidated into accepting a pay cut by the threat of losing their jobs.
+intrigue	[n, v] 引起好奇；陰謀｜例：The unexpected result intrigued researchers.
+lavish	[adj] 奢華的，大量給予的｜例：It was one of the most lavish weddings I've ever been to.
+layman	[n] 外行人，門外漢｜例：The guide explains complex legal terms in language accessible to the layman.
+lethal	[adj] 致命的｜例：The substance is lethal even in small doses.
+lofty	[adj] 崇高的，高遠的｜例：The manifesto outlined lofty goals but lacked practical steps.
+mar	[v] 破壞，損害｜例：Minor errors marred an otherwise strong presentation.
+melancholy	[adj, n] 憂鬱，憂傷的｜例：A sense of melancholy permeated the closing chapter.
+miscellaneous	[adj] 各式各樣的，雜項的｜例：Miscellaneous expenses were grouped under a single budget category.
+novice	[n] 新手，初學者｜例：Even as a novice, she demonstrated remarkable analytical skill.
+obstinate	[adj] 頑固的｜例：His obstinate refusal delayed the negotiations.
+ordeal	[n] 嚴酷考驗，折磨｜例：The survivors described the evacuation as a harrowing ordeal.
+paradox	[n] 矛盾說法，悖論｜例：The policy created the paradox of increased control and reduced trust.
+peril	[n] 危險｜例：Journalists worked in constant peril in the conflict zone.
+perish	[v] 死亡，毀滅｜例：Many species may perish if habitats continue to shrink.
+potent	[adj] 強效的，有力的｜例：The speech proved a potent catalyst for reform.
+precedent	[n] 先例｜例：The ruling set an important legal precedent.
+provincial	[adj] 地方性的，狹隘的｜例：The debate was criticized for its provincial perspective.
+provisional	[adj] 暫時的，臨時的｜例：A provisional agreement was reached pending final approval.
+rash	[adj] 魯莽的，輕率的｜例：It would be rash to draw conclusions from incomplete data.
+reckless	[adj] 魯莽不顧後果的｜例：Reckless spending undermined the project's sustainability.
+refute	[v] 駁斥，反駁｜例：The study effectively refuted earlier assumptions.
+rehabilitate	[v] 使復原，修復｜例：The program aims to rehabilitate former offenders through education and employment.
+reminiscent	[adj] 使人聯想到的｜例：The architecture is reminiscent of early twentieth-century design.
+revolt	[n, v] 反抗，叛亂｜例：Workers threatened to revolt against unsafe labor conditions.
+rigorous	[adj] 嚴謹的，嚴格的｜例：The study underwent rigorous peer review before publication.
+robust	[adj] 強健的，穩固的｜例：The model provides a robust explanation of the observed data.
+ruthless	[adj] 無情的，殘酷的｜例：The company pursued a ruthless expansion strategy.
+scrutiny	[n] 嚴密審查｜例：The proposal came under intense public scrutiny.
+serene	[adj] 平靜的，安詳的｜例：She remained serene despite the surrounding chaos.
+skeptical	[adj] 持懷疑態度的｜例：I've always been skeptical of alternative therapies.
+slump	[n, v] 暴跌，低迷｜例：The industry experienced a severe slump during the recession.
+solidarity	[n] 團結，一致｜例：The protest demonstrated solidarity among diverse groups.
+solitary	[adj] 孤獨的，單獨的｜例：He preferred a solitary lifestyle focused on research.
+splendor	[n] 壯麗，華麗｜例：The palace was restored to its former splendor.
+spur	[n, v] 刺激，激勵｜例：The discovery may spur further innovation.
+tedious	[adj] 冗長乏味的｜例：Data cleaning proved tedious but necessary.
+tentative	[adj] 暫定的；猶豫的｜例：The child took a few tentative steps toward the dog.
+turmoil	[n] 動盪，混亂｜例：The sudden resignation of the CEO threw the company into turmoil.
+versatile	[adj] 多才多藝的，多用途的｜例：The tool is versatile enough for multiple applications.
+veto	[n, v] 否決｜例：The president used his veto to block the bill.
+vigor	[n] 活力，精力｜例：She pursued her research with renewed vigor.

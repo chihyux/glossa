@@ -19,7 +19,7 @@
 - 文法題庫（`data/grammar.json`）一律走 `python -m server.grammar add` 附加寫入，不要直接改檔：id 配號、句子去重與整份驗證都在那裡，驗證不過就整批不寫
 - 單字題庫（`data/vocab.json`）同理，走 `python -m server.vocab add`。兩份題庫都不綁文章，共用同一個 qid 空間，靠 id 前綴分流（文法題 `g`、單字題 `v`）
 - 可調參數（升降級門檻、exam_style、抓取分類 categories、每題秒數、
-  錯題畢業次數）集中在 `data/settings.json`，不要寫死在程式裡；
+  錯題畢業次數、/vocab 每批字數）集中在 `data/settings.json`，不要寫死在程式裡；
   讀寫一律走根目錄的 `settings.py`（fetcher 與 server 共用同一份預設值）
 - server 是純本機工具，不對外開放、不呼叫外部 API
 

@@ -1,0 +1,580 @@
+ideology	[n] 意識形態｜例：The party's ideology is based on free markets and small government.
+idiot	[n] 白痴｜例：I felt like an idiot when I forgot my own phone number.
+illuminate	[v] 照明；闡明｜例：Hundreds of lights illuminate the bridge at night.
+illusion	[n] 幻覺；錯覺｜例：The magician created the illusion that the woman was floating in air.
+image	[n] 影像；形象｜例：The image on the screen was too blurry to read.
+imaginative	[adj] 富有想像力的｜例：She is an imaginative child who invents stories every day.
+imitation	[n] 模仿(品)｜例：The bag looked real, but it was a cheap imitation.
+immense	[adj] 巨大的｜例：The new stadium is immense and can hold eighty thousand fans.
+immerse	[v] 沉浸；陷入｜例：The best way to learn a language is to immerse yourself in it.
+immigrant	[n] 移民(移入)｜例：My grandfather came to the country as an immigrant in 1960.
+immune	[adj] 免疫的｜例：Once you have had the disease, you are usually immune to it.
+impact	[n, v] 衝擊；影響｜例：The new law will have a big impact on small businesses.
+impair	[v] 損害｜例：Lack of sleep can impair your ability to think clearly.
+impatient	[adj] 不耐煩的｜例：The impatient customer kept checking his watch.
+imperative	[adj, n] 必要的；命令｜例：It is imperative that we leave before the storm arrives.
+imperial	[adj] 帝國的｜例：The imperial palace was home to the emperor and his family.
+implement	[v, n] 實施；工具｜例：The school plans to implement a new reading program next year.
+implication	[n] 暗示；含意｜例：The implication of his words was that we should leave.
+implicit	[adj] 暗示的；含蓄的｜例：There was an implicit agreement that no one would talk about it.
+impose	[v] 強加；徵(稅)｜例：The government decided to impose a new tax on sugary drinks.
+imposing	[adj] 壯麗的；宏偉的｜例：The imposing castle stands on top of a steep cliff.
+imprison	[v] 監禁｜例：The government can imprison anyone who breaks this law.
+imprisonment	[n] 監禁｜例：He was sentenced to five years of imprisonment for the theft.
+impulse	[n] 衝動｜例：On impulse, she bought a ticket and flew to Paris.
+inaugurate	[v] 舉行就職典禮；開創｜例：The country will inaugurate its new president next month.
+incentive	[n] 誘因；動機｜例：Lower prices give people an incentive to buy more.
+incidental	[adj] 附帶的；偶然的｜例：The trip was meant for work, and the sightseeing was only incidental.
+incline	[v, n] 傾斜；傾向；斜坡｜例：The floor inclines slightly toward the drain in the corner.
+inclusive	[adj] 包含的｜例：The price is inclusive of tax and service charges.
+incur	[v] 招致｜例：If you pay late, you may incur extra fees.
+indifference	[n] 冷漠｜例：His indifference to the problem made his coworkers angry.
+indifferent	[adj] 冷漠的｜例：She seemed indifferent to the results of the election.
+indigenous	[adj] 土產的；本地的｜例：These herbs are indigenous to the mountains of central Taiwan.
+indignant	[adj] 憤慨的｜例：The indignant customer demanded to speak to the manager.
+indispensable	[adj] 不可或缺的｜例：A good dictionary is indispensable for language learners.
+induce	[v] 勸誘；引起｜例：The doctor gave her a drug to induce sleep.
+indulge	[v] 縱容；沉溺｜例：On weekends I like to indulge in a big slice of cake.
+industrious	[adj] 勤勉的｜例：The industrious student studied late every night.
+inevitable	[adj] 不可避免的｜例：With so much rain, a flood was inevitable.
+infamous	[adj] 聲名狼藉的｜例：The prison was infamous for its cruel treatment of prisoners.
+infantry	[n] 步兵｜例：The infantry marched across the field toward the enemy.
+infectious	[adj] 傳染的｜例：The flu is a highly infectious disease that spreads quickly in schools.
+infer	[v] 推斷｜例：From his tired face, we could infer that he had not slept.
+inference	[n] 推論｜例：Her inference from the data turned out to be correct.
+inferior	[adj, n] 次等的；部下｜例：He felt inferior to his more successful brother.
+infinite	[adj] 無限的｜例：The universe seems to have an infinite number of stars.
+inflation	[n] 通貨膨脹｜例：Rising inflation has made food and rent more expensive.
+inflict	[v] 給予(打擊)；使遭受｜例：The storm inflicted serious damage on the small town.
+influential	[adj] 有影響力的｜例：She is one of the most influential writers of her time.
+ingenious	[adj] 精巧的；有獨創性的｜例：The engineer came up with an ingenious way to save water.
+ingenuity	[n] 獨創性；精巧｜例：The team showed great ingenuity in fixing the broken machine.
+inhabit	[v] 居住於｜例：Penguins inhabit the cold regions near the South Pole.
+inhabitant	[n] 居民｜例：Each inhabitant of the village knows all of the neighbors.
+inherent	[adj] 固有的；與生俱來的｜例：Risk is inherent in any new business.
+inherit	[v] 繼承｜例：She will inherit her grandmother's house one day.
+inhibit	[v] 抑制；禁止｜例：Fear of failure can inhibit children from trying new things.
+initiative	[n] 主動；進取心｜例：She took the initiative and started the project without being asked.
+inject	[v] 注射｜例：The nurse will inject the medicine into your arm.
+injustice	[n] 不公正｜例：Many people protested against the injustice of the court's decision.
+innovation	[n] 創新｜例：Innovation is the key to success in the technology industry.
+innovative	[adj] 創新的｜例：The company is known for its innovative products.
+inquiry	[n] 詢問；調查｜例：I made an inquiry about the price of the course.
+insane	[adj] 瘋狂的｜例：Climbing that cliff without ropes would be insane.
+insight	[n] 洞察力｜例：The book gives readers a deep insight into life in ancient Rome.
+insistence	[n] 堅持｜例：Despite her insistence, he refused to change his mind.
+inspection	[n] 檢查｜例：The restaurant failed its health inspection last week.
+inspector	[n] 檢查員｜例：The inspector checked the building for fire safety problems.
+inspiration	[n] 靈感｜例：The beautiful scenery was the inspiration for her new song.
+installation	[n] 安裝；就職｜例：The installation of the new software took about twenty minutes.
+installment	[n] 分期付款；一集｜例：You can pay for the laptop in twelve monthly installments.
+instance	[n] 例子｜例：For instance, apples and oranges are both kinds of fruit.
+instinct	[n] 本能｜例：Spiders spin webs by instinct, without ever being taught.
+institute	[n, v] 協會；學院；制定｜例：She works at a research institute that studies climate change.
+institution	[n] 機構；制度｜例：The university is one of the oldest institutions in the country.
+instruct	[v] 指示；教導｜例：The pilot instructed the passengers to fasten their seat belts.
+instruction	[n] 指示；教學｜例：Please read the instructions carefully before you begin the test.
+instructor	[n] 指導者；講師｜例：Our swimming instructor taught us how to float.
+instrument	[n] 儀器；樂器｜例：The violin is a difficult instrument to learn.
+insult	[v, n] 侮辱｜例：It is rude to insult someone because of their accent.
+insurance	[n] 保險｜例：He bought car insurance to cover accidents and theft.
+intact	[adj] 完整無缺的｜例：After the earthquake, the old bridge was still intact.
+integral	[adj] 不可或缺的；整體的｜例：Teamwork is an integral part of our company's culture.
+integrate	[v] 整合｜例：The school tries to integrate new students into the class quickly.
+integrity	[n] 正直；完整｜例：A judge must be a person of integrity.
+intellect	[n] 智力｜例：The professor was admired for her sharp intellect.
+intellectual	[adj, n] 智力的；知識分子｜例：He enjoys intellectual debates about philosophy and science.
+intelligible	[adj] 可理解的｜例：His handwriting was barely intelligible to the teacher.
+intensify	[v] 加強｜例：The police will intensify their search for the missing child.
+intensity	[n] 強度｜例：The intensity of the storm surprised everyone.
+intensive	[adj] 密集的｜例：She took an intensive English course that ran six hours a day.
+intent	[n, adj] 意圖；熱切的｜例：The man's intent was to help, not to cause trouble.
+intention	[n] 意圖｜例：I had no intention of hurting your feelings.
+interact	[v] 互動｜例：Children learn by interacting with others.
+interaction	[n] 互動｜例：Daily interaction with native speakers helps you speak faster.
+intercept	[v] 攔截｜例：The defender intercepted the pass and ran toward the goal.
+interchange	[n, v] 交換；交流道｜例：The interchange of ideas between the two teams led to a better plan.
+interference	[n] 干涉；干擾｜例：The radio signal was weak because of interference from the storm.
+intermediate	[adj] 中級的｜例：She is taking an intermediate class because she is no longer a beginner.
+interpretation	[n] 解釋；口譯｜例：There are many different interpretations of this poem.
+interpreter	[n] 口譯員｜例：The interpreter translated the speech into three languages.
+interrupt	[v] 打斷｜例：Please do not interrupt me while I am speaking.
+interruption	[n] 中斷｜例：After a short interruption, the meeting started again.
+intersection	[n] 十字路口｜例：Turn left at the next intersection.
+interval	[n] 間隔｜例：There was a ten-minute interval between the two acts of the play.
+intervene	[v] 干涉；介入｜例：The teacher had to intervene when the students began to fight.
+intervention	[n] 干涉｜例：Early medical intervention can save many lives.
+intimacy	[n] 親密｜例：Good friendships are built on trust and intimacy.
+intimate	[adj] 親密的｜例：They had an intimate dinner with just a few close friends.
+intimidate	[v] 恐嚇｜例：Bullies often try to intimidate smaller children.
+intonation	[n] 語調｜例：Her rising intonation showed that she was asking a question.
+intrude	[v] 侵入｜例：I am sorry to intrude, but may I ask you something?
+intruder	[n] 入侵者｜例：The alarm went off when an intruder entered the house.
+intuition	[n] 直覺｜例：My intuition told me that something was wrong.
+invade	[v] 入侵｜例：Germany invaded Poland in 1939, starting World War II in Europe.
+invasion	[n] 入侵｜例：The invasion of the island began at dawn.
+invalid	[adj, n] 無效的；病弱的人｜例：Your ticket is invalid because it has expired.
+invaluable	[adj] 無價的｜例：Her advice was invaluable to me during the project.
+invariably	[adv] 不變地；總是｜例：He is invariably late for meetings.
+inventory	[n] 存貨清單｜例：The shop closes every year to count its inventory.
+investigate	[v] 調查｜例：Scientists are investigating why so many bees are dying.
+investigation	[n] 調查｜例：The investigation showed that the accident was caused by human error.
+ironic	[adj] 諷刺的｜例：It is ironic that the fire station burned down.
+irony	[n] 諷刺｜例：The irony is that the doctor himself never goes to the dentist.
+irritable	[adj] 易怒的｜例：He gets irritable when he does not get enough sleep.
+irritate	[v] 激怒；使過敏｜例：The loud music began to irritate the neighbors.
+irritation	[n] 激怒；刺激｜例：This cream may cause skin irritation in some people.
+isolate	[v] 孤立；隔離｜例：Doctors isolate patients with the disease to stop it from spreading.
+isolation	[n] 孤立；隔離｜例：Many elderly people suffer from loneliness and isolation.
+issue	[n, v] 議題；發行｜例：Climate change is one of the most important issues of our time.
+jeer	[v, n] 嘲笑｜例：The crowd began to jeer when the player missed the goal.
+jingle	[n, v] 叮噹聲｜例：We heard the jingle of keys as he opened the door.
+journalism	[n] 新聞業｜例：She studied journalism because she wanted to report the news.
+judicial	[adj] 司法的｜例：The judicial system must treat all citizens equally.
+judiciary	[n] 司法部；司法制度｜例：In a democracy, the judiciary must be independent of the president and the legislature.
+junction	[n] 連接；交叉路口｜例：The two rivers meet at a junction near the old town.
+jungle	[n] 叢林｜例：Many rare animals live in the dense jungle.
+jurisdiction	[n] 司法權；管轄權｜例：This case is outside the court's jurisdiction.
+jury	[n] 陪審團｜例：The jury listened to the witnesses for three days before reaching a decision.
+justification	[n] 正當理由｜例：There is no justification for treating people unfairly.
+juvenile	[adj, n] 青少年的；少年｜例：Juvenile offenders are often sent to special schools instead of prison.
+keen	[adj] 敏銳的；渴望的｜例：He has a keen interest in space and reads about it every day.
+kernel	[n] 果仁；核心｜例：He cracked the walnut shell to get the kernel inside.
+kidnap	[v] 綁架｜例：Criminals tried to kidnap the businessman's daughter.
+kidney	[n] 腎臟｜例：Your kidneys remove waste from your blood and turn it into urine.
+kindle	[v] 點燃；激起｜例：We used dry leaves to kindle a fire.
+knowledgeable	[adj] 博學的｜例：Our guide was very knowledgeable about local history.
+knuckle	[n] 指關節｜例：He hit his knuckle on the door and it started to bleed.
+lame	[adj] 跛的；無說服力的｜例：The horse went lame after the long race.
+landmark	[n] 地標；里程碑｜例：The Eiffel Tower is a famous landmark in Paris.
+landscape	[n] 風景｜例：The painting shows a peaceful landscape with hills and a river.
+landslide	[n] 山崩；壓倒性勝利｜例：A landslide blocked the mountain road after the heavy rain.
+latent	[adj] 潛伏的｜例：The disease can stay latent in the body for many years.
+latitude	[n] 緯度；自由｜例：Cities at a high latitude have very short days in winter.
+launch	[v, n] 發射；發起；下水｜例：The company will launch its new phone next month.
+lava	[n] 熔岩｜例：Hot lava flowed down the side of the volcano.
+lavatory	[n] 廁所｜例：The lavatory is at the end of the corridor.
+lawful	[adj] 合法的｜例：It is not lawful to drive without a license.
+layout	[n] 規劃；版面設計｜例：The layout of the website makes it easy to find information.
+leaflet	[n] 傳單｜例：Volunteers handed out leaflets about the new library.
+league	[n] 聯盟｜例：Our local football league starts again in September.
+leak	[v, n] 洩漏｜例：Water began to leak from the old pipe under the sink.
+lean	[v, adj] 倚靠；瘦的｜例：She likes to lean against the wall while she waits.
+leap	[v, n] 跳躍｜例：The deer can leap over a fence as high as a man.
+legacy	[n] 遺產｜例：The old king left a legacy of peace and wise laws.
+legendary	[adj] 傳奇的｜例：He is a legendary singer whom people still remember today.
+legislation	[n] 立法；法律｜例：New legislation will make it illegal to text while driving.
+legislative	[adj] 立法的｜例：The legislative body meets in the capital every spring.
+legislator	[n] 立法委員｜例：The legislator proposed a bill to protect rivers.
+legislature	[n] 立法機關｜例：The state legislature voted to raise the minimum wage.
+legitimate	[adj] 合法的；正當的｜例：He had a legitimate reason for missing the class.
+lengthy	[adj] 冗長的｜例：The lengthy report took me two days to read.
+leopard	[n] 豹｜例：The leopard waited quietly in the tree above the path.
+lesbian	[n, adj] 女同性戀(的)｜例：She is a lesbian and lives with her partner in the city.
+lessen	[v] 減少；減輕｜例：This medicine will help lessen your pain.
+lethal	[adj] 致命的｜例：A lethal dose of the drug can stop the heart.
+liability	[n] 責任；債務；劣勢｜例：The company accepted liability for the damage caused by its products.
+liable	[adj] 負有責任的；易於...的｜例：You are liable for any damage you cause to the rental car.
+liberal	[adj, n] 開明的；自由主義者｜例：She has liberal views about education and welcomes new ideas.
+liberate	[v] 解放｜例：The army marched in to liberate the city.
+liberty	[n] 自由｜例：The statue is a symbol of liberty.
+license	[n, v] 執照；許可｜例：You need a license to drive a car.
+lieutenant	[n] 中尉｜例：The lieutenant gave orders to the soldiers.
+lifelong	[adj] 終身的｜例：They became lifelong friends after meeting in school.
+lighten	[v] 減輕；照亮｜例：Taking out the extra books will lighten your backpack.
+likelihood	[n] 可能性｜例：There is a high likelihood of rain this afternoon.
+likewise	[adv] 同樣地｜例：He bowed politely, and she did likewise.
+limb	[n] 肢；臂；腿｜例：The injured soldier lost a limb in the war.
+limousine	[n] 豪華轎車｜例：A black limousine took the singer to the concert hall.
+limp	[v, n] 跛行｜例：He had to limp home after twisting his ankle.
+linear	[adj] 線性的｜例：The graph shows a linear relationship between time and distance.
+linen	[n] 亞麻布；床單、桌巾類織品｜例：The hotel uses clean white linen on all of its beds.
+linger	[v] 逗留；徘徊｜例：The smell of fresh coffee seemed to linger in the kitchen.
+linguist	[n] 語言學家｜例：The linguist studies how languages change over time.
+linguistics	[n] 語言學｜例：She is majoring in linguistics at university.
+liquor	[n] 烈酒｜例：The store sells beer, wine, and hard liquor such as whiskey and vodka.
+literacy	[n] 讀寫能力｜例：The program aims to improve literacy among adults.
+literal	[adj] 字面上的｜例：The literal meaning of the phrase is quite different from how people use it.
+literary	[adj] 文學的｜例：He won a literary prize for his first novel.
+literate	[adj, n] 識字的；有學問的｜例：In the past, only a few people were literate.
+literature	[n] 文學｜例：She studies English literature at university.
+litter	[n, v] 垃圾；亂丟垃圾｜例：The beach was covered with litter after the festival.
+livelihood	[n] 生計｜例：Fishing is the main livelihood of the villagers.
+liver	[n] 肝臟｜例：The liver helps clean the blood.
+livestock	[n] 家畜｜例：Farmers moved their livestock to higher ground before the flood.
+lizard	[n] 蜥蜴｜例：A small lizard ran across the warm rock.
+locomotive	[n] 火車頭｜例：The old steam locomotive pulled twelve cars up the hill.
+locust	[n] 蝗蟲｜例：A swarm of locusts destroyed the farmers' crops.
+lodge	[n, v] 小屋；寄宿；卡住｜例：We stayed at a ski lodge in the mountains.
+loft	[n] 閣樓｜例：They turned the loft above the garage into a small studio.
+logic	[n] 邏輯｜例：There is no logic in his argument.
+logical	[adj] 邏輯的；合理的｜例：The detective found a logical explanation for the strange noise.
+longevity	[n] 長壽｜例：A healthy diet can increase your longevity.
+longing	[n] 渴望｜例：He felt a deep longing for his hometown.
+loom	[v, n] 隱約出現；織布機｜例：Dark clouds began to loom over the city.
+loop	[n, v] 圈；環繞｜例：She tied the rope into a loop.
+lottery	[n] 彩券｜例：He won the lottery and bought a house for his parents.
+lounge	[n, v] 會客室；懶洋洋地躺｜例：We waited for our flight in the airport lounge.
+lousy	[adj] 糟糕的｜例：I had a lousy day at work, and nothing went right.
+loyal	[adj] 忠誠的｜例：A dog is often a loyal friend to its owner.
+loyalty	[n] 忠誠｜例：The company rewards employees for their loyalty.
+lucrative	[adj] 獲利的；賺錢的｜例：He left teaching for a more lucrative job in finance.
+lullaby	[n] 搖籃曲｜例：She sang a lullaby to help the baby fall asleep.
+lumber	[n] 木材｜例：The workers cut down trees and sold the lumber to builders.
+lump	[n] 腫塊；小方塊｜例：The doctor found a small lump in her neck.
+lunar	[adj] 月亮的；陰曆的｜例：The lunar calendar is based on the cycles of the moon.
+lunatic	[n, adj] 瘋子；瘋狂的｜例：The driver was a lunatic who sped through red lights.
+lure	[v, n] 引誘；誘惑｜例：Bright lights lure insects to the lamp.
+lush	[adj] 蒼翠繁茂的；豐富的｜例：The valley was lush and green after the spring rains.
+luxury	[n] 奢侈(品)｜例：A private jet is a luxury that few people can afford.
+lyric	[n, adj] 歌詞；抒情的｜例：I know the melody, but I forgot the lyrics.
+machinery	[n] 機器(總稱)｜例：The factory bought new machinery to speed up production.
+magician	[n] 魔術師｜例：The magician pulled a rabbit out of his hat.
+magnet	[n] 磁鐵｜例：The magnet pulled the nails toward it.
+magnetic	[adj] 磁性的；有吸引力的｜例：The Earth has a magnetic field that protects us from space radiation.
+magnificent	[adj] 壯麗的｜例：We had a magnificent view of the mountains from our window.
+magnify	[v] 放大｜例：A microscope can magnify small objects hundreds of times.
+magnitude	[n] 重大；震級｜例：The earthquake had a magnitude of 6.5.
+maiden	[n, adj] 少女；初次的｜例：In the old tale, a young maiden waited by the river for her lover.
+mainland	[n] 大陸；本土｜例：The ferry runs between the island and the mainland.
+maintenance	[n] 維修；維持｜例：Regular maintenance keeps the car running smoothly.
+majestic	[adj] 雄偉的｜例：The majestic eagle flew over the snowy peaks.
+majesty	[n] 威嚴；陛下｜例：We admired the majesty of the mountains.
+malaria	[n] 瘧疾｜例：Mosquitoes spread malaria in many tropical countries.
+malicious	[adj] 惡意的｜例：The malicious rumor ruined her reputation.
+mammal	[n] 哺乳動物｜例：A whale is a mammal, not a fish.
+management	[n] 管理｜例：Good management is important for the success of any company.
+mandate	[n, v] 命令；授權｜例：The voters gave the new president a clear mandate to cut taxes.
+mandatory	[adj] 強制的；義務的｜例：Wearing a helmet is mandatory for all riders.
+mane	[n] 鬃毛｜例：The lion shook its thick mane.
+maneuver	[n, v] 演習；策略；調動｜例：The army held large-scale maneuvers near the coast last month.
+manifest	[v, adj] 顯示；明顯的｜例：His fear began to manifest itself as shaking hands.
+manifestation	[n] 顯示；表明｜例：The rash is a manifestation of the disease.
+manipulate	[v] 操縱｜例：Some advertisers try to manipulate people's emotions.
+manipulation	[n] 操縱｜例：The manipulation of public opinion is a serious danger to democracy.
+mankind	[n] 人類｜例：The invention of the printing press changed mankind forever.
+manly	[adj] 有男子氣概的｜例：He thought crying was not manly, but his father disagreed.
+mansion	[n] 豪宅｜例：The millionaire lived in a huge mansion with twenty rooms.
+mantle	[n] 披風；地函｜例：Snow lay like a white mantle over the fields.
+manual	[adj, n] 手工的；手冊｜例：Repairing watches is a manual job that needs steady hands.
+manufacture	[v, n] 製造｜例：The factory will manufacture electric cars next year.
+manufacturer	[n] 製造商｜例：The manufacturer recalled thousands of faulty phones.
+manuscript	[n] 手稿｜例：The author sent her manuscript to several publishers.
+maple	[n] 楓樹｜例：The leaves of the maple tree turn red in autumn.
+mar	[v] 損毀｜例：A few spelling mistakes mar an otherwise excellent essay.
+marathon	[n] 馬拉松｜例：She trained for six months to run the marathon.
+marble	[n] 大理石；彈珠｜例：The floor of the hall was made of white marble.
+margin	[n] 邊緣；頁邊空白；差距｜例：Write your notes in the margin of the page.
+marginal	[adj] 邊緣的；微小的｜例：The new tax had only a marginal effect on prices.
+marine	[adj, n] 海洋的；海軍陸戰隊士兵｜例：Marine life is rich around the coral reef.
+marital	[adj] 婚姻的｜例：Marital problems often begin with poor communication.
+marshal	[n, v] 元帥；整理｜例：The marshal led his army through the mountains in winter.
+martial	[adj] 軍事的；尚武的｜例：Judo is a martial art that began in Japan.
+marvel	[n, v] 奇蹟；驚嘆｜例：The Great Wall is a marvel of ancient engineering.
+marvelous	[adj] 非凡的；極好的｜例：The chef cooked us a marvelous meal of fresh fish and vegetables.
+masculine	[adj] 男性的；陽剛的｜例：He has a deep, masculine voice that fills the whole room.
+massacre	[n, v] 大屠殺｜例：The massacre shocked the whole world.
+massage	[n, v] 按摩｜例：A back massage can help relieve stress and pain.
+massive	[adj] 巨大的｜例：A massive wave hit the small boat.
+masterpiece	[n] 傑作｜例：The Mona Lisa is considered a masterpiece of Renaissance art.
+mastery	[n] 熟練；精通｜例：Her mastery of three languages helped her get the job.
+materialism	[n] 物質主義；唯物主義｜例：Some people worry that materialism is making society less happy.
+maternal	[adj] 母親的｜例：She felt a strong maternal love for her newborn son.
+mathematics	[n] 數學｜例：Mathematics is the study of numbers, shapes, and patterns.
+mating	[n] 交配｜例：The mating season for these birds begins in early spring.
+mattress	[n] 床墊｜例：I need a new mattress because my back hurts every morning.
+maturity	[n] 成熟｜例：He showed great maturity when he apologized for his mistake.
+meadow	[n] 草地｜例：Wildflowers covered the meadow in early summer.
+meaningful	[adj] 有意義的｜例：She wanted to find a meaningful job that would help others.
+meantime	[n, adv] 同時｜例：The food will be ready soon, and in the meantime you can set the table.
+measles	[n] 麻疹｜例：Children are given a vaccine to protect them from measles.
+measurement	[n] 測量；尺寸｜例：Please check the measurements of the room before buying the carpet.
+mechanic	[n] 技工｜例：The mechanic fixed the engine in one hour.
+mechanical	[adj] 機械的｜例：The clock stopped working because of a mechanical problem.
+mechanics	[n] 力學；機械學｜例：Mechanics is the part of physics that studies motion and forces.
+mechanism	[n] 機制；構造｜例：The door has a simple mechanism that locks it automatically.
+media	[n] 媒體｜例：Social media has changed the way people get news.
+mediate	[v] 調停｜例：A neutral third party was asked to mediate between the two sides.
+medication	[n] 藥物｜例：You should take this medication twice a day after meals.
+medieval	[adj] 中世紀的｜例：We visited a medieval castle with high stone walls.
+meditate	[v] 冥想；沉思｜例：He likes to meditate for ten minutes every morning.
+meditation	[n] 冥想；沉思｜例：Daily meditation helps her stay calm.
+melancholy	[n, adj] 憂鬱(的)｜例：A feeling of melancholy came over him as autumn began.
+melody	[n] 旋律｜例：The melody of the song was easy to remember.
+membrane	[n] 薄膜｜例：A thin membrane covers the surface of the cell.
+memo	[n] 備忘錄｜例：The manager sent a memo to all staff about the new schedule.
+memorable	[adj] 難忘的｜例：Our trip to Japan was a truly memorable experience.
+memorial	[n, adj] 紀念碑；紀念的｜例：A memorial to the soldiers stands in the town square.
+menace	[n, v] 威脅｜例：Drunk drivers are a menace to everyone on the road.
+mend	[v] 修理；修補｜例：She sat down to mend the hole in her sock.
+mental	[adj] 心理的；精神的｜例：Regular exercise is good for your mental health.
+mention	[v, n] 提及｜例：He did not mention that he was moving to another city.
+mentor	[n] 導師｜例：My mentor at work taught me how to lead a team.
+merchandise	[n] 商品｜例：The store sells team merchandise such as shirts and caps.
+merchant	[n] 商人｜例：The merchant sold silk and spices at the market.
+mercury	[n] 水銀；(M-)水星｜例：Mercury is a liquid metal that was once used in thermometers.
+mercy	[n] 慈悲｜例：The judge showed mercy and gave him a lighter sentence.
+mere	[adj] 僅僅的｜例：It took a mere five minutes to finish the task.
+merge	[v] 合併｜例：The two small banks decided to merge into one large bank.
+merit	[n, v] 優點；功績；值得｜例：The plan has several merits, but it is also expensive.
+mermaid	[n] 美人魚｜例：In the story, a mermaid fell in love with a prince.
+messy	[adj] 雜亂的｜例：His desk is always messy, with papers everywhere.
+metaphor	[n] 隱喻｜例："Time is money" is a common metaphor in English.
+metropolitan	[adj] 大都會的｜例：Tokyo is one of the largest metropolitan areas in the world.
+microscope	[n] 顯微鏡｜例：Scientists used a microscope to look at the tiny cells.
+microwave	[n] 微波爐｜例：She heated her soup in the microwave.
+midst	[n] 中間｜例：In the midst of the crowd, I lost my friend.
+mighty	[adj] 強大的｜例：The mighty river flooded the entire valley.
+migrant	[n] 移民；候鳥｜例：Many migrant workers travel to the city to find jobs.
+migrate	[v] 遷徙｜例：Every year, millions of wildebeest migrate across the Serengeti in search of fresh grass.
+migration	[n] 遷移｜例：The migration of whales takes them thousands of miles each year.
+mileage	[n] 里程數｜例：The car has low mileage because the owner rarely drove it.
+milestone	[n] 里程碑｜例：Graduating from college was an important milestone in her life.
+militant	[adj, n] 好戰的；激進分子｜例：The militant group refused to stop its attacks.
+miller	[n] 磨坊主｜例：The miller ground the wheat into flour.
+mimic	[v, n] 模仿｜例：Parrots can mimic human speech.
+mineral	[n] 礦物；礦物質｜例：The water contains minerals such as calcium and iron.
+mingle	[v] 混合；交際｜例：At the party, guests began to mingle and talk to each other.
+miniature	[adj, n] 微型的；縮圖｜例：He collects miniature cars that fit in the palm of his hand.
+minimal	[adj] 最低的｜例：The new heater uses only minimal amounts of power.
+minimize	[v] 減到最少｜例：We can minimize the risk of mistakes by checking our work twice.
+minimum	[n, adj] 最低限度｜例：You need a minimum of three players to start the game.
+ministry	[n] (政府)部｜例：The Ministry of Education announced a new school calendar.
+minority	[n] 少數｜例：A small minority of students did not pass the exam.
+miraculous	[adj] 奇蹟般的｜例：It was miraculous that no one was hurt in the crash.
+mischief	[n] 惡作劇｜例：The boys were always getting into mischief after school.
+mischievous	[adj] 淘氣的｜例：The mischievous puppy hid my shoes under the bed.
+miser	[n] 守財奴｜例：The old miser counted his coins every night and never spent them.
+miserable	[adj] 悲慘的｜例：We were cold, wet, and miserable after the long walk in the rain.
+misery	[n] 悲慘｜例：The war brought great misery to ordinary people.
+misfortune	[n] 不幸｜例：He bore his misfortune bravely after losing his job.
+mislead	[v] 誤導｜例：The advertisement may mislead customers about the real price.
+missile	[n] 飛彈｜例：The army tested a new long-range missile yesterday.
+missionary	[n] 傳教士｜例：The missionary spent twenty years teaching in a remote village.
+mistress	[n] 女主人；情婦｜例：The mistress of the house greeted the guests warmly.
+moan	[v, n] 呻吟｜例：The patient began to moan in pain.
+mob	[n, v] 暴民；圍攻｜例：An angry mob gathered outside the government building.
+mobile	[adj] 可移動的｜例：A mobile phone is now a necessity for most people.
+mobilize	[v] 動員｜例：The government moved quickly to mobilize the army.
+mock	[v, adj] 嘲弄；假的｜例：The other kids mock him because of his accent.
+mode	[n] 模式；風格｜例：Please switch your phone to silent mode during the film.
+moderate	[adj] 適度的；溫和的｜例：The soup has a moderate amount of salt, so it is not too salty.
+modernize	[v] 使現代化｜例：The city plans to modernize its old train system.
+modest	[adj] 謙虛的｜例：He is a modest man who never boasts about his success.
+modesty	[n] 謙虛｜例：She accepted the prize with modesty.
+modify	[v] 修改｜例：You can modify the settings to suit your needs.
+module	[n] 模組；組件｜例：Each module of the course lasts four weeks.
+moist	[adj] 潮濕的｜例：Bake the cake until it is golden but still moist inside.
+moisture	[n] 溼氣｜例：This cream keeps moisture in your skin during the dry winter.
+mold	[n, v] 模子；黴菌；塑造｜例：The baker poured the melted chocolate into a heart-shaped mold.
+molecule	[n] 分子｜例：A water molecule has two hydrogen atoms and one oxygen atom.
+momentary	[adj] 瞬間的｜例：She felt a momentary fear before she walked on stage.
+momentous	[adj] 重大的｜例：The signing of the treaty was a momentous event in history.
+momentum	[n] 動力；氣勢｜例：The team gained momentum after winning three games in a row.
+monarch	[n] 君主｜例：The monarch rules the country together with an elected government.
+monarchy	[n] 君主政體｜例：Britain is a monarchy with a king and a parliament.
+monastery	[n] 修道院｜例：The monks live a quiet life in a mountain monastery.
+monitor	[n, v] 監視器；監控｜例：The doctor checked the patient's heart rate on the monitor.
+monk	[n] 僧侶｜例：The monk spent hours in silent prayer every day.
+monopoly	[n] 壟斷｜例：The company held a monopoly on the sale of train tickets.
+monotonous	[adj] 單調的｜例：The factory work was monotonous, and he soon grew bored.
+monstrous	[adj] 駭人的；巨大的｜例：The soldiers committed monstrous crimes during the war.
+monthly	[adj, adv, n] 每月的；月刊｜例：She pays a monthly fee for the gym.
+monument	[n] 紀念碑｜例：A large monument stands in the center of the square.
+morale	[n] 士氣｜例：Morale was low after the team lost five games in a row.
+morality	[n] 道德｜例：The book asks questions about morality and justice.
+mortal	[adj, n] 終將死亡的；凡人｜例：All humans are mortal, and no one lives forever.
+mortar	[n] 臼；迫擊砲；灰泥｜例：She ground the spices into a fine powder with a mortar and pestle.
+mortgage	[n, v] 抵押貸款｜例：They took out a mortgage to buy their first home.
+mosque	[n] 清真寺｜例：Thousands of people gather at the mosque on Friday.
+moss	[n] 青苔｜例：Green moss grew on the north side of the old trees.
+moth	[n] 蛾｜例：A moth kept flying around the lamp.
+motherhood	[n] 母性；母親身分｜例：She says that motherhood changed her whole life.
+motivate	[v] 激勵｜例：A good coach knows how to motivate players.
+motivation	[n] 動機｜例：Lack of motivation made it hard for him to study.
+motive	[n] 動機｜例：The police could not find a motive for the crime.
+motto	[n] 座右銘｜例：Their school motto is "Learn today, lead tomorrow."
+mound	[n] 土堆｜例：A small mound of dirt stood beside the hole the workers had dug.
+mount	[v, n] 登上；安裝；山｜例：The king mounted his horse and rode out of the castle.
+mountainous	[adj] 多山的｜例：Switzerland is a mountainous country, so many roads have sharp curves.
+mourn	[v] 哀悼｜例：Thousands of people gathered to mourn the loss of the beloved teacher.
+mow	[v] 割(草)｜例：My father likes to mow the lawn every Saturday morning.
+mule	[n] 騾子｜例：The farmer used a mule to carry heavy bags up the hill.
+multiple	[adj] 多個的；多重的｜例：The report lists multiple reasons why the project failed.
+multiply	[v] 乘；繁殖｜例：If you multiply six by seven, you get forty-two.
+multitude	[n] 許多；群眾｜例：A multitude of fans waited outside the stadium for the band.
+mumble	[v, n] 含糊地說｜例：He tends to mumble when he is nervous, so nobody can hear him.
+municipal	[adj] 市立的；市政的｜例：The municipal swimming pool is free for children on weekends.
+murmur	[v, n] 低語｜例：The students began to murmur when the teacher announced a surprise test.
+muscular	[adj] 肌肉發達的｜例：The muscular athlete lifted the heavy bar without any trouble.
+muse	[v, n] 沉思；繆思女神｜例：She liked to muse about her future while walking along the beach.
+mushroom	[n] 蘑菇｜例：We added sliced mushrooms to the soup for extra flavor.
+mustache	[n] 八字鬍｜例：My grandfather has worn a gray mustache for as long as I can remember.
+mustard	[n] 芥末｜例：He put some mustard on his hot dog before taking a bite.
+mute	[adj, n] 啞的；弱音器｜例：The man was born mute, so he communicates mostly through sign language.
+mutter	[v, n] 嘀咕｜例：I heard him mutter something angry under his breath as he left.
+mutton	[n] 羊肉｜例：In some countries, mutton is more common on the dinner table than beef.
+mutual	[adj] 互相的｜例：Trust and mutual respect are the basis of a good friendship.
+myriad	[adj, n] 無數的｜例：Myriad stars filled the dark sky above the desert.
+mysterious	[adj] 神秘的｜例：A mysterious light appeared in the sky and then vanished.
+myth	[n] 神話；迷思｜例：Many people believe the myth that we use only ten percent of our brains.
+mythology	[n] 神話(總稱)｜例：She loves reading Greek mythology because the stories are full of gods and heroes.
+nag	[v] 嘮叨｜例：My mother used to nag me to clean my room every day.
+naive	[adj] 天真的｜例：It is naive to think that everyone online is telling the truth.
+nanny	[n] 保母｜例：The couple hired a nanny to look after their two young children.
+narrate	[v] 敘述｜例：The old man will narrate the story of how the village began.
+narrative	[n, adj] 故事；敘述的｜例：The film follows a simple narrative about a boy and his dog.
+nasty	[adj] 惡劣的；骯髒的｜例：He said something nasty about her cooking, and she left the table.
+nationalism	[n] 民族主義｜例：Rising nationalism in the region worried many of its neighbors.
+naturalist	[n] 自然學家｜例：The naturalist spent years studying birds in the rainforest.
+naval	[adj] 海軍的｜例：The naval base is home to dozens of ships and submarines.
+navel	[n] 肚臍｜例：The baby's navel healed a few weeks after birth.
+navigate	[v] 導航｜例：It is hard to navigate this old city without a map.
+navigation	[n] 導航｜例：Modern phones have built-in navigation that tells you where to turn.
+necessity	[n] 必需品；必要性｜例：Food, water, and shelter are the necessities of life.
+needy	[adj] 貧窮的｜例：The charity gives free meals to needy families during the winter.
+neglect	[v, n] 忽視；疏忽｜例：If you neglect your health now, you may suffer later.
+negligence	[n] 疏忽｜例：The company was fined for negligence after the safety rules were ignored.
+negotiate	[v] 談判｜例：The union will negotiate with the company about higher wages.
+negotiation	[n] 談判｜例：After long negotiation, the two countries signed a trade agreement.
+neon	[n] 氖氣；霓虹燈｜例：Bright neon signs lit up the street at night.
+network	[n] 網路｜例：The company set up a wireless network throughout the office.
+neutral	[adj] 中立的｜例：Switzerland has stayed neutral in every major war since 1815.
+nevertheless	[adv] 儘管如此｜例：The test was difficult; nevertheless, most students passed it.
+newcomer	[n] 新來者｜例：As a newcomer to the city, she found it hard to make friends.
+newsletter	[n] 通訊；會刊｜例：I read the company newsletter every month to learn about new projects.
+newscaster	[n] 新聞播報員｜例：The newscaster read the weather report in a calm voice.
+niche	[n] 利基；合適的位置｜例：The small shop found a niche selling handmade tea sets.
+nightingale	[n] 夜鶯｜例：The nightingale sang sweetly in the tree outside my window.
+nightmare	[n] 惡夢｜例：I woke up in the middle of the night after a terrible nightmare.
+noble	[adj, n] 高尚的；貴族｜例：It was a noble act to give up his seat to the elderly woman.
+nominate	[v] 提名｜例：The club will nominate a new president at next week's meeting.
+nomination	[n] 提名｜例：Her nomination for the award surprised everyone in the office.
+nominee	[n] 被提名人｜例：Each nominee gave a short speech before the vote.
+nonsense	[n] 胡說；廢話｜例：Don't talk nonsense; you know that is not true.
+nonstop	[adj, adv] 直達的；不停地｜例：We took a nonstop flight from Taipei to Los Angeles.
+norm	[n] 基準；規範｜例：Working from home has become the norm for many companies.
+nostril	[n] 鼻孔｜例：Cold air entered his left nostril and made him sneeze.
+notable	[adj] 顯著的｜例：The museum has several notable paintings from the sixteenth century.
+noticeable	[adj] 顯而易見的｜例：There has been a noticeable improvement in his English this year.
+notify	[v] 通知｜例：Please notify us right away if your address changes.
+notion	[n] 概念；看法｜例：The notion that money brings happiness is not always true.
+notorious	[adj] 惡名昭彰的｜例：The city is notorious for its heavy traffic during rush hour.
+nourish	[v] 滋養｜例：Fresh fruit and vegetables nourish the body and keep us healthy.
+nourishment	[n] 營養｜例：Babies get all their nourishment from milk in the first months.
+novelty	[n] 新奇(的事物)｜例：The novelty of the new game wore off after a few days.
+nowadays	[adv] 現今｜例：Nowadays, most people use their phones to take photos.
+nuclear	[adj] 核能的｜例：The country plans to build a new nuclear power plant.
+nucleus	[n] 原子核；核心｜例：Electrons move around the nucleus of an atom.
+nude	[adj] 裸體的｜例：The museum displays a famous statue of a nude figure.
+nuisance	[n] 討厭的人事物｜例：The loud construction next door is a real nuisance.
+numerous	[adj] 許多的｜例：Numerous studies show that exercise improves sleep.
+nursery	[n] 托兒所；苗圃｜例：They dropped their daughter off at the nursery before going to work.
+nurture	[v, n] 培育；養育｜例：Good teachers nurture a love of learning in their students.
+nutrient	[n] 營養物｜例：Plants take in nutrients from the soil through their roots.
+nutrition	[n] 營養｜例：Good nutrition is important for growing children.
+nutritious	[adj] 有營養的｜例：A nutritious breakfast helps you concentrate at school.
+oasis	[n] 綠洲｜例：After days in the desert, the travelers finally reached an oasis.
+oath	[n] 誓言｜例：The soldiers took an oath to defend their country.
+obedience	[n] 服從｜例：Dogs are trained to show obedience to their owners.
+obedient	[adj] 服從的｜例：The obedient child sat quietly while her parents talked.
+objection	[n] 反對｜例：I have no objection to changing the meeting time.
+objective	[adj, n] 客觀的；目標｜例：A good judge must be objective and not take sides.
+obligation	[n] 義務｜例：You have an obligation to pay your taxes on time.
+oblige	[v] 迫使；施恩惠｜例：The law will oblige all drivers to wear seat belts.
+obscure	[adj, v] 晦澀的；遮掩｜例：The meaning of the old poem is obscure to most readers.
+observation	[n] 觀察｜例：Careful observation of the stars helped him make a new discovery.
+observatory	[n] 天文台｜例：We visited the observatory on the mountain to look at Jupiter.
+obsess	[v] 使著迷；困擾｜例：Some teenagers obsess over how many likes their photos get.
+obsession	[n] 著迷；執念｜例：His obsession with winning made it hard for him to enjoy the game.
+obstacle	[n] 障礙｜例：Lack of money is the biggest obstacle to starting a business.
+obstinate	[adj] 固執的｜例：The obstinate old man refused to change his mind.
+obtain	[v] 獲得｜例：You must obtain a visa before traveling to that country.
+occasional	[adj] 偶爾的｜例：I enjoy an occasional cup of coffee in the afternoon.
+occupation	[n] 職業；佔領｜例：Please write your name, age, and occupation on the form.
+occupy	[v] 佔領；佔據｜例：The big sofa seems to occupy half of the small room.
+occurrence	[n] 發生；事件｜例：Earthquakes are a common occurrence in this region.
+odds	[n] 機率；勝算｜例：The odds of winning the lottery are very small.
+odor	[n] 氣味(通常指難聞的)｜例：A strange odor came from the old refrigerator.
+offence	[n] 冒犯；犯罪｜例：No offence was meant; I was only trying to help.
+offend	[v] 冒犯｜例：I did not mean to offend you with my joke.
+offense	[n] 冒犯；攻擊｜例：She took offense at his rude comment about her accent.
+offensive	[adj] 冒犯的；攻擊性的｜例：Many people found his remarks offensive and asked him to apologize.
+offering	[n] 祭品；供奉｜例：The villagers brought an offering of rice and fruit to the temple.
+offspring	[n] 後代｜例：Many animals protect their offspring from danger.
+omen	[n] 徵兆｜例：Some people see a black cat crossing the road as a bad omen.
+ominous	[adj] 不祥的｜例：Dark, ominous clouds gathered before the storm.
+omission	[n] 省略；疏忽｜例：The omission of her name from the list was an honest mistake.
+omit	[v] 省略；遺漏｜例：Please do not omit any details when you describe the accident.
+onset	[n] 開端；發作｜例：The onset of winter brought snow to the mountains.
+opera	[n] 歌劇｜例：We bought tickets to see an opera at the national theater.
+operation	[n] 操作；手術；行動｜例：The doctor said the operation would take about two hours.
+operational	[adj] 操作上的；營運的｜例：The new factory will be fully operational by next spring.
+operator	[n] 操作員；接線生｜例：The operator connected my call to the manager's office.
+opponent	[n] 對手｜例：The tennis player shook hands with her opponent after the match.
+oppose	[v] 反對｜例：Many residents oppose the plan to build a highway near their homes.
+opposition	[n] 反對(黨)｜例：There was strong opposition to the new tax from voters.
+oppress	[v] 壓迫｜例：The ruler used force to oppress anyone who spoke against him.
+oppression	[n] 壓迫｜例：People fled the country to escape political oppression.
+optic	[adj] 視覺的｜例：The optic nerve carries signals from the eye to the brain.
+optical	[adj] 光學的；視覺的｜例：Telescopes are optical instruments that make distant objects look closer.
+optimism	[n] 樂觀｜例：Her optimism helped the team keep going through the hard times.
+optimistic	[adj] 樂觀的｜例：I am optimistic that we will finish the project on time.
+option	[n] 選擇｜例：You have the option of paying by cash or by card.
+optional	[adj] 選修的；可選擇的｜例：Attending the evening lecture is optional, not required.
+oral	[adj] 口頭的｜例：The oral exam is part of the English test.
+orbit	[n, v] 軌道；繞軌道運行｜例：The satellite has been in orbit around the Earth for ten years.
+orchard	[n] 果園｜例：We picked apples in the orchard behind the farmhouse.
+orchestra	[n] 管弦樂團｜例：The orchestra played a piece by Beethoven at the concert.
+orderly	[adj, n] 整齊的；勤務兵｜例：Please form an orderly line at the door.
+organ	[n] 器官；風琴｜例：The skin is the largest organ of the human body.
+organic	[adj] 有機的；器官的｜例：This shop sells organic vegetables grown without chemicals.
+organism	[n] 生物；有機體｜例：A tiny organism in the pond can only be seen with a microscope.
+orient	[v, n] 使適應；東方｜例：It took a few weeks for the new students to orient themselves to campus life.
+oriental	[adj] 東方的（形容人時帶冒犯意味，多用 Asian）｜例：The shop sells oriental rugs and silk carpets.
+orientation	[n] 定向；新生訓練｜例：New employees attend an orientation on their first day.
+originality	[n] 獨創性｜例：The judges praised the originality of her design.
+originate	[v] 發源｜例：Many popular sports originate from games played in ancient times.
+ornament	[n, v] 裝飾品｜例：She hung a small glass ornament on the Christmas tree.
+orphan	[n] 孤兒｜例：The orphan was raised by his aunt after his parents died.
+orphanage	[n] 孤兒院｜例：The couple volunteered at an orphanage every weekend.
+otherwise	[adv] 否則｜例：Leave now; otherwise, you will miss the last train.
+ounce	[n] 盎司｜例：The recipe calls for one ounce of butter.
+outbreak	[n] 爆發｜例：An outbreak of flu closed several schools in the city.
+outburst	[n] 爆發(情感)｜例：His sudden outburst of anger surprised everyone in the room.
+outcast	[n] 被排擠的人｜例：After the argument, he felt like an outcast in his own family.
+outcome	[n] 結果｜例：We are waiting to hear the outcome of the election.
+outcry	[n] 吶喊；強烈抗議｜例：The decision to close the park caused a public outcry.
+outfit	[n, v] 全套服裝；配備｜例：He bought a new outfit for his first day at work.
+outing	[n] 郊遊｜例：Our class went on an outing to the zoo last Friday.
+outlaw	[n, v] 歹徒；將...列為非法｜例：The outlaw hid in the hills for months before he was caught.
+outlet	[n] 出口；插座；暢貨中心｜例：Plug the lamp into the outlet near the window.
+outline	[n, v] 大綱；輪廓｜例：Write a short outline before you start your essay.
+outlook	[n] 前景；觀點｜例：The economic outlook for next year looks good.
+outnumber	[v] 數量多過｜例：Girls outnumber boys in our English class two to one.
+output	[n] 產量；輸出｜例：The factory doubled its output after buying new machines.
+outrage	[n, v] 暴行；激怒｜例：The cruel treatment of the animals caused public outrage.
+outrageous	[adj] 駭人的；無禮的；離譜的｜例：The price of the ticket was outrageous, so we did not buy it.
+outset	[n] 開始｜例：He made his goals clear at the outset of the meeting.
+outskirts	[n] 郊區｜例：They live on the outskirts of the city, far from the busy center.
+outstanding	[adj] 傑出的｜例：She received an award for her outstanding work in science.
+outward	[adj, adv] 向外的｜例：His calm outward appearance hid how nervous he really was.
+oval	[adj, n] 橢圓形的｜例：She has an oval face and short brown hair.
+overall	[adj, adv] 整體的｜例：The overall cost of the trip was lower than we expected.
+overcome	[v] 克服｜例：With help from his family, he overcame his illness and returned to work.
+overflow	[v, n] 溢出；泛濫｜例：Heavy rain caused the river to overflow its banks.
+overhead	[adj, adv] 頭頂上的｜例：Please put your bags in the overhead bins before the plane takes off.
+overhear	[v] 無意中聽到｜例：I did not mean to overhear their private talk.
+overlap	[v, n] 重疊｜例：The two classes overlap, so I cannot take both.
+overlook	[v] 俯瞰；忽視｜例：Our hotel room overlooks the whole bay.
+overnight	[adv, adj] 通宵；一夜之間｜例：The snow fell overnight, and the streets were white in the morning.
+overpass	[n] 天橋｜例：We walked across the overpass to reach the other side of the highway.
+overseas	[adj, adv] 海外的｜例：The company gets most of its sales from overseas markets.
+oversight	[n] 疏忽｜例：Forgetting to send the file was an oversight, and I am sorry.
+overtake	[v] 追上；超車｜例：The red car tried to overtake the truck on the narrow road.
+overthrow	[v] 推翻｜例：The army tried to overthrow the government last year.
+overturn	[v] 翻倒；推翻｜例：The court may overturn the earlier decision.
+overwhelm	[v] 壓倒；淹沒｜例：Too much homework can overwhelm even the best students.
+oxygen	[n] 氧氣｜例：Plants give off oxygen that people need to breathe.
+oyster	[n] 牡蠣｜例：The restaurant is famous for its fresh oyster dishes.
+ozone	[n] 臭氧｜例：The ozone layer protects us from the sun's harmful ultraviolet rays.

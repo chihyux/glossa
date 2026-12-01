@@ -12,10 +12,14 @@ from server import analysis, grammar, quizlet, store, vocab
 from server import wordlists as wordlists_store
 from server.schemas import LEVELS
 
+# 內建單字表以 repo 裡的檔案為準，要改就改檔
+READ_ONLY = {"error": "內建單字表不能在這裡修改"}, 403
+
 WEB_DIR = Path(__file__).resolve().parent.parent / "web"
 
 
-def create_app(data_dir: Path | None = None) -> Flask:
+def create_app(data_dir: Path | None = None,
+               builtin_dir: Path | None = None) -> Flask:
     data_dir = data_dir or settings_store.DEFAULT_DATA_DIR
     app = Flask(__name__, static_folder=str(WEB_DIR), static_url_path="")
 
@@ -143,19 +147,19 @@ def create_app(data_dir: Path | None = None) -> Flask:
 
     @app.get("/api/wordlists")
     def list_wordlists():
-        return jsonify({"wordlists": wordlists_store.summaries(data_dir)})
+        return jsonify({"wordlists": wordlists_store.summaries(data_dir, builtin_dir)})
 
     @app.post("/api/wordlists")
     def create_wordlist():
         name = (request.get_json(force=True) or {}).get("name")
         try:
-            return jsonify(wordlists_store.create_wordlist(data_dir, name))
+            return jsonify(wordlists_store.create_wordlist(data_dir, name, builtin_dir))
         except ValueError as exc:
             return jsonify({"error": str(exc)}), 400
 
     @app.get("/api/wordlists/<wid>")
     def wordlist_detail(wid):
-        wordlist = wordlists_store.get_wordlist(data_dir, wid)
+        wordlist = wordlists_store.get_wordlist(data_dir, wid, builtin_dir)
         if wordlist is None:
             return jsonify({"error": "單字表不存在"}), 404
         return jsonify(wordlist)
@@ -164,14 +168,18 @@ def create_app(data_dir: Path | None = None) -> Flask:
     def add_wordlist_items(wid):
         items = (request.get_json(force=True) or {}).get("items") or []
         try:
-            return jsonify(wordlists_store.add_items(data_dir, wid, items))
+            return jsonify(wordlists_store.add_items(data_dir, wid, items, builtin_dir))
+        except wordlists_store.ReadOnlyError:
+            return READ_ONLY
         except KeyError:
             return jsonify({"error": "單字表不存在"}), 404
 
     @app.delete("/api/wordlists/<wid>/items/<word>")
     def delete_wordlist_item(wid, word):
         try:
-            return jsonify({"count": wordlists_store.remove_item(data_dir, wid, word)})
+            return jsonify({"count": wordlists_store.remove_item(data_dir, wid, word, builtin_dir)})
+        except wordlists_store.ReadOnlyError:
+            return READ_ONLY
         except KeyError:
             return jsonify({"error": "單字表或該單字不存在"}), 404
 
@@ -179,7 +187,9 @@ def create_app(data_dir: Path | None = None) -> Flask:
     def rename_wordlist(wid):
         name = (request.get_json(force=True) or {}).get("name")
         try:
-            return jsonify(wordlists_store.rename_wordlist(data_dir, wid, name))
+            return jsonify(wordlists_store.rename_wordlist(data_dir, wid, name, builtin_dir))
+        except wordlists_store.ReadOnlyError:
+            return READ_ONLY
         except KeyError:
             return jsonify({"error": "單字表不存在"}), 404
         except ValueError as exc:
@@ -188,7 +198,9 @@ def create_app(data_dir: Path | None = None) -> Flask:
     @app.delete("/api/wordlists/<wid>")
     def delete_wordlist(wid):
         try:
-            wordlists_store.delete_wordlist(data_dir, wid)
+            wordlists_store.delete_wordlist(data_dir, wid, builtin_dir)
+        except wordlists_store.ReadOnlyError:
+            return READ_ONLY
         except KeyError:
             return jsonify({"error": "單字表不存在"}), 404
         return jsonify({"ok": True})
@@ -201,17 +213,18 @@ def create_app(data_dir: Path | None = None) -> Flask:
 
     @app.get("/api/wordlists/<wid>/export")
     def export_wordlist(wid):
-        wordlist = wordlists_store.get_wordlist(data_dir, wid)
+        wordlist = wordlists_store.get_wordlist(data_dir, wid, builtin_dir)
         if wordlist is None:
             return jsonify({"error": "單字表不存在"}), 404
         text = quizlet.to_quizlet(wordlist["items"],
                                   with_example=request.args.get("with_example") == "1")
         resp = Response(text, mimetype="text/plain")
         resp.headers["Content-Type"] = "text/plain; charset=utf-8"
-        # 單字表名稱是中文，ASCII 檔名留給舊瀏覽器，filename* 給實際名稱
+        # 單字表名稱是中文，ASCII 檔名留給舊瀏覽器，filename* 給實際名稱。
+        # 內建表的 id 取自中文檔名，也要 quote：標頭只能是 latin-1，否則 server 直接斷線
         encoded = quote("glossa-" + wordlist["name"] + ".txt")
         resp.headers["Content-Disposition"] = (
-            f'attachment; filename="glossa-{wid}.txt"; '
+            f'attachment; filename="glossa-{quote(wid)}.txt"; '
             f"filename*=UTF-8''{encoded}")
         return resp
 

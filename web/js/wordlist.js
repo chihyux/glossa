@@ -2,7 +2,10 @@
 // 關閉時完成，單字表頁的匯入靠它決定什麼時候重繪
 async function addToWordlist(items) {
   if (!items.length) return;
-  const { wordlists } = await apiGet("/api/wordlists");
+  // 內建單字表唯讀，不列進可加入的選項
+  const wordlists = (await apiGet("/api/wordlists")).wordlists.filter(
+    (w) => !w.builtin,
+  );
   // 自己圈選的字不在文章 vocab 裡，沒有中文；卡背空白的卡片練不起來，就地補
   const needZh = items.filter((i) => !i.zh);
   const panel = document.createElement("div");
@@ -98,6 +101,13 @@ async function vocabItemFor(slug, word, fallback) {
   };
 }
 
+// 例句接在中文下方用淡色顯示，沒有例句就不佔一行
+function exampleLine(item) {
+  return item.example
+    ? `<div class="muted">${escapeHtml(item.example)}</div>`
+    : "";
+}
+
 // 就地二次確認，不用 window.confirm（瀏覽器 modal 會卡住自動化驗收）
 function confirmOnce(btn, onConfirm) {
   const original = btn.textContent;
@@ -127,13 +137,19 @@ async function renderWordlists(el, wid) {
       (w) => `
     <article class="card list-card${opened && w.id === opened.id ? " on" : ""}">
       <div class="chips"><span class="chip">${w.count} 筆</span>
-        <span class="chip plain">${escapeHtml(w.created_at.slice(0, 10))}</span></div>
+        <span class="chip plain">${
+          w.builtin ? "內建" : escapeHtml(w.created_at.slice(0, 10))
+        }</span></div>
       <h3><a href="#/wordlists/${encodeURIComponent(w.id)}">${escapeHtml(w.name)}</a></h3>
-      <div class="row-actions">
+      ${
+        w.builtin
+          ? ""
+          : `<div class="row-actions">
         <button class="btn secondary rename-btn" data-id="${escapeAttr(w.id)}"
           data-name="${escapeAttr(w.name)}">改名</button>
         <button class="btn danger del-list" data-id="${escapeAttr(w.id)}">刪除</button>
-      </div>
+      </div>`
+      }
     </article>`,
     )
     .join("");
@@ -148,8 +164,8 @@ async function renderWordlists(el, wid) {
     </div>
     <details class="card"><summary>從 Quizlet 匯入</summary>
       <p class="muted">在 Quizlet 開字卡集，Export 出來的文字整段貼進來。每行
-        一張卡，第一個 Tab（沒有 Tab 就退而用半形逗號）前面當單字，後面是中文，
-        開頭若是 n. v. adj. 這類會切成詞性。</p>
+        一張卡，第一個 Tab 前面當單字，後面是中文。沒有 Tab 就看連續兩個以上的空白
+        或半形逗號，哪一個後面接著詞性或中文就切在哪裡。中文前面若是 n. adj. 或 [v, n] 這類，會切成詞性。</p>
       <textarea id="import-text" rows="6"
         placeholder="proliferation&#9;n. 激增、擴散"></textarea>
       <p><button class="btn secondary" id="import-parse">解析預覽</button></p>
@@ -174,14 +190,18 @@ async function renderWordlists(el, wid) {
           .map(
             (i) => `<tr>
           <td><b>${escapeHtml(i.word)}</b></td><td>${escapeHtml(i.pos)}</td>
-          <td>${escapeHtml(i.zh)}</td>
+          <td>${escapeHtml(i.zh)}${exampleLine(i)}</td>
           <td>${
             i.source_slug
               ? `<a href="#/read/${encodeURIComponent(i.source_slug)}">原文</a>`
               : "－"
           }</td>
-          <td><button class="btn danger del-item"
-            data-word="${escapeAttr(i.word)}">刪除</button></td></tr>`,
+          <td>${
+            opened.builtin
+              ? ""
+              : `<button class="btn danger del-item"
+            data-word="${escapeAttr(i.word)}">刪除</button>`
+          }</td></tr>`,
           )
           .join("")}
         </tbody></table>`
@@ -216,7 +236,7 @@ async function renderWordlists(el, wid) {
       .map(
         (i) => `<tr><td><b>${escapeHtml(i.word)}</b></td>
         <td>${escapeHtml(i.pos)}</td>
-        <td>${escapeHtml(i.zh) || `<span class="muted">（空白）</span>`}</td></tr>`,
+        <td>${escapeHtml(i.zh) || `<span class="muted">（空白）</span>`}${exampleLine(i)}</td></tr>`,
       )
       .join("");
     box.innerHTML = `<p class="muted">解析到 ${items.length} 筆，確認沒切錯再加入。
@@ -285,10 +305,22 @@ async function renderWordlists(el, wid) {
   const exportUrl = () =>
     `/api/wordlists/${encodeURIComponent(opened.id)}/export` +
     (el.querySelector("#with-example").checked ? "?with_example=1" : "");
+  // 匯出框是附屬功能，抓不到只在框裡顯示失敗，不能讓例外冒到 router 把整頁換成錯誤。
+  // 「含例句」連點時前一次的回應可能比較晚回來，只採用最後一次請求的結果
+  let latest = 0;
   const refreshExport = async () => {
-    const res = await fetch(exportUrl());
-    el.querySelector("#export-text").value = await res.text();
+    const box = el.querySelector("#export-text");
+    const mine = ++latest;
     el.querySelector("#download").href = exportUrl();
+    let text;
+    try {
+      const res = await fetch(exportUrl());
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      text = await res.text();
+    } catch (err) {
+      text = `匯出失敗：${err.message}`;
+    }
+    if (mine === latest) box.value = text;
   };
   el.querySelector("#with-example").addEventListener("change", refreshExport);
   await refreshExport();

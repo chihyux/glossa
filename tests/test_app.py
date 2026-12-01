@@ -46,7 +46,7 @@ def seed(data_dir: Path):
 @pytest.fixture()
 def client(tmp_path):
     seed(tmp_path)
-    app = create_app(data_dir=tmp_path)
+    app = create_app(data_dir=tmp_path, builtin_dir=tmp_path / "builtin")
     return app.test_client()
 
 
@@ -287,3 +287,31 @@ def test_quizlet_parse_endpoint(client):
     assert body["items"][0]["pos"] == "v."
     # 只解析不寫檔，寫入走既有的 items 端點
     assert client.get("/api/wordlists").get_json()["wordlists"] == []
+
+
+def test_builtin_wordlist_is_listed_and_read_only(tmp_path):
+    seed(tmp_path)
+    (tmp_path / "builtin").mkdir()
+    (tmp_path / "builtin" / "托福.txt").write_text(
+        "spur\tv. 刺激｜例：Hunger spurred him on.\nobstacle\t障礙\n", encoding="utf-8")
+    client = create_app(data_dir=tmp_path,
+                        builtin_dir=tmp_path / "builtin").test_client()
+    [summary] = client.get("/api/wordlists").get_json()["wordlists"]
+    assert summary == {"id": "builtin-托福", "name": "托福", "created_at": None,
+                       "count": 2, "builtin": True}
+    wid = summary["id"]
+    assert [i["word"] for i in client.get(f"/api/wordlists/{wid}").get_json()["items"]] \
+        == ["spur", "obstacle"]
+    export = client.get(f"/api/wordlists/{wid}/export")
+    assert export.get_data(as_text=True) == "spur\tv. 刺激\nobstacle\t障礙"
+    assert client.get(f"/api/wordlists/{wid}/export?with_example=1").get_data(
+        as_text=True) == "spur\tv. 刺激｜例：Hunger spurred him on.\nobstacle\t障礙"
+    # test_client 不檢查標頭編碼，真的 server 遇到非 latin-1 的標頭會直接斷線
+    export.headers["Content-Disposition"].encode("latin-1")
+    assert client.post(f"/api/wordlists/{wid}/items",
+                       json={"items": [{"word": "x"}]}).status_code == 403
+    assert client.delete(f"/api/wordlists/{wid}/items/spur").status_code == 403
+    assert client.patch(f"/api/wordlists/{wid}", json={"name": "y"}).status_code == 403
+    assert client.delete(f"/api/wordlists/{wid}").status_code == 403
+    assert client.delete("/api/wordlists/builtin-沒有這份").status_code == 404
+    assert client.post("/api/wordlists", json={"name": "托福"}).status_code == 400

@@ -16,6 +16,7 @@ DEFAULTS = {
     "seconds_per_grammar": 40,
     "seconds_per_vocab": 30,
     "graduate_correct_count": 2,
+    "vocab_batch_size": 20,
 }
 
 
